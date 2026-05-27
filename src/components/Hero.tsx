@@ -75,7 +75,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mx-auto mt-6 max-w-xl text-body-lg font-light leading-7 text-white/50"
+            className="mt-6 max-w-xl text-body-lg font-light leading-7 text-white/50"
             variants={itemVariants}
           >
             Trao quyền cho nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.

@@ -4,6 +4,7 @@ import { RiArrowRightLine, RiBriefcaseLine, RiCheckLine, RiMapPinLine } from "re
 import GlobalCTA from "@/components/GlobalCTA";
 import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
+import BorderGlow from "@/components/react-bits/BorderGlow";
 import { culturePoints, jobs } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -27,7 +28,8 @@ export default function CareerPage() {
         stat={{ value: "3", label: "Talent pool đang nhận thông tin ứng viên" }}
       />
 
-      <section className="bg-white py-20 lg:py-28">
+      {/* Working Culture Section */}
+      <section className="bg-black py-20 lg:py-28 text-white relative z-10">
         <div className="section-shell grid gap-12 lg:grid-cols-[0.78fr_1fr] lg:items-center">
           <SectionHeading
             align="left"
@@ -37,20 +39,21 @@ export default function CareerPage() {
                 Môi trường dành cho người thích học, xây hệ thống và <span className="gradient-text">tạo giá trị dài hạn</span>
               </>
             }
-            description="Các điểm văn hóa được lấy từ định hướng nội bộ trong plan website VINMOC."
+            description="Các điểm văn hóa được lấy từ định hướng nội bộ trong kế hoạch phát triển của VINMOC."
           />
           <div className="grid gap-4 sm:grid-cols-2">
             {culturePoints.slice(0, 4).map((point) => (
-              <div className="rounded-[20px] border border-black/[0.06] bg-white p-5 shadow-card" key={point}>
-                <RiCheckLine aria-hidden className="text-gold-dark" size={22} />
-                <p className="mt-4 font-heading text-base font-bold text-ink-heading">{point}</p>
-              </div>
+              <BorderGlow className="rounded-xl border border-white/5 bg-white/[0.01] p-5 shadow-card hover:border-gold/20 transition-all" key={point}>
+                <RiCheckLine aria-hidden className="text-gold" size={22} />
+                <p className="mt-4 text-heading-sm font-normal text-white">{point}</p>
+              </BorderGlow>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f7f8fb] py-20 lg:py-28">
+      {/* Benefits Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
             label="Benefits"
@@ -63,15 +66,16 @@ export default function CareerPage() {
           />
           <div className="mt-12 grid gap-5 md:grid-cols-4">
             {benefits.map((benefit) => (
-              <div className="rounded-[22px] border border-black/[0.06] bg-white p-6 shadow-card" key={benefit}>
-                <p className="font-heading text-base font-bold text-ink-heading">{benefit}</p>
-              </div>
+              <BorderGlow className="rounded-xl border border-white/5 bg-white/[0.01] p-6 shadow-card hover:border-gold/20 transition-all" key={benefit}>
+                <p className="text-heading-sm font-normal text-white">{benefit}</p>
+              </BorderGlow>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-navy-deep py-20 text-white lg:py-28">
+      {/* Open Positions Section */}
+      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
             inverse
@@ -83,32 +87,34 @@ export default function CareerPage() {
             }
             description="Mỗi vị trí đưa người dùng về trang Contact, nơi chọn nhu cầu Ứng tuyển để gửi thông tin."
           />
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {jobs.map((job) => (
-              <article className="rounded-[24px] border border-white/10 bg-white/[0.055] p-6" key={job.id}>
-                <RiBriefcaseLine aria-hidden className="text-gold" size={28} />
-                <h3 className="mt-5 font-heading text-2xl font-black text-white">{job.title}</h3>
-                <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-white/56">
-                  <span className="rounded-full bg-white/10 px-3 py-1">{job.department}</span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1">
-                    <RiMapPinLine aria-hidden size={13} />
-                    {job.location}
-                  </span>
+              <BorderGlow className="border border-white/5 bg-white/[0.01] p-6 rounded-xl hover:border-gold/20 transition-all flex flex-col justify-between" key={job.id}>
+                <div>
+                  <RiBriefcaseLine aria-hidden className="text-gold" size={28} />
+                  <h3 className="mt-5 text-heading-lg font-normal text-white leading-tight">{job.title}</h3>
+                  <div className="mt-4 flex flex-wrap gap-2 text-micro font-light text-white/60">
+                    <span className="rounded-full bg-white/5 px-3 py-1">{job.department}</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/5 px-3 py-1">
+                      <RiMapPinLine aria-hidden size={13} />
+                      {job.location}
+                    </span>
+                  </div>
+                  <p className="mt-5 text-body-md font-light leading-relaxed text-white/50">{job.description}</p>
+                  <ul className="mt-5 space-y-3 border-t border-white/5 pt-4">
+                    {job.requirements.map((item) => (
+                      <li className="flex gap-3 text-body-md font-light text-white/50" key={item}>
+                        <RiCheckLine aria-hidden className="mt-0.5 shrink-0 text-gold" size={17} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="mt-5 text-[15px] leading-7 text-white/62">{job.description}</p>
-                <ul className="mt-5 space-y-3">
-                  {job.requirements.map((item) => (
-                    <li className="flex gap-3 text-sm text-white/62" key={item}>
-                      <RiCheckLine aria-hidden className="mt-0.5 shrink-0 text-gold" size={17} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link className="mt-7 inline-flex items-center gap-2 text-sm font-black text-gold transition-all hover:gap-3" href="/contact">
+                <Link className="mt-8 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3" href="/contact">
                   Join VINMOC
                   <RiArrowRightLine aria-hidden size={18} />
                 </Link>
-              </article>
+              </BorderGlow>
             ))}
           </div>
         </div>

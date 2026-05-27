@@ -157,7 +157,7 @@ export default function TiltedCard({
       {/* Floating Tooltip Indicator */}
       {showTooltip && isHovered && (
         <motion.div
-          className="pointer-events-none absolute z-30 rounded-lg bg-gold px-3 py-1.5 text-xs font-bold text-navy shadow-lg"
+          className="pointer-events-none absolute z-30 rounded-lg bg-gold px-3 py-1.5 text-xs font-bold text-black shadow-lg"
           initial={{ opacity: 0, scale: 0.8, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           style={{

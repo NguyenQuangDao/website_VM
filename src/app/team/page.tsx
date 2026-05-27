@@ -26,7 +26,8 @@ export default function TeamPage() {
         stat={{ value: "4", label: "Nhóm năng lực chính trong đội ngũ" }}
       />
 
-      <section className="bg-white py-20 lg:py-28">
+      {/* Leadership Section */}
+      <section className="bg-black py-20 lg:py-28 text-white relative z-10">
         <div className="section-shell">
           <SectionHeading
             label="Leadership grid"
@@ -43,7 +44,8 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <section className="bg-navy-deep py-20 text-white lg:py-28">
+      {/* Join Team Section */}
+      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10">
         <div className="section-shell grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
           <SectionHeading
             align="left"
@@ -56,7 +58,7 @@ export default function TeamPage() {
             }
             description="Career page là điểm tiếp theo cho ứng viên muốn tham gia các nhóm chuyên môn của VINMOC."
           />
-          <Link className="btn-gold inline-flex h-13 items-center justify-center gap-2 px-7 text-sm font-black" href="/career">
+          <Link className="btn-gold inline-flex h-12 items-center justify-center gap-2 px-7 text-button-sm font-normal" href="/career">
             Join VINMOC
             <RiArrowRightLine aria-hidden size={18} />
           </Link>

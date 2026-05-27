@@ -16,22 +16,18 @@ function isActiveRoute(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function PillNav({ items, pathname, isLightText = false, onNavigate }: PillNavProps) {
+export default function PillNav({ items, pathname, onNavigate }: PillNavProps) {
   return (
-    <nav className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.065] p-1 backdrop-blur-md lg:flex">
+    <nav className="hidden items-center gap-1 rounded-full border border-white/5 bg-white/[0.03] p-1 backdrop-blur-md lg:flex">
       {items.map((item) => {
         const active = isActiveRoute(pathname, item.href);
 
         return (
           <Link
-            className={`relative rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+            className={`relative rounded-full px-4 py-2 text-button-sm font-normal tracking-wide transition-colors ${
               active
-                ? isLightText
-                  ? "text-navy"
-                  : "text-navy"
-                : isLightText
-                  ? "text-white/76 hover:text-white"
-                  : "text-navy/70 hover:text-navy"
+                ? "text-black"
+                : "text-white/60 hover:text-white"
             }`}
             href={item.href}
             key={item.href}
@@ -39,7 +35,7 @@ export default function PillNav({ items, pathname, isLightText = false, onNaviga
           >
             {active ? (
               <motion.span
-                className="absolute inset-0 rounded-full bg-gold shadow-[0_8px_24px_rgba(255,182,6,0.28)]"
+                className="absolute inset-0 rounded-full bg-gold shadow-[0_4px_16px_rgba(212,175,55,0.2)]"
                 layoutId="vinmoc-nav-pill"
                 transition={{ type: "spring", stiffness: 360, damping: 34 }}
               />

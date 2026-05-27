@@ -4,6 +4,7 @@ import GlobalCTA from "@/components/GlobalCTA";
 import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
 import BlogExplorer from "@/components/shared/BlogExplorer";
+import BorderGlow from "@/components/react-bits/BorderGlow";
 import { blogPosts } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -27,9 +28,10 @@ export default function BlogPage() {
         stat={{ value: "4", label: "Nhóm nội dung: News, Events, Community, Education" }}
       />
 
-      <section className="bg-white py-20 lg:py-28">
+      {/* Featured Article Section */}
+      <section className="bg-black py-20 lg:py-28 text-white relative z-10">
         <div className="section-shell">
-          <div className="grid gap-10 lg:grid-cols-[0.72fr_1fr] lg:items-center">
+          <div className="grid gap-12 lg:grid-cols-[0.72fr_1fr] lg:items-center">
             <SectionHeading
               align="left"
               label="Featured article"
@@ -40,24 +42,27 @@ export default function BlogPage() {
               }
               description="Blog giữ cấu trúc filter/search để sẵn sàng mở rộng thành content hub khi có CMS."
             />
-            <article className="overflow-hidden rounded-[28px] border border-black/[0.06] bg-white shadow-card-lg">
-              <div className="relative aspect-[16/9]">
-                <Image src={featured.coverImage} alt={featured.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/70 to-transparent" />
-                <span className="absolute left-5 top-5 rounded-full bg-gold px-3 py-1 text-[11px] font-black uppercase tracking-[0.08em] text-navy">
-                  {featured.category}
-                </span>
+            <BorderGlow className="overflow-hidden rounded-[28px] border border-white/5 bg-white/[0.01] shadow-card-lg hover:border-gold/20 transition-all p-1">
+              <div className="group overflow-hidden rounded-[28px] flex flex-col w-full h-full justify-between">
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <Image src={featured.coverImage} alt={featured.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                  <span className="absolute left-5 top-5 rounded-full bg-gold px-3 py-1 text-micro-cap font-normal uppercase tracking-[0.08em] text-black">
+                    {featured.category}
+                  </span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-heading-lg font-normal text-white transition-colors group-hover:text-gold">{featured.title}</h3>
+                  <p className="mt-3 text-body-md font-light leading-relaxed text-white/50">{featured.excerpt}</p>
+                </div>
               </div>
-              <div className="p-6">
-                <h3 className="font-heading text-2xl font-black text-ink-heading">{featured.title}</h3>
-                <p className="mt-3 text-[15px] leading-7 text-ink-body">{featured.excerpt}</p>
-              </div>
-            </article>
+            </BorderGlow>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f7f8fb] py-20 lg:py-28">
+      {/* Post Listing Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
             label="Post listing"

@@ -7,21 +7,15 @@ type LogoLoopProps = {
   variant?: "light" | "dark";
 };
 
-export default function LogoLoop({ logos, variant = "light" }: LogoLoopProps) {
-  const isDark = variant === "dark";
-
+export default function LogoLoop({ logos }: LogoLoopProps) {
   return (
     <InfiniteMarquee
       speed={28}
-      className={`rounded-[20px] border py-5 ${
-        isDark ? "border-white/10 bg-white/[0.045]" : "border-black/[0.06] bg-white/75"
-      }`}
+      className="rounded-[20px] border border-white/5 bg-white/[0.01] py-5 backdrop-blur-md"
     >
       {logos.map((logo) => (
         <span
-          className={`mx-8 cursor-default select-none font-heading text-lg font-black uppercase tracking-[0.08em] transition-colors ${
-            isDark ? "text-white/36 hover:text-gold" : "text-navy/35 hover:text-gold-dark"
-          }`}
+          className="mx-8 cursor-default select-none font-heading text-heading-sm font-light uppercase tracking-[0.1em] text-white/40 hover:text-gold transition-colors duration-300"
           key={logo}
         >
           {logo}
