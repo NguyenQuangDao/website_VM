@@ -32,36 +32,37 @@ export default function PageHero({
   stat
 }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-deep pt-28 text-white lg:pt-32">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(255,182,6,0.14),transparent_28%),linear-gradient(135deg,rgba(36,46,69,1),rgba(13,17,32,1))]" />
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-white" />
+    <section className="relative isolate overflow-hidden bg-black pt-28 text-white lg:pt-32 border-b border-white/5">
+      {/* Subtle gold radial background spot */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(212,175,55,0.08),transparent_28%)] pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-black pointer-events-none" />
 
-      <div className="section-shell relative z-10 grid min-h-[480px] items-center gap-12 pb-20 lg:min-h-[520px] lg:grid-cols-[1fr_0.82fr] lg:pb-28">
+      <div className="section-shell relative z-10 grid min-h-[440px] items-center gap-12 pb-16 lg:min-h-[480px] lg:grid-cols-[1fr_0.82fr] lg:pb-24">
         <div>
-          <h1 className="max-w-5xl break-words font-heading text-[36px] font-black leading-[1.08] text-white sm:text-[56px] lg:text-[70px]">
+          <h1 className="max-w-5xl break-words text-display-xl md:text-display-xxl font-light leading-tight text-white tracking-tight">
             <SplitText text={title} />
           </h1>
           <motion.p
-            className="mt-7 max-w-2xl text-[17px] leading-8 text-white/64 sm:text-lg"
-            initial={{ opacity: 0, y: 18 }}
+            className="mt-6 max-w-xl text-body-lg font-light leading-relaxed text-white/50"
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.24, duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.24, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             {description}
           </motion.p>
 
           <motion.div
-            className="mt-9 flex flex-wrap items-center gap-4"
-            initial={{ opacity: 0, y: 18 }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.34, duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.34, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Link className="btn-gold inline-flex h-13 items-center justify-center gap-2 px-7 text-sm font-black" href={primaryHref}>
+            <Link className="btn-gold inline-flex h-12 items-center justify-center gap-2 px-7 text-button-sm font-normal" href={primaryHref}>
               {primaryLabel}
               <RiArrowRightLine aria-hidden size={18} />
             </Link>
             {secondaryLabel && secondaryHref ? (
-              <Link className="btn-ghost inline-flex h-13 items-center justify-center gap-2 px-7 text-sm font-black" href={secondaryHref}>
+              <Link className="btn-ghost inline-flex h-12 items-center justify-center gap-2 px-7 text-button-sm font-normal" href={secondaryHref}>
                 {secondaryLabel}
               </Link>
             ) : null}
@@ -70,20 +71,20 @@ export default function PageHero({
 
         <motion.div
           className="relative hidden md:block"
-          initial={{ opacity: 0, scale: 0.96, y: 18 }}
+          initial={{ opacity: 0, scale: 0.98, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <BorderGlow className="border border-white/10 bg-white/[0.055] p-3 shadow-[0_25px_80px_rgba(0,0,0,0.32)]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-navy">
+          <BorderGlow className="border border-white/5 bg-white/[0.01] p-3 shadow-card-lg">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-black">
               {image ? (
-                <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-[0.82]" />
+                <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-60" />
               ) : null}
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
               {stat ? (
-                <div className="absolute bottom-5 left-5 right-5 rounded-[18px] border border-white/12 bg-navy-deep/78 p-5 backdrop-blur-md">
-                  <p className="font-mono text-4xl font-black text-gold">{stat.value}</p>
-                  <p className="mt-2 text-sm font-semibold text-white/68">{stat.label}</p>
+                <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/5 bg-black/80 p-5 backdrop-blur-md">
+                  <p className="font-mono text-heading-lg font-light text-gold leading-none">{stat.value}</p>
+                  <p className="mt-2 text-micro font-light text-white/55">{stat.label}</p>
                 </div>
               ) : null}
             </div>

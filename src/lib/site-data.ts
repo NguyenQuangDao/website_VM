@@ -207,21 +207,25 @@ export const products: Product[] = [
 ];
 
 export const timelineItems: TimelineItem[] = [
-  { year: "2015", title: "Thành lập VINMOC", description: "VINMOC bắt đầu hành trình xây dựng hệ sinh thái tri thức đầu tư." },
-  { year: "2019", title: "Ebila được khai sinh", description: "Nền tảng Ebila mở rộng vai trò đào tạo và cộng đồng học tập." },
-  { year: "2021", title: "3,000 người tham dự online", description: "VINMOC tổ chức chương trình online với quy mô lớn." },
-  { year: "2023", title: "Nút Bạc YouTube", description: "Trust hub của VINMOC ghi nhận thêm một thành tựu truyền thông." },
-  { year: "2025", title: "Ebila AI ra đời", description: "Công nghệ AI trở thành một phần trong hệ sinh thái tài chính." },
-  { year: "2026", title: "Toàn cầu hóa sản phẩm", description: "VINMOC định hướng đưa sản phẩm và chương trình ra thị trường quốc tế." }
+  { year: "2017", title: "VINMOC Founded", description: "VINMOC was founded with a mission to educate and empower investors." },
+  { year: "2019", title: "Global Programs", description: "Expanded to international markets and launched global programs." },
+  { year: "2021", title: "Fintech Launch", description: "Launched fintech products and investment solutions." },
+  { year: "2023", title: "Scale", description: "Reached 50K+ investors and 5+ countries." },
+  { year: "2024+", title: "Future of Investing", description: "Scaling our ecosystem and building the future of investing." }
 ];
 
-export const values = [
-  "Together to Success",
-  "Partnership",
-  "Community",
-  "Sustainability",
-  "Prosperity"
+export type ValueItem = {
+  title: string;
+  description: string;
+};
+
+export const values: ValueItem[] = [
+  { title: "Integrity", description: "We operate with transparency and uphold the highest standards." },
+  { title: "Excellence", description: "We pursue excellence in everything we do for our clients and partners." },
+  { title: "Innovation", description: "We embrace technology and new ideas to create better solutions." },
+  { title: "Impact", description: "We are committed to creating long-term positive impact." }
 ];
+
 
 export const culturePoints = [
   "Tinh thần học tập liên tục",
@@ -233,44 +237,44 @@ export const culturePoints = [
 
 export const teamMembers: TeamMember[] = [
   {
-    id: "leadership-team",
-    name: "Leadership Team",
-    role: "Chiến lược & định hướng",
-    position: "Corporate strategy",
-    avatar: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600&q=80",
-    bio: "Định hướng chiến lược phát triển hệ sinh thái VINMOC và các chương trình trọng điểm.",
-    experience: ["Vision", "Growth", "Partnership"],
-    socialLinks: {}
-  },
-  {
-    id: "investment-experts",
-    name: "Investment Experts",
-    role: "Chuyên gia đầu tư",
-    position: "Research and risk",
+    id: "michael-nguyen",
+    name: "Michael Nguyen",
+    role: "Founder & CEO",
+    position: "Founder & CEO",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-    bio: "Xây dựng nội dung nghiên cứu, quản trị rủi ro và khung tư duy cho nhà đầu tư.",
-    experience: ["Research", "Risk", "Market context"],
-    socialLinks: {}
+    bio: "Co-founded and directs strategy for the VINMOC ecosystem.",
+    experience: ["Founder", "CEO", "Strategy"],
+    socialLinks: { linkedin: "https://linkedin.com" }
   },
   {
-    id: "education-team",
-    name: "Education Team",
-    role: "Đào tạo & coaching",
-    position: "Workshop and mentoring",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80",
-    bio: "Thiết kế trải nghiệm học tập, workshop và chương trình coaching cho cộng đồng.",
-    experience: ["Workshop", "Mentoring", "Learning system"],
-    socialLinks: {}
+    id: "linh-tran",
+    name: "Linh Tran",
+    role: "Chief Investment Officer",
+    position: "Chief Investment Officer",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80",
+    bio: "Manages investment portfolios and asset management strategies.",
+    experience: ["Portfolio", "Advisory", "CIO"],
+    socialLinks: { linkedin: "https://linkedin.com" }
   },
   {
-    id: "technology-team",
-    name: "Technology Team",
-    role: "Fintech & AI",
-    position: "Product and data",
-    avatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=600&q=80",
-    bio: "Phát triển sản phẩm công nghệ tài chính, AI và công cụ dữ liệu trong hệ sinh thái.",
-    experience: ["Ebila AI", "Data", "Product"],
-    socialLinks: {}
+    id: "david-le",
+    name: "David Le",
+    role: "Head of Research",
+    position: "Head of Research",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80",
+    bio: "Leads research and market analysis divisions.",
+    experience: ["Research", "Analysis", "Data"],
+    socialLinks: { linkedin: "https://linkedin.com" }
+  },
+  {
+    id: "anna-pham",
+    name: "Anna Pham",
+    role: "Head of Operations",
+    position: "Head of Operations",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80",
+    bio: "Coordinates operations, partnerships and business developments.",
+    experience: ["Operations", "Partnerships", "COO"],
+    socialLinks: { linkedin: "https://linkedin.com" }
   }
 ];
 
@@ -387,4 +391,4 @@ export const faqs: FAQItem[] = [
   }
 ];
 
-export const partners = ["FxPro", "Keap", "Amazon", "Ebila", "Cashching"];
+export const partners = ["CME Group", "HKEX", "SGX Group", "Refinitiv", "Nasdaq", "Morningstar"];

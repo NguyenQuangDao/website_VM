@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { RiArrowRightLine, RiCloseLine, RiMenuLine } from "react-icons/ri";
@@ -19,7 +20,9 @@ export default function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
   const pathname = usePathname();
-  const lightText = !isScrolled;
+
+  // Always use light text because the overall theme background is black #000
+  const lightText = true;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,7 +41,7 @@ export default function Navbar() {
     <>
       <motion.header
         className={`fixed inset-x-0 top-0 z-50 h-20 transition-all duration-300 ${
-          isScrolled ? "border-b border-black/5 bg-white/88 shadow-sm backdrop-blur-xl" : "bg-transparent"
+          isScrolled ? "border-b border-white/5 bg-black/80 shadow-md backdrop-blur-xl" : "bg-transparent"
         }`}
         animate={{ y: isVisible ? 0 : -84 }}
         transition={{ duration: 0.28, ease: "easeInOut" }}
@@ -47,11 +50,11 @@ export default function Navbar() {
           <Link aria-label="VINMOC home" className="flex items-center gap-3" href="/">
             <motion.span
               aria-hidden
-              className="h-3 w-3 rounded-full bg-gold shadow-[0_0_24px_rgba(255,182,6,0.6)]"
+              className="h-3 w-3 rounded-full bg-gold shadow-[0_0_24px_rgba(212,175,55,0.6)]"
               animate={{ scale: [1, 1.22, 1] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             />
-            <span className={`font-heading text-2xl font-black leading-none transition-colors ${lightText ? "text-white" : "text-ink-heading"}`}>
+            <span className="font-heading text-display-md font-light leading-none text-white tracking-wide">
               VINMOC
             </span>
           </Link>
@@ -60,7 +63,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <Link
-              className="hidden h-11 items-center justify-center gap-2 rounded-full bg-gold px-5 text-sm font-black text-navy shadow-[0_10px_30px_rgba(255,182,6,0.28)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
+              className="hidden h-11 items-center justify-center gap-2 rounded-full bg-gold px-5 text-button-sm font-normal text-black shadow-[0_4px_16px_rgba(212,175,55,0.15)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
               href="/contact"
             >
               Book a Meeting
@@ -68,9 +71,7 @@ export default function Navbar() {
             </Link>
             <button
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${
-                lightText ? "border-white/20 text-white hover:bg-white/10" : "border-black/10 text-navy hover:bg-black/5"
-              }`}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white hover:bg-white/5 lg:hidden"
               onClick={() => setIsMenuOpen((value) => !value)}
               type="button"
             >
@@ -84,64 +85,82 @@ export default function Navbar() {
         {isMenuOpen ? (
           <>
             <motion.div
-              className="fixed inset-0 z-40 bg-navy-deep/74 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-40 bg-black/80 backdrop-blur-md lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMenuOpen(false)}
             />
             <motion.aside
-              className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-sm flex-col justify-between bg-white p-6 shadow-2xl lg:hidden"
+              className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-[560px] bg-black shadow-2xl lg:hidden border-l border-white/5"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 230 }}
             >
-              <div>
-                <div className="mb-6 flex items-center justify-between border-b border-black/5 pb-5">
-                  <Link className="flex items-center gap-3" href="/" onClick={() => setIsMenuOpen(false)}>
-                    <span className="h-3 w-3 rounded-full bg-gold" />
-                    <span className="font-heading text-xl font-black text-navy">VINMOC</span>
-                  </Link>
-                  <button
-                    aria-label="Close menu"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-navy hover:bg-black/5"
-                    onClick={() => setIsMenuOpen(false)}
-                    type="button"
-                  >
-                    <RiCloseLine aria-hidden size={22} />
-                  </button>
-                </div>
-                <nav className="space-y-2">
-                  {navItems.map((item, index) => {
-                    const active = isActiveRoute(pathname, item.href);
-
-                    return (
-                      <motion.div
-                        key={item.href}
-                        initial={{ opacity: 0, x: 18 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.035 }}
+              <div className="flex h-full w-full">
+                {/* Menu items side */}
+                <div className="flex flex-col justify-between p-8 w-full md:w-3/5">
+                  <div>
+                    <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
+                      <Link className="flex items-center gap-3" href="/" onClick={() => setIsMenuOpen(false)}>
+                        <span className="h-3 w-3 rounded-full bg-gold shadow-[0_0_12px_rgba(212,175,55,0.4)]" />
+                        <span className="font-heading text-heading-lg font-light text-white tracking-wide">VINMOC</span>
+                      </Link>
+                      <button
+                        aria-label="Close menu"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white hover:bg-white/5"
+                        onClick={() => setIsMenuOpen(false)}
+                        type="button"
                       >
-                        <Link
-                          className={`block rounded-[16px] px-4 py-3 font-heading text-base font-bold transition-colors ${
-                            active ? "bg-gold text-navy" : "text-navy/72 hover:bg-navy/5 hover:text-navy"
-                          }`}
-                          href={item.href}
-                          onClick={() => setIsMenuOpen(false)}
-                        >
-                          {item.label}
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
-                </nav>
-              </div>
-              <div className="border-t border-black/5 pt-6">
-                <Link className="flex h-12 w-full items-center justify-center gap-2 rounded-[16px] bg-gold text-sm font-black text-navy" href="/contact" onClick={() => setIsMenuOpen(false)}>
-                  Book a Meeting
-                  <RiArrowRightLine aria-hidden size={18} />
-                </Link>
+                        <RiCloseLine aria-hidden size={22} />
+                      </button>
+                    </div>
+                    <nav className="space-y-4">
+                      {navItems.map((item, index) => {
+                        const active = isActiveRoute(pathname, item.href);
+
+                        return (
+                          <motion.div
+                            key={item.href}
+                            initial={{ opacity: 0, x: 12 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.035 }}
+                          >
+                            <Link
+                              className={`flex items-center justify-between px-2 py-1.5 text-heading-md font-light tracking-wide transition-colors ${
+                                active ? "text-gold" : "text-white/60 hover:text-white"
+                              }`}
+                              href={item.href}
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              <span>{item.label}</span>
+                              {active && <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]" />}
+                            </Link>
+                          </motion.div>
+                        );
+                      })}
+                    </nav>
+                  </div>
+                  <div className="border-t border-white/10 pt-6">
+                    <Link className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gold text-button-sm font-normal text-black" href="/contact" onClick={() => setIsMenuOpen(false)}>
+                      Book a Meeting
+                      <RiArrowRightLine aria-hidden size={18} />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Decorative image side (visible on md viewports and wider) */}
+                <div className="relative hidden w-2/5 md:block border-l border-white/5">
+                  <Image
+                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80"
+                    alt="VINMOC Team"
+                    fill
+                    sizes="220px"
+                    className="object-cover opacity-35"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent" />
+                </div>
               </div>
             </motion.aside>
           </>
@@ -150,3 +169,4 @@ export default function Navbar() {
     </>
   );
 }
+

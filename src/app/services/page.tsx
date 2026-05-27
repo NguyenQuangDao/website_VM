@@ -6,12 +6,48 @@ import MagicBento from "@/components/react-bits/MagicBento";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
-import { faqs, services } from "@/lib/site-data";
+import BorderGlow from "@/components/react-bits/BorderGlow";
+import { faqs } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Services",
   description: "Investment knowledge, coaching and financial technology solutions by VINMOC Group."
 };
+
+const mockupServices = [
+  {
+    title: "Investor Education",
+    subtitle: "Professional programs & certifications",
+    description: "Professional programs, workshops and certifications to build knowledge and long-term investing mindset.",
+    href: "/contact",
+    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&q=80",
+    meta: "Investor Education"
+  },
+  {
+    title: "Investment Solutions",
+    subtitle: "Research-driven advisory",
+    description: "Research-driven strategies, portfolio solutions and advisory for global markets.",
+    href: "/contact",
+    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=1200&q=80",
+    meta: "Investment Solutions"
+  },
+  {
+    title: "Fintech Products",
+    subtitle: "AI analysis and tools",
+    description: "Technology platforms and tools designed for smarter analysis and better decisions.",
+    href: "/ecosystem",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
+    meta: "Fintech Products"
+  },
+  {
+    title: "Corporate Services",
+    subtitle: "Capital & relations support",
+    description: "Capital introduction, investor relations and strategic partnership support.",
+    href: "/contact",
+    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&q=80",
+    meta: "Corporate Services"
+  }
+];
 
 const focusSteps = [
   {
@@ -48,7 +84,8 @@ export default function ServicesPage() {
         stat={{ value: "3", label: "Trụ cột: Mindset, Skill, Tools" }}
       />
 
-      <section className="bg-white py-20 lg:py-28">
+      {/* Services Grid Section */}
+      <section className="bg-black py-20 lg:py-28 text-white relative z-10">
         <div className="section-shell">
           <SectionHeading
             label="Service categories"
@@ -61,19 +98,14 @@ export default function ServicesPage() {
           />
           <MagicBento
             className="mt-12"
-            items={services.map((service) => ({
-              title: service.title,
-              subtitle: service.shortDescription,
-              description: service.description,
-              href: service.ctaHref,
-              image: service.image,
-              meta: service.ctaLabel
-            }))}
+            items={mockupServices}
+            variant="dark"
           />
         </div>
       </section>
 
-      <section className="bg-navy-deep py-20 text-white lg:py-28">
+      {/* Service Process Section */}
+      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10">
         <div className="section-shell grid gap-12 lg:grid-cols-[0.72fr_1fr] lg:items-start">
           <SectionHeading
             align="left"
@@ -88,23 +120,24 @@ export default function ServicesPage() {
           />
           <div className="space-y-5">
             {focusSteps.map((step, index) => (
-              <article className="rounded-[22px] border border-white/10 bg-white/[0.055] p-6" key={step.title}>
+              <BorderGlow className="rounded-xl border border-white/5 bg-white/[0.01] p-6 hover:border-gold/20 transition-all" key={step.title}>
                 <div className="flex gap-5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-gold/10 font-mono text-sm font-black text-gold">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-gold/5 font-mono text-micro font-light text-gold">
                     {String(index + 1).padStart(2, "0")}
                   </div>
                   <div>
-                    <h3 className="font-heading text-2xl font-black text-white">{step.title}</h3>
-                    <p className="mt-3 text-[15px] leading-7 text-white/62">{step.description}</p>
+                    <h3 className="text-heading-md font-normal text-white">{step.title}</h3>
+                    <p className="mt-3 text-body-md font-light leading-relaxed text-white/50">{step.description}</p>
                   </div>
                 </div>
-              </article>
+              </BorderGlow>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f7f8fb] py-20 lg:py-28">
+      {/* Packages Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
             label="Pricing preview"
@@ -117,28 +150,31 @@ export default function ServicesPage() {
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {packages.map((item) => (
-              <article className="rounded-[24px] border border-black/[0.06] bg-white p-7 shadow-card" key={item.name}>
-                <h3 className="font-heading text-2xl font-black text-ink-heading">{item.name}</h3>
-                <p className="mt-4 text-[15px] leading-7 text-ink-body">{item.note}</p>
-                <ul className="mt-6 space-y-3">
-                  {["Book a Meeting", "Contact Us", "Learn more"].map((feature) => (
-                    <li className="flex items-center gap-3 text-sm font-semibold text-ink-body" key={feature}>
-                      <RiCheckLine aria-hidden className="text-gold-dark" size={18} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Link className="mt-7 inline-flex items-center gap-2 text-sm font-black text-gold-dark transition-all hover:gap-3" href="/contact">
+              <BorderGlow className="border border-white/5 bg-white/[0.01] p-6 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all flex flex-col justify-between" key={item.name}>
+                <div>
+                  <h3 className="text-heading-lg font-normal text-white">{item.name}</h3>
+                  <p className="mt-4 text-body-md font-light leading-relaxed text-white/50">{item.note}</p>
+                  <ul className="mt-6 space-y-3 border-t border-white/5 pt-4">
+                    {["Book a Meeting", "Contact Us", "Learn more"].map((feature) => (
+                      <li className="flex items-center gap-3 text-body-md font-light text-white/60" key={feature}>
+                        <RiCheckLine aria-hidden className="text-gold" size={16} />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Link className="mt-8 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3" href="/contact">
                   Book a Meeting
                   <RiArrowRightLine aria-hidden size={18} />
                 </Link>
-              </article>
+              </BorderGlow>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-28">
+      {/* FAQ Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell grid gap-12 lg:grid-cols-[0.72fr_1fr]">
           <SectionHeading
             align="left"

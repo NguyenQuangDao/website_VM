@@ -20,13 +20,13 @@ export default function SectionHeading({
   return (
     <div className={`${align === "center" ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
       {label ? (
-        <p className={`text-xs font-black uppercase tracking-[0.16em] ${inverse ? "text-gold" : "text-gold-dark"}`}>{label}</p>
+        <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{label}</p>
       ) : null}
-      <h2 className={`mt-4 font-heading text-[32px] font-black leading-[1.12] sm:text-[42px] ${inverse ? "text-white" : "text-ink-heading"}`}>
+      <h2 className="mt-3 text-display-lg md:text-display-xl font-light text-white leading-tight">
         {title}
       </h2>
       {description ? (
-        <p className={`mt-5 text-[16px] leading-8 sm:text-[17px] ${inverse ? "text-white/62" : "text-ink-body"}`}>
+        <p className="mt-5 text-body-lg font-light leading-7 text-white/50">
           {description}
         </p>
       ) : null}

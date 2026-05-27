@@ -1,39 +1,60 @@
 import Image from "next/image";
 import Link from "next/link";
-import { RiArrowRightLine } from "react-icons/ri";
+import { RiArrowRightLine, RiLinkedinBoxLine } from "react-icons/ri";
 import GlobalCTA from "@/components/GlobalCTA";
 import MagicBento from "@/components/react-bits/MagicBento";
-import LogoLoop from "@/components/react-bits/LogoLoop";
-import PageHero from "@/components/shared/PageHero";
+import Hero from "@/components/Hero";
 import SectionHeading from "@/components/shared/SectionHeading";
-import StatGrid from "@/components/shared/StatGrid";
 import TiltedCard from "@/components/shared/TiltedCard";
-import { blogPosts, partners, products, services, stats, teamMembers, values } from "@/lib/site-data";
+import BorderGlow from "@/components/react-bits/BorderGlow";
+import { blogPosts, products, services, teamMembers, values } from "@/lib/site-data";
 
 export default function HomePage() {
-  const featuredServices = services.slice(0, 3);
+  const featuredServices = services.slice(0, 4); // Show 4 main services
   const featuredPosts = blogPosts.slice(0, 3);
+
+  // Custom Bento layout mapping for Ecosystem
+  const bentoProducts = [
+    {
+      title: "VINMOC Academy",
+      subtitle: "Structured learning paths from beginner to advanced.",
+      tag: "Academy",
+      image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
+      href: "/ecosystem",
+      colSpan: "lg:row-span-2"
+    },
+    {
+      title: "VINMOC Research",
+      subtitle: "Market insights and actionable reports.",
+      tag: "Research",
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80",
+      href: "/ecosystem",
+      colSpan: "lg:col-span-1"
+    },
+    {
+      title: "VINMOC Connect",
+      subtitle: "Events, communities and networking opportunities.",
+      tag: "Connect",
+      image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+      href: "/ecosystem",
+      colSpan: "lg:col-span-1"
+    },
+    {
+      title: "VINMOC Invest",
+      subtitle: "Smart investment solutions for long-term growth.",
+      tag: "Invest",
+      image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&q=80",
+      href: "/ecosystem",
+      colSpan: "lg:row-span-2"
+    }
+  ];
 
   return (
     <>
-      <PageHero
-        title="Empowering Global Investors Through Knowledge & Technology"
-        description="Trao quyền cho nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại."
-        primaryLabel="Book a Meeting"
-        primaryHref="/contact"
-        secondaryLabel="Explore"
-        secondaryHref="/ecosystem"
-        image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80"
-        stat={{ value: "350+", label: "Sự kiện, workshop và chương trình cộng đồng" }}
-      />
+      <Hero />
 
-      <section className="-mt-14 bg-white pb-20">
-        <div className="section-shell relative z-20">
-          <StatGrid stats={stats} />
-        </div>
-      </section>
-
-      <section className="bg-white py-20 lg:py-28">
+      {/* About Section */}
+      <section className="bg-black py-20 lg:py-28 relative z-10 border-t border-white/5">
         <div className="section-shell grid gap-12 lg:grid-cols-[0.92fr_1fr] lg:items-center">
           <div className="max-w-xl">
             <SectionHeading
@@ -46,31 +67,35 @@ export default function HomePage() {
               }
               description="VINMOC Group trang bị cho nhà đầu tư kiến thức, công cụ và hệ thống đúng để đạt được tăng trưởng bền vững trên thị trường tài chính."
             />
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {values.slice(0, 4).map((value) => (
-                <div className="rounded-[18px] border border-black/[0.06] bg-white p-4 shadow-card" key={value}>
-                  <p className="font-heading text-sm font-black text-ink-heading">{value}</p>
-                </div>
+                <BorderGlow className="border border-white/5 bg-white/[0.01] p-4 shadow-card hover:border-gold/20 transition-all" key={value.title}>
+                  <h3 className="text-heading-sm font-normal text-white">{value.title}</h3>
+                  <p className="text-body-md font-light text-white/50 mt-1">{value.description}</p>
+                </BorderGlow>
               ))}
             </div>
-            <Link className="mt-8 inline-flex items-center gap-2 text-sm font-black text-gold-dark transition-all hover:gap-3" href="/about">
+            <Link className="mt-8 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3" href="/about">
               Learn more
               <RiArrowRightLine aria-hidden size={18} />
             </Link>
           </div>
 
-          <TiltedCard
-            imageSrc="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80"
-            altText="VINMOC team collaboration"
-            containerHeight="560px"
-            rotateAmplitude={7}
-            scaleOnHover={1.02}
-            showTooltip={false}
-          />
+          <div className="relative">
+            <TiltedCard
+              imageSrc="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80"
+              altText="VINMOC team collaboration"
+              containerHeight="520px"
+              rotateAmplitude={5}
+              scaleOnHover={1.01}
+              showTooltip={false}
+            />
+          </div>
         </div>
       </section>
 
-      <section className="bg-navy-deep py-20 text-white lg:py-28">
+      {/* Services Section */}
+      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
             inverse
@@ -97,36 +122,66 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-[#f7f8fb] py-20 lg:py-28">
+      {/* Ecosystem Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell">
-          <div className="grid gap-10 lg:grid-cols-[0.78fr_1fr] lg:items-end">
-            <SectionHeading
-              align="left"
-              label="Ecosystem"
-              title={
-                <>
-                  Hệ sinh thái sản phẩm <span className="gradient-text">VINMOC Group</span>
-                </>
-              }
-              description="Mỗi sản phẩm giữ một vai trò trong hành trình tri thức, công nghệ và cộng đồng đầu tư."
-            />
-            <LogoLoop logos={partners} />
-          </div>
-          <MagicBento
-            className="mt-12"
-            items={products.map((product) => ({
-              title: product.name,
-              subtitle: product.tag,
-              description: product.description,
-              href: "/ecosystem",
-              image: product.image,
-              meta: "Product"
-            }))}
+          <SectionHeading
+            align="center"
+            label="Ecosystem"
+            title={
+              <>
+                Hệ sinh thái sản phẩm <span className="gradient-text">VINMOC Group</span>
+              </>
+            }
+            description="Mỗi sản phẩm giữ một vai trò trong hành trình tri thức, công nghệ và cộng đồng đầu tư."
           />
+          
+          {/* Custom 3-Column Bento Grid Layout matching mockups */}
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {bentoProducts.map((item, index) => (
+              <Link aria-label={item.title} className={`${item.colSpan} block`} href={item.href} key={item.title}>
+                <BorderGlow className="h-full border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
+                  <div className="group relative flex min-h-[300px] lg:h-full flex-col overflow-hidden rounded-[22px] p-6 justify-between">
+                    {item.image ? (
+                      <div className="absolute inset-0 opacity-20 transition-opacity duration-500 group-hover:opacity-30">
+                        <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+                        <div className="absolute inset-0 bg-black/80" />
+                      </div>
+                    ) : null}
+
+                    <div className="relative z-10 flex h-full flex-col justify-between gap-12">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gold">
+                          <span className="font-heading text-body-lg font-light">{item.tag.slice(0, 1)}</span>
+                        </div>
+                        <span className="font-mono text-micro font-light text-white/30">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <div>
+                        <p className="text-micro font-light uppercase tracking-[0.12em] text-gold">{item.tag}</p>
+                        <h3 className="mt-2 text-heading-md font-normal text-white leading-snug">{item.title}</h3>
+                        <p className="mt-2 text-body-md font-light leading-relaxed text-white/50">{item.subtitle}</p>
+                      </div>
+
+                      <div className="mt-auto pt-6">
+                        <span className="inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all duration-300 group-hover:gap-3">
+                          Explore
+                          <span aria-hidden>→</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </BorderGlow>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-28">
+      {/* Trust Hub Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
             label="Trust hub"
@@ -140,37 +195,45 @@ export default function HomePage() {
           <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="grid gap-5 md:grid-cols-3">
               {featuredPosts.map((post) => (
-                <article className="group overflow-hidden rounded-[22px] border border-black/[0.06] bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover" key={post.id}>
+                <article className="group overflow-hidden rounded-[22px] border border-white/5 bg-white/[0.01] shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/20" key={post.id}>
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image src={post.coverImage} alt={post.title} fill sizes="(min-width: 1024px) 25vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
-                    <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-[10px] font-black uppercase tracking-[0.08em] text-navy">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                    <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-micro-cap font-normal uppercase tracking-[0.08em] text-black">
                       {post.category}
                     </span>
                   </div>
                   <div className="p-5">
-                    <h3 className="font-heading text-base font-bold leading-snug text-ink-heading">{post.title}</h3>
-                    <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink-body">{post.excerpt}</p>
+                    <h3 className="text-heading-sm font-normal leading-snug text-white group-hover:text-gold transition-colors">{post.title}</h3>
+                    <p className="mt-3 line-clamp-2 text-body-md font-light leading-relaxed text-white/50">{post.excerpt}</p>
                   </div>
                 </article>
               ))}
             </div>
-            <div className="rounded-[24px] border border-black/[0.06] bg-navy p-6 text-white shadow-card-lg">
-              <p className="text-xs font-black uppercase tracking-[0.14em] text-gold">Team preview</p>
-              <h3 className="mt-4 font-heading text-3xl font-black leading-tight">Core team dẫn dắt hệ sinh thái VINMOC</h3>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                {teamMembers.map((member) => (
-                  <div className="rounded-[18px] border border-white/10 bg-white/[0.055] p-4" key={member.id}>
-                    <p className="font-heading text-sm font-bold text-white">{member.name}</p>
-                    <p className="mt-1 text-xs text-white/50">{member.role}</p>
-                  </div>
-                ))}
+            
+            <BorderGlow className="rounded-[24px] border border-white/5 bg-white/[0.01] p-6 text-white shadow-card-lg flex flex-col justify-between">
+              <div>
+                <p className="text-micro font-light uppercase tracking-[0.14em] text-gold">Team preview</p>
+                <h3 className="mt-4 text-display-md font-light leading-tight">Core team dẫn dắt hệ sinh thái VINMOC</h3>
+                <div className="mt-6 grid grid-cols-2 gap-3">
+                  {teamMembers.map((member) => (
+                    <div className="rounded-xl border border-white/5 bg-white/[0.02] p-4 flex flex-col justify-between" key={member.id}>
+                      <div>
+                        <p className="text-body-md font-normal text-white">{member.name}</p>
+                        <p className="mt-1 text-micro font-light text-white/40">{member.role}</p>
+                      </div>
+                      <a href={member.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center text-white/30 hover:text-gold transition-colors">
+                        <RiLinkedinBoxLine size={18} />
+                      </a>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <Link className="mt-7 inline-flex items-center gap-2 text-sm font-black text-gold transition-all hover:gap-3" href="/team">
+              <Link className="mt-7 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3" href="/team">
                 Explore team
                 <RiArrowRightLine aria-hidden size={18} />
               </Link>
-            </div>
+            </BorderGlow>
           </div>
         </div>
       </section>

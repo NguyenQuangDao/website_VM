@@ -10,7 +10,7 @@ type FAQAccordionProps = {
   inverse?: boolean;
 };
 
-export default function FAQAccordion({ items, inverse = false }: FAQAccordionProps) {
+export default function FAQAccordion({ items }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -21,28 +21,22 @@ export default function FAQAccordion({ items, inverse = false }: FAQAccordionPro
         return (
           <article
             className={`overflow-hidden rounded-[20px] border transition-colors ${
-              inverse
-                ? isOpen
-                  ? "border-gold/30 bg-white/[0.075]"
-                  : "border-white/10 bg-white/[0.045]"
-                : isOpen
-                  ? "border-gold/30 bg-white shadow-card-hover"
-                  : "border-black/[0.06] bg-white shadow-card"
+              isOpen
+                ? "border-gold/30 bg-white/[0.04] shadow-card-hover"
+                : "border-white/5 bg-white/[0.01] shadow-card"
             }`}
             key={item.question}
           >
             <button
               aria-expanded={isOpen}
-              className={`flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-heading text-base font-bold transition-colors sm:text-lg ${
-                inverse ? "text-white hover:text-gold" : "text-ink-heading hover:text-gold-dark"
-              }`}
+              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-heading-sm font-normal text-white hover:text-gold transition-colors sm:text-heading-md"
               onClick={() => setOpenIndex(isOpen ? -1 : index)}
               type="button"
             >
               {item.question}
               <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                  isOpen ? "bg-gold text-navy" : inverse ? "bg-white/10 text-white/60" : "bg-navy/5 text-ink-muted"
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                  isOpen ? "bg-gold text-black" : "bg-white/5 text-white/60"
                 }`}
               >
                 {isOpen ? <RiSubtractLine aria-hidden size={18} /> : <RiAddLine aria-hidden size={18} />}
@@ -56,7 +50,7 @@ export default function FAQAccordion({ items, inverse = false }: FAQAccordionPro
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.28, ease: "easeInOut" }}
                 >
-                  <div className={`border-t px-5 pb-6 pt-4 text-[15px] leading-7 ${inverse ? "border-white/10 text-white/62" : "border-black/5 text-ink-body"}`}>
+                  <div className="border-t border-white/5 px-5 pb-6 pt-4 text-body-md font-light leading-relaxed text-white/50">
                     {item.answer}
                   </div>
                 </motion.div>
