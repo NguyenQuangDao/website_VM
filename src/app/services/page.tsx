@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { RiArrowRightLine, RiCheckLine } from "react-icons/ri";
 import GlobalCTA from "@/components/GlobalCTA";
-import MagicBento from "@/components/react-bits/MagicBento";
 import FAQAccordion from "@/components/shared/FAQAccordion";
 import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import { faqs } from "@/lib/site-data";
+import ScrollStack, { ScrollStackItem } from "@/components/react-bits/ScrollStack";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -96,11 +97,41 @@ export default function ServicesPage() {
             }
             description="Mỗi nhóm dịch vụ có CTA rõ ràng, lợi ích cụ thể và liên kết về trang liên hệ để đặt lịch."
           />
-          <MagicBento
-            className="mt-12"
-            items={mockupServices}
-            variant="dark"
-          />
+          <div className="mt-12">
+            <ScrollStack useWindowScroll={true} itemDistance={100} baseScale={0.88} rotationAmount={2} blurAmount={1}>
+              {mockupServices.map((service, index) => (
+                <ScrollStackItem key={service.title} itemClassName="h-auto min-h-[420px] md:min-h-0 md:h-[450px] border border-white/10 bg-[#0c0c0c]/90 rounded-[32px] p-8 md:p-12 shadow-2xl backdrop-blur-md">
+                  <div className="grid md:grid-cols-2 gap-8 h-full items-center">
+                    <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-white/5 h-[200px] md:h-full">
+                      <Image
+                        src={service.image}
+                        alt={service.title}
+                        fill
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-col text-left justify-center">
+                      <span className="font-mono text-heading-md font-light text-gold">0{index + 1}</span>
+                      <h3 className="mt-2 text-display-md text-white font-normal leading-tight">{service.title}</h3>
+                      <p className="mt-2 text-micro font-light uppercase tracking-[0.1em] text-gold">{service.subtitle}</p>
+                      <p className="mt-4 text-body-md font-light leading-relaxed text-white/60">{service.description}</p>
+                      
+                      <div className="mt-6">
+                        <Link
+                          className="btn-gold inline-flex h-11 items-center justify-center gap-2 px-6 text-button-sm font-normal"
+                          href={service.href}
+                        >
+                          Book Consultation
+                          <RiArrowRightLine size={16} />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </ScrollStackItem>
+              ))}
+            </ScrollStack>
+          </div>
         </div>
       </section>
 

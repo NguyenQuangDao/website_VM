@@ -145,7 +145,7 @@ export default function AboutGalleryHub() {
           <div className="w-full h-[500px] md:h-[600px] border border-white/5 bg-white/[0.01] rounded-[24px] overflow-hidden">
             <ScrollStack useWindowScroll={false} itemDistance={60} baseScale={0.88}>
               {galleryImages.map((img, idx) => (
-                <ScrollStackItem key={img.id} itemClassName="border border-white/10 bg-[#070707] shadow-xl">
+                <ScrollStackItem key={img.id} itemClassName="h-80 border border-white/10 bg-[#070707] shadow-xl">
                   <div className="grid md:grid-cols-2 gap-6 h-full items-center p-2">
                     <div className="relative h-full w-full rounded-2xl overflow-hidden min-h-[160px] md:min-h-0 bg-white/5">
                       <Image src={img.image} alt={img.text} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />

@@ -8,6 +8,7 @@ import SectionHeading from "@/components/shared/SectionHeading";
 import TiltedCard from "@/components/shared/TiltedCard";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import { blogPosts, products, services, teamMembers, values } from "@/lib/site-data";
+import HomeGalleryHub from "@/components/HomeGalleryHub";
 
 export default function HomePage() {
   const featuredServices = services.slice(0, 4); // Show 4 main services
@@ -177,6 +178,23 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Corporate Gallery Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
+        <div className="section-shell">
+          <SectionHeading
+            align="center"
+            label="Life at VINMOC"
+            title={
+              <>
+                Không gian sáng tạo <span className="gradient-text">tại VINMOC Group</span>
+              </>
+            }
+            description="Môi trường làm việc hiện đại, các hoạt động văn hóa và khoảnh khắc đáng nhớ."
+          />
+          <HomeGalleryHub />
         </div>
       </section>
 
