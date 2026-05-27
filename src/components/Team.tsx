@@ -1,19 +1,19 @@
 "use client";
 
 import { Avatar, Button, Card, CardBody, CardFooter, Chip, Divider, Tooltip } from "@heroui/react";
-import { RiGithubLine, RiLinkedinLine, RiTwitterLine } from "react-icons/ri";
+import { RiFacebookLine, RiGlobalLine, RiLinkedinLine } from "react-icons/ri";
 
 const teamMembers = [
-  { name: "Alex Johnson", role: "CEO & Founder", skills: ["Strategy", "Leadership"], color: "#6C63FF" },
-  { name: "Sarah Chen", role: "Lead Designer", skills: ["UI/UX", "Figma"], color: "#00C9A7" },
-  { name: "Mike Davis", role: "Tech Lead", skills: ["React", "Node.js"], color: "#FF6B6B" },
-  { name: "Emma Wilson", role: "Marketing Dir.", skills: ["SEO", "Growth"], color: "#FFB800" }
+  { name: "Leadership Team", role: "Chiến lược & định hướng", skills: ["Vision", "Growth"], color: "#6C63FF" },
+  { name: "Investment Experts", role: "Chuyên gia đầu tư", skills: ["Research", "Risk"], color: "#00C9A7" },
+  { name: "Education Team", role: "Đào tạo & coaching", skills: ["Workshop", "Mentoring"], color: "#FF6B6B" },
+  { name: "Technology Team", role: "Fintech & AI", skills: ["Ebila AI", "Data"], color: "#FFB800" }
 ];
 
 const socialLinks = [
   { label: "LinkedIn", icon: RiLinkedinLine },
-  { label: "Twitter", icon: RiTwitterLine },
-  { label: "GitHub", icon: RiGithubLine }
+  { label: "Facebook", icon: RiFacebookLine },
+  { label: "Website", icon: RiGlobalLine }
 ];
 
 export default function Team() {
@@ -24,10 +24,10 @@ export default function Team() {
           Team
         </Chip>
         <h2 className="mt-6 text-[34px] font-bold leading-tight sm:text-[40px]">
-          Senior specialists, <span className="gradient-text">one delivery rhythm</span>
+          Core team dẫn dắt <span className="gradient-text">hệ sinh thái VINMOC</span>
         </h2>
         <p className="mt-4 text-[17px] leading-8 text-[#718096]">
-          Cross-functional leadership keeps every project clear, fast, and accountable.
+          Đội ngũ lãnh đạo, chuyên gia đầu tư, đào tạo và công nghệ cùng vận hành một hệ sinh thái hướng tới nhà đầu tư toàn cầu.
         </p>
       </div>
 

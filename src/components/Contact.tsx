@@ -1,35 +1,36 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { Button, Card, CardBody, Checkbox, Chip, Input, Radio, RadioGroup, Select, SelectItem, Textarea } from "@heroui/react";
+import { Button, Card, CardBody, Checkbox, Chip, Input, Select, SelectItem, Textarea } from "@heroui/react";
 import {
   RiArrowRightLine,
-  RiBehanceLine,
-  RiDribbbleLine,
+  RiFacebookLine,
+  RiGlobalLine,
   RiLinkedinLine,
   RiMailLine,
   RiMapPinLine,
   RiPhoneLine,
   RiSendPlaneLine,
   RiTimeLine,
-  RiTwitterLine,
-  RiUserLine
+  RiUserLine,
+  RiYoutubeLine
 } from "react-icons/ri";
 
 const contactItems = [
-  { label: "Location", value: "San Francisco, CA", icon: RiMapPinLine },
-  { label: "Phone", value: "+1 (555) 019-2847", icon: RiPhoneLine },
-  { label: "Email", value: "hello@nexus.studio", icon: RiMailLine },
-  { label: "Hours", value: "Mon-Fri, 9AM-6PM", icon: RiTimeLine }
+  { label: "Kênh Việt Nam", value: "VINMOC Group Vietnam", icon: RiMapPinLine },
+  { label: "Kênh quốc tế", value: "Global investor support", icon: RiGlobalLine },
+  { label: "Email", value: "contact@vinmoc.com", icon: RiMailLine },
+  { label: "Thời gian", value: "Mon-Fri, 9AM-6PM", icon: RiTimeLine }
 ];
 
-const serviceOptions = ["Web Development", "Mobile Apps", "UI/UX Design", "Cloud Solutions", "Digital Marketing", "Cybersecurity"];
+const needOptions = ["Tư vấn đầu tư", "Huấn luyện đầu tư", "Ebila AI / Công nghệ", "Hợp tác / Affiliate", "Ứng tuyển", "Khác"];
+const roleOptions = ["Nhà đầu tư", "Đối tác", "Ứng viên", "Học viên", "Khác"];
 
 const socialLinks = [
   { label: "LinkedIn", icon: RiLinkedinLine },
-  { label: "Twitter", icon: RiTwitterLine },
-  { label: "Dribbble", icon: RiDribbbleLine },
-  { label: "Behance", icon: RiBehanceLine }
+  { label: "Facebook", icon: RiFacebookLine },
+  { label: "YouTube", icon: RiYoutubeLine },
+  { label: "Website", icon: RiGlobalLine }
 ];
 
 const inputClassNames = {
@@ -70,10 +71,10 @@ export default function Contact() {
           Contact
         </Chip>
         <h2 className="mt-6 text-[34px] font-bold leading-tight sm:text-[40px]">
-          Let us shape your <span className="gradient-text">next launch</span>
+          Kết nối với <span className="gradient-text">VINMOC Group</span>
         </h2>
         <p className="mt-4 text-[17px] leading-8 text-[#718096]">
-          Share the challenge, timeline, and ambition. We will respond with a focused next step.
+          Chọn đúng nhu cầu để đội ngũ VINMOC phản hồi về tư vấn, đào tạo, công nghệ, hợp tác hoặc tuyển dụng.
         </p>
 
         <div className="mt-8 space-y-4">
@@ -99,14 +100,7 @@ export default function Contact() {
             const Icon = social.icon;
 
             return (
-              <Button
-                aria-label={social.label}
-                className="neu-raised h-12 w-12 min-w-12 text-[#4A5568]"
-                isIconOnly
-                key={social.label}
-                radius="full"
-                variant="light"
-              >
+              <Button aria-label={social.label} className="neu-raised h-12 w-12 min-w-12 text-[#4A5568]" isIconOnly key={social.label} radius="full" variant="light">
                 <Icon aria-hidden size={20} />
               </Button>
             );
@@ -118,72 +112,45 @@ export default function Contact() {
         <CardBody className="p-6 sm:p-8">
           <form onSubmit={handleSubmit}>
             <div className="grid gap-0 md:grid-cols-2 md:gap-4">
-              <Input
-                classNames={inputClassNames}
-                isRequired
-                label="Name"
-                labelPlacement="outside"
-                placeholder="Your name"
-                startContent={<RiUserLine aria-hidden className="text-primary" size={20} />}
-              />
-              <Input
-                classNames={inputClassNames}
-                isRequired
-                label="Email"
-                labelPlacement="outside"
-                placeholder="you@company.com"
-                startContent={<RiMailLine aria-hidden className="text-primary" size={20} />}
-                type="email"
-              />
+              <Input classNames={inputClassNames} isRequired label="Họ và tên" labelPlacement="outside" placeholder="Tên của bạn" startContent={<RiUserLine aria-hidden className="text-primary" size={20} />} />
+              <Input classNames={inputClassNames} isRequired label="Email" labelPlacement="outside" placeholder="you@example.com" startContent={<RiMailLine aria-hidden className="text-primary" size={20} />} type="email" />
             </div>
+            <Input classNames={inputClassNames} isRequired label="Số điện thoại" labelPlacement="outside" placeholder="+84..." startContent={<RiPhoneLine aria-hidden className="text-primary" size={20} />} />
 
-            <Select
-              classNames={{
-                base: "mb-4",
-                label: "text-[#718096] font-medium text-sm",
-                trigger: "neu-pressed border-none bg-[#E8EDF2] rounded-2xl min-h-14 px-4",
-                value: "text-[#2D3748]"
-              }}
-              isRequired
-              label="Service"
-              labelPlacement="outside"
-              placeholder="Select a service"
-            >
-              {serviceOptions.map((service) => (
-                <SelectItem key={service}>
-                  {service}
-                </SelectItem>
-              ))}
-            </Select>
-
-            <RadioGroup
-              className="mb-4"
-              classNames={{
-                label: "text-[#718096] font-medium text-sm mb-2",
-                wrapper: "grid grid-cols-1 gap-3 sm:grid-cols-3"
-              }}
-              color="primary"
-              defaultValue="launch"
-              label="Project priority"
-              orientation="horizontal"
-            >
-              {[
-                ["launch", "Launch"],
-                ["redesign", "Redesign"],
-                ["scale", "Scale"]
-              ].map(([value, label]) => (
-                <Radio
-                  classNames={{
-                    base: "neu-flat m-0 max-w-none rounded-xl px-4 py-3 data-[selected=true]:neu-pressed",
-                    label: "text-sm font-semibold text-[#4A5568]"
-                  }}
-                  key={value}
-                  value={value}
-                >
-                  {label}
-                </Radio>
-              ))}
-            </RadioGroup>
+            <div className="grid gap-0 md:grid-cols-2 md:gap-4">
+              <Select
+                classNames={{
+                  base: "mb-4",
+                  label: "text-[#718096] font-medium text-sm",
+                  trigger: "neu-pressed border-none bg-[#E8EDF2] rounded-2xl min-h-14 px-4",
+                  value: "text-[#2D3748]"
+                }}
+                isRequired
+                label="Vai trò"
+                labelPlacement="outside"
+                placeholder="Chọn vai trò"
+              >
+                {roleOptions.map((role) => (
+                  <SelectItem key={role}>{role}</SelectItem>
+                ))}
+              </Select>
+              <Select
+                classNames={{
+                  base: "mb-4",
+                  label: "text-[#718096] font-medium text-sm",
+                  trigger: "neu-pressed border-none bg-[#E8EDF2] rounded-2xl min-h-14 px-4",
+                  value: "text-[#2D3748]"
+                }}
+                isRequired
+                label="Nhu cầu"
+                labelPlacement="outside"
+                placeholder="Chọn nhu cầu"
+              >
+                {needOptions.map((need) => (
+                  <SelectItem key={need}>{need}</SelectItem>
+                ))}
+              </Select>
+            </div>
 
             <Textarea
               classNames={{
@@ -193,14 +160,14 @@ export default function Contact() {
                 inputWrapper: "neu-pressed border-none bg-[#E8EDF2] rounded-2xl min-h-32 px-4 py-3"
               }}
               isRequired
-              label="Message"
+              label="Nội dung chi tiết"
               labelPlacement="outside"
               minRows={4}
-              placeholder="Tell us about your goals, timeline, and current blockers."
+              placeholder="Chia sẻ mục tiêu đầu tư, nhu cầu hợp tác, tuyển dụng hoặc nội dung bạn muốn VINMOC hỗ trợ."
             />
 
             <Checkbox className="neu-flat mb-5 rounded-xl p-3" color="primary" isRequired>
-              <span className="text-sm text-[#4A5568]">I agree to the Privacy Policy</span>
+              <span className="text-sm text-[#4A5568]">Tôi đồng ý với Chính sách bảo mật và cho phép VINMOC liên hệ lại.</span>
             </Checkbox>
 
             <Button
@@ -212,12 +179,12 @@ export default function Contact() {
               startContent={!isSubmitting ? <RiSendPlaneLine aria-hidden size={19} /> : null}
               type="submit"
             >
-              Send Message
+              Gửi thông tin
             </Button>
 
             {isSubmitted ? (
               <Chip className="neu-badge mt-5 text-secondary" color="success" variant="flat">
-                Message queued
+                Thông tin đã được ghi nhận
               </Chip>
             ) : null}
           </form>

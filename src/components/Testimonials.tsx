@@ -6,19 +6,19 @@ import { RiArrowLeftLine, RiArrowRightLine, RiDoubleQuotesL, RiStarFill } from "
 
 const testimonials = [
   {
-    quote: "NEXUS translated our scattered product ideas into a focused launch plan, then shipped the platform ahead of schedule.",
-    name: "Maya Thompson",
-    company: "COO, Orbit Finance"
+    quote: "VINMOC giúp tôi hệ thống lại tư duy đầu tư, có lộ trình học rõ ràng và kỷ luật hơn khi ra quyết định.",
+    name: "Học viên đầu tư",
+    company: "Cộng đồng VINMOC"
   },
   {
-    quote: "The team balanced beautiful design with technical discipline. Our new customer portal is faster, clearer, and easier to scale.",
-    name: "Daniel Park",
-    company: "VP Product, Harbor Cloud"
+    quote: "Các chương trình huấn luyện tạo cảm giác được đồng hành dài hạn, không chỉ học kiến thức mà còn rèn phương pháp.",
+    name: "Nhà đầu tư cá nhân",
+    company: "Investment Coaching"
   },
   {
-    quote: "They felt like an embedded growth team from day one. Strategy, UX, engineering, and analytics all moved together.",
-    name: "Linh Nguyen",
-    company: "Founder, Bloom Retail"
+    quote: "Hệ sinh thái Ebila mở ra cách tiếp cận mới giữa giáo dục, dữ liệu và công nghệ cho nhà đầu tư hiện đại.",
+    name: "Đối tác công nghệ",
+    company: "Fintech Ecosystem"
   }
 ];
 
@@ -54,10 +54,10 @@ export default function Testimonials() {
               Testimonials
             </Chip>
             <h2 className="mt-6 text-[34px] font-bold leading-tight sm:text-[40px]">
-              Trusted by teams that <span className="gradient-text">move fast</span>
+              Niềm tin từ học viên, nhà đầu tư và <span className="gradient-text">đối tác</span>
             </h2>
             <p className="mt-4 text-[17px] leading-8 text-[#718096]">
-              Leaders choose NEXUS when quality, clarity, and launch speed all matter.
+              Khu vực testimonial có thể thay bằng đánh giá thật khi VINMOC cung cấp danh sách khách hàng/học viên.
             </p>
           </div>
 
@@ -94,13 +94,7 @@ export default function Testimonials() {
           </div>
 
           <div className="mt-9 flex items-center justify-center gap-4">
-            <Button
-              aria-label="Previous testimonial"
-              className="neu-raised h-12 w-12 min-w-12 text-[#4A5568]"
-              isIconOnly
-              radius="full"
-              onPress={goToPrevious}
-            >
+            <Button aria-label="Previous testimonial" className="neu-raised h-12 w-12 min-w-12 text-[#4A5568]" isIconOnly radius="full" onPress={goToPrevious}>
               <RiArrowLeftLine aria-hidden size={20} />
             </Button>
             <div className="flex items-center gap-2">
@@ -117,13 +111,7 @@ export default function Testimonials() {
                 />
               ))}
             </div>
-            <Button
-              aria-label="Next testimonial"
-              className="neu-raised h-12 w-12 min-w-12 text-[#4A5568]"
-              isIconOnly
-              radius="full"
-              onPress={goToNext}
-            >
+            <Button aria-label="Next testimonial" className="neu-raised h-12 w-12 min-w-12 text-[#4A5568]" isIconOnly radius="full" onPress={goToNext}>
               <RiArrowRightLine aria-hidden size={20} />
             </Button>
           </div>

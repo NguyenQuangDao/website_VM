@@ -14,7 +14,16 @@ import {
 } from "@heroui/react";
 import { RiArrowRightLine } from "react-icons/ri";
 
-const navItems = ["Home", "About", "Services", "Portfolio", "Team", "Contact"];
+const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Ecosystem", href: "#ecosystem" },
+  { label: "Blog", href: "#blog" },
+  { label: "Team", href: "#team" },
+  { label: "Career", href: "#career" },
+  { label: "Contact", href: "#contact" }
+];
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,30 +46,30 @@ export default function Navbar() {
       <NavbarContent justify="start">
         <NavbarMenuToggle aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} className="lg:hidden" />
         <NavbarBrand className="gap-3">
-          <Link aria-label="NEXUS home" className="gap-3" color="foreground" href="#home" onPress={() => setActiveItem("Home")}>
+          <Link aria-label="VINMOC home" className="gap-3" color="foreground" href="#home" onPress={() => setActiveItem("Home")}>
             <span className="neu-icon-circle flex !h-8 !w-8 items-center justify-center rounded-full">
               <span className="block h-2 w-2 rounded-full bg-primary" />
             </span>
-            <span className="gradient-text font-heading text-[28px] font-bold leading-none">NEXUS</span>
+            <span className="gradient-text font-heading text-[28px] font-bold leading-none">VINMOC</span>
           </Link>
         </NavbarBrand>
       </NavbarContent>
 
-      <NavbarContent className="hidden gap-1 lg:flex" justify="center">
+      <NavbarContent className="hidden gap-0.5 lg:flex" justify="center">
         {navItems.map((item) => {
-          const isActive = activeItem === item;
+          const isActive = activeItem === item.label;
 
           return (
-            <NavbarItem key={item} isActive={isActive}>
+            <NavbarItem key={item.label} isActive={isActive}>
               <Link
-                className={`group relative rounded-full px-4 py-2 text-[15px] font-medium text-[#4A5568] transition-colors hover:text-primary ${
+                className={`group relative rounded-full px-3 py-2 text-[14px] font-medium text-[#4A5568] transition-colors hover:text-primary xl:px-4 xl:text-[15px] ${
                   isActive ? "neu-pressed text-primary" : ""
                 }`}
                 color="foreground"
-                href={`#${item.toLowerCase()}`}
-                onPress={() => setActiveItem(item)}
+                href={item.href}
+                onPress={() => setActiveItem(item.label)}
               >
-                {item}
+                {item.label}
                 {!isActive ? (
                   <span className="absolute bottom-0 left-4 right-4 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-primary to-secondary transition-transform duration-200 group-hover:scale-x-100" />
                 ) : null}
@@ -81,23 +90,23 @@ export default function Navbar() {
             size="md"
             onPress={() => setActiveItem("Contact")}
           >
-            Get Started
+            Book a Meeting
           </Button>
         </NavbarItem>
       </NavbarContent>
 
       <NavbarMenu className="neu-bg border-t border-white/60 pt-4">
         {navItems.map((item) => (
-          <NavbarMenuItem key={item}>
+          <NavbarMenuItem key={item.label}>
             <Link
               className="neu-flat mb-3 block w-full rounded-2xl px-5 py-4 text-[15px] font-semibold text-[#4A5568]"
-              href={`#${item.toLowerCase()}`}
+              href={item.href}
               onPress={() => {
-                setActiveItem(item);
+                setActiveItem(item.label);
                 setIsMenuOpen(false);
               }}
             >
-              {item}
+              {item.label}
             </Link>
           </NavbarMenuItem>
         ))}
@@ -113,7 +122,7 @@ export default function Navbar() {
               setIsMenuOpen(false);
             }}
           >
-            Get Started
+            Book a Meeting
           </Button>
         </NavbarMenuItem>
       </NavbarMenu>
