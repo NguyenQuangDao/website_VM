@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { RiArrowRightLine } from "react-icons/ri";
 import SplitText from "@/components/react-bits/SplitText";
 import BorderGlow from "@/components/react-bits/BorderGlow";
+import Particles from "@/components/react-bits/Particles";
 
 type PageHeroProps = {
   title: string;
@@ -33,6 +34,20 @@ export default function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-black pt-28 text-white lg:pt-32 border-b border-white/5">
+      {/* Particles background */}
+      <div className="absolute inset-0 -z-10 pointer-events-none opacity-45">
+        <Particles
+          particleCount={140}
+          particleSpread={8}
+          speed={0.15}
+          particleColors={["#d4af37", "#ffffff", "#aa7c11"]}
+          moveParticlesOnHover={true}
+          particleHoverFactor={1.2}
+          alphaParticles={true}
+          particleBaseSize={90}
+          sizeRandomness={0.8}
+        />
+      </div>
       {/* Subtle gold radial background spot */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(212,175,55,0.08),transparent_28%)] pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-black pointer-events-none" />

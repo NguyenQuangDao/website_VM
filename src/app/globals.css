@@ -5,7 +5,7 @@
   --color-gold: #d4af37;
   --color-gold-dark: #b8901c;
   --color-gold-light: #f3d470;
-  
+
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -84,6 +84,7 @@
 }
 
 @layer components {
+
   /* Buttons */
   .btn-gold {
     border-radius: var(--radius-pill);
@@ -147,7 +148,7 @@
 /* Custom utilities */
 @layer utilities {
   .section-shell {
-    width: min(calc(100% - 32px), 1280px);
+    width: min(calc(100% - 32px), 1440px);
     margin-inline: auto;
   }
 
@@ -362,6 +363,7 @@
   letter-spacing: -1.4px;
   font-feature-settings: "ss01";
 }
+
 @utility text-display-xl {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 48px;
@@ -370,6 +372,7 @@
   letter-spacing: -0.96px;
   font-feature-settings: "ss01";
 }
+
 @utility text-display-lg {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 32px;
@@ -378,6 +381,7 @@
   letter-spacing: -0.64px;
   font-feature-settings: "ss01";
 }
+
 @utility text-display-md {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 26px;
@@ -386,6 +390,7 @@
   letter-spacing: -0.26px;
   font-feature-settings: "ss01";
 }
+
 @utility text-heading-lg {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 22px;
@@ -394,6 +399,7 @@
   letter-spacing: -0.22px;
   font-feature-settings: "ss01";
 }
+
 @utility text-heading-md {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 20px;
@@ -402,6 +408,7 @@
   letter-spacing: -0.2px;
   font-feature-settings: "ss01";
 }
+
 @utility text-heading-sm {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 18px;
@@ -410,6 +417,7 @@
   letter-spacing: 0px;
   font-feature-settings: "ss01";
 }
+
 @utility text-body-lg {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 16px;
@@ -418,6 +426,7 @@
   letter-spacing: 0px;
   font-feature-settings: "ss01";
 }
+
 @utility text-body-md {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 15px;
@@ -426,6 +435,7 @@
   letter-spacing: 0px;
   font-feature-settings: "ss01";
 }
+
 @utility text-body-tabular {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 14px;
@@ -434,6 +444,7 @@
   letter-spacing: -0.42px;
   font-feature-settings: "tnum";
 }
+
 @utility text-button-md {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 16px;
@@ -442,6 +453,7 @@
   letter-spacing: 0px;
   font-feature-settings: "ss01";
 }
+
 @utility text-button-sm {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 14px;
@@ -450,6 +462,7 @@
   letter-spacing: 0px;
   font-feature-settings: "ss01";
 }
+
 @utility text-caption {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 13px;
@@ -458,6 +471,7 @@
   letter-spacing: -0.39px;
   font-feature-settings: "tnum";
 }
+
 @utility text-micro {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 11px;
@@ -466,6 +480,7 @@
   letter-spacing: 0px;
   font-feature-settings: "ss01";
 }
+
 @utility text-micro-cap {
   font-family: "sohne-var", "SF Pro Display", system-ui, -apple-system, sans-serif;
   font-size: 10px;
@@ -495,17 +510,42 @@
 
 /* Animations */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.3); }
-  50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+  }
 }
 
 @keyframes scroll-down {
-  0% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(8px); opacity: 0.3; }
-  100% { transform: translateY(0); opacity: 1; }
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(8px);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }

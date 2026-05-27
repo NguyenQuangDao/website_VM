@@ -9,6 +9,7 @@ import {
   RiGlobalLine
 } from "react-icons/ri";
 import { partners } from "@/lib/site-data";
+import InfiniteMarquee from "@/components/shared/InfiniteMarquee";
 
 const trustStats = [
   { value: "350+", label: "Events Delivered", icon: RiCalendarEventLine },
@@ -110,13 +111,13 @@ export default function Hero() {
 
               return (
                 <div
-                  className="glass-dark flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] px-5 py-3 hover:border-gold/20 hover:bg-white/[0.04] transition-all duration-300 shadow-card"
+                  className="glass-dark flex items-center gap-3 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2.5 hover:border-gold/20 hover:bg-white/[0.04] transition-all duration-300 shadow-card"
                   key={stat.label}
                 >
-                  <Icon aria-hidden className="text-gold" size={20} />
+                  <Icon aria-hidden className="text-gold" size={34} />
                   <div className="text-left">
                     <p className="font-mono text-heading-md font-light leading-none text-white">{stat.value}</p>
-                    <p className="text-micro font-light text-white/40 mt-1">{stat.label}</p>
+                    <p className="text-micro font-light text-white/40 mt-0.5">{stat.label}</p>
                   </div>
                 </div>
               );
@@ -131,16 +132,16 @@ export default function Hero() {
           <p className="text-center text-micro-cap font-light uppercase tracking-[0.16em] text-white/30 mb-4">
             Trusted by partners worldwide
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+          <InfiniteMarquee speed={25} className="py-2">
             {partners.map((partner) => (
               <span
                 key={partner}
-                className="font-heading text-body-lg font-light text-white/40 tracking-wider hover:text-white/80 transition-colors"
+                className="mx-12 font-heading text-body-lg font-light text-white/40 tracking-wider hover:text-gold transition-colors select-none whitespace-nowrap"
               >
                 {partner}
               </span>
             ))}
-          </div>
+          </InfiniteMarquee>
         </div>
       </div>
     </section>

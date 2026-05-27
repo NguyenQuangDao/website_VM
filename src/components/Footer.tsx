@@ -132,15 +132,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-6 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-center gap-4 border-t border-white/5 pt-6 sm:flex-row">
           <p className="text-caption font-light text-white/30">© 2026 VINMOC Group. All rights reserved.</p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {["Next.js", "HeroUI", "ReactBits", "Tailwind"].map((tech) => (
-              <span className="rounded-full border border-white/10 px-3 py-1 text-micro font-light text-white/35" key={tech}>
-                {tech}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

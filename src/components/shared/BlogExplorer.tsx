@@ -27,7 +27,7 @@ export default function BlogExplorer({ posts }: BlogExplorerProps) {
   return (
     <div>
       <BorderGlow className="mb-8 grid gap-4 rounded-[24px] border border-white/5 bg-white/[0.01] p-4 shadow-card lg:grid-cols-[1fr_auto] lg:items-center">
-        <label className="relative block">
+        <label className="relative block mb-4">
           <RiSearchLine aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/40" size={18} />
           <input
             className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.02] pl-11 pr-4 text-body-md font-light text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold"
@@ -39,11 +39,10 @@ export default function BlogExplorer({ posts }: BlogExplorerProps) {
         <div className="flex flex-wrap gap-2">
           {categories.map((category) => (
             <button
-              className={`rounded-full px-4 py-2 text-micro-cap font-normal uppercase tracking-[0.1em] transition-colors ${
-                activeCategory === category 
-                  ? "bg-gold text-black" 
-                  : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white"
-              }`}
+              className={`rounded-full px-4 py-2.5 text-micro-cap font-normal uppercase tracking-[0.1em] transition-colors ${activeCategory === category
+                ? "bg-gold text-black"
+                : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white"
+                }`}
               key={category}
               onClick={() => setActiveCategory(category)}
               type="button"

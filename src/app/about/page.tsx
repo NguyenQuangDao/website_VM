@@ -10,6 +10,8 @@ import {
 import GlobalCTA from "@/components/GlobalCTA";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import { teamMembers, timelineItems, values } from "@/lib/site-data";
+import SectionHeading from "@/components/shared/SectionHeading";
+import AboutGalleryHub from "@/components/AboutGalleryHub";
 
 export const metadata: Metadata = {
   title: "About",
@@ -21,10 +23,10 @@ export default function AboutPage() {
     <>
       <div className="min-h-screen bg-black pt-28 pb-12 text-white relative z-10">
         <main className="section-shell">
-          
+
           {/* Main 3-Column Layout matching Mockup #3 */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mt-4 items-start">
-            
+
             {/* Column 1: Our Journey */}
             <div className="flex flex-col">
               <div>
@@ -32,9 +34,9 @@ export default function AboutPage() {
                 <h2 className="mt-2 text-display-lg font-light text-white leading-tight">Building trust.</h2>
                 <h2 className="text-display-lg font-light text-white leading-tight">Delivering impact.</h2>
               </div>
-              
+
               {/* Timeline tree */}
-              <div className="relative border-l border-white/10 pl-6 ml-3 space-y-6 mt-8">
+              <div className="relative border-l border-white/10 pl-6 ml-4 space-y-6 mt-8">
                 {timelineItems.map((item) => (
                   <div key={item.year} className="relative">
                     {/* Node Circle */}
@@ -140,6 +142,23 @@ export default function AboutPage() {
           </div>
         </main>
       </div>
+
+      {/* Gallery Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
+        <div className="section-shell">
+          <SectionHeading
+            align="center"
+            label="Corporate Gallery"
+            title={
+              <>
+                Hành trình VINMOC <span className="gradient-text">qua từng khoảnh khắc</span>
+              </>
+            }
+            description="Xem lại các dấu mốc phát triển, sự kiện toàn cầu, hoạt động văn hóa và không gian làm việc của đại gia đình VINMOC."
+          />
+          <AboutGalleryHub />
+        </div>
+      </section>
 
       <GlobalCTA />
     </>

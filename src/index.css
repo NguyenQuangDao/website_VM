@@ -39,13 +39,19 @@
     font-family: var(--font-inter), Inter, sans-serif;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     color: var(--heading);
     font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
     letter-spacing: -0.02em;
   }
 
-  button, input, textarea, select {
+  button,
+  input,
+  textarea,
+  select {
     font-family: var(--font-inter), Inter, sans-serif;
   }
 
@@ -79,9 +85,10 @@
 }
 
 @layer components {
+
   /* ── Section Utilities ── */
   .section-shell {
-    width: min(100% - 32px, 1280px);
+    width: min(100% - 32px, 1440px);
     margin-inline: auto;
   }
 
@@ -141,13 +148,13 @@
     background: #ffffff;
     border-radius: 20px;
     box-shadow: 8px 8px 16px rgba(174, 190, 205, 0.3),
-                -8px -8px 16px rgba(255, 255, 255, 0.8);
+      -8px -8px 16px rgba(255, 255, 255, 0.8);
     transition: box-shadow 0.3s ease, transform 0.3s ease;
   }
 
   .neu-raised:hover {
     box-shadow: 12px 12px 24px rgba(174, 190, 205, 0.4),
-                -4px -4px 12px rgba(255, 255, 255, 0.9);
+      -4px -4px 12px rgba(255, 255, 255, 0.9);
     transform: translateY(-2px);
   }
 
@@ -155,14 +162,14 @@
     background: #f0f4f8;
     border-radius: 16px;
     box-shadow: inset 4px 4px 8px rgba(174, 190, 205, 0.2),
-                inset -4px -4px 8px rgba(255, 255, 255, 0.7);
+      inset -4px -4px 8px rgba(255, 255, 255, 0.7);
   }
 
   .neu-pressed {
     background: #f0f4f8;
     border-radius: 16px;
     box-shadow: inset 2px 2px 5px rgba(174, 190, 205, 0.3),
-                inset -3px -3px 7px rgba(255, 255, 255, 0.8);
+      inset -3px -3px 7px rgba(255, 255, 255, 0.8);
   }
 
   .neu-icon-circle {
@@ -174,7 +181,7 @@
     border-radius: 50%;
     background: #f0f4f8;
     box-shadow: 4px 4px 8px rgba(174, 190, 205, 0.3),
-                -4px -4px 8px rgba(255, 255, 255, 0.8);
+      -4px -4px 8px rgba(255, 255, 255, 0.8);
     color: var(--gold);
     flex-shrink: 0;
   }
@@ -199,14 +206,14 @@
     padding: 14px 32px;
     transition: all 0.3s ease;
     box-shadow: 4px 4px 10px rgba(174, 190, 205, 0.3),
-                -4px -4px 10px rgba(255, 255, 255, 0.8);
+      -4px -4px 10px rgba(255, 255, 255, 0.8);
   }
 
   .neu-btn-primary:hover {
     background: var(--gold-dark);
     transform: translateY(-2px);
     box-shadow: 6px 6px 14px rgba(174, 190, 205, 0.4),
-                -2px -2px 8px rgba(255, 255, 255, 0.9);
+      -2px -2px 8px rgba(255, 255, 255, 0.9);
   }
 
   .neu-btn {
@@ -217,13 +224,13 @@
     padding: 14px 32px;
     transition: all 0.3s ease;
     box-shadow: 4px 4px 10px rgba(174, 190, 205, 0.3),
-                -4px -4px 10px rgba(255, 255, 255, 0.8);
+      -4px -4px 10px rgba(255, 255, 255, 0.8);
   }
 
   .neu-btn:hover {
     transform: translateY(-2px);
     box-shadow: 6px 6px 14px rgba(174, 190, 205, 0.4),
-                -2px -2px 8px rgba(255, 255, 255, 0.9);
+      -2px -2px 8px rgba(255, 255, 255, 0.9);
   }
 
   .neu-divider {
@@ -520,7 +527,7 @@
   .img-overlay-gradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4) 100%);
+    background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
     z-index: 1;
   }
 
@@ -566,9 +573,17 @@
   }
 
   @keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
   }
 
   /* ── Shimmer Loading ── */
@@ -579,8 +594,13 @@
   }
 
   @keyframes shimmer {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
   }
 
   /* ── Gallery Masonry Item ── */
@@ -605,7 +625,7 @@
   .gallery-item .gallery-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7) 100%);
+    background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
     opacity: 0;
     transition: opacity 0.4s ease;
     display: flex;
@@ -638,17 +658,29 @@
   }
 
   @keyframes particleFloat {
-    0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
-    50% { transform: translateY(-30px) scale(1.5); opacity: 0.5; }
+
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 0.2;
+    }
+
+    50% {
+      transform: translateY(-30px) scale(1.5);
+      opacity: 0.5;
+    }
   }
 }
 
 /* ── Keyframe Animations ── */
 @keyframes playPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.6;
     transform: scale(1);
   }
+
   50% {
     opacity: 0;
     transform: scale(1.4);
@@ -656,9 +688,12 @@
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-12px);
   }
@@ -673,10 +708,12 @@
     transform: translateY(0);
     opacity: 1;
   }
+
   50% {
     transform: translateY(10px);
     opacity: 0.3;
   }
+
   100% {
     transform: translateY(0);
     opacity: 1;
@@ -688,8 +725,15 @@
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .fade-in-up {
@@ -697,8 +741,15 @@
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 182, 6, 0.4); }
-  50% { box-shadow: 0 0 0 15px rgba(255, 182, 6, 0); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 182, 6, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 15px rgba(255, 182, 6, 0);
+  }
 }
 
 .pulse-glow {
@@ -708,7 +759,7 @@
 /* ── Responsive ── */
 @media (max-width: 640px) {
   .section-shell {
-    width: min(100% - 24px, 1280px);
+    width: min(100% - 24px, 1440px);
   }
 }
 
@@ -717,14 +768,18 @@
     scroll-behavior: auto;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
 
-  .float-anim, .reveal, .scroll-indicator {
+  .float-anim,
+  .reveal,
+  .scroll-indicator {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
