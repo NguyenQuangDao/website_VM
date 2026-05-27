@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { RiArrowRightLine, RiBookOpenLine, RiGraduationCapLine, RiLineChartLine, RiRobot2Line } from "react-icons/ri";
 
 const products = [
@@ -82,9 +83,11 @@ export default function Ecosystem() {
                 <div className="group relative overflow-hidden rounded-[24px] bg-white shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover">
                   {/* Image header */}
                   <div className="relative h-40 overflow-hidden">
-                    <img
+                    <Image
                       src={product.image}
                       alt={product.name}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />

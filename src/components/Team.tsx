@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { RiFacebookLine, RiGlobalLine, RiLinkedinLine } from "react-icons/ri";
 
@@ -73,9 +74,11 @@ function MemberCard({ member }: { member: typeof teamMembers[0] }) {
       >
         {/* Header with background image */}
         <div className="relative h-32 overflow-hidden">
-          <img
+          <Image
             src={member.image}
             alt=""
+            fill
+            sizes="(min-width: 1024px) 25vw, 100vw"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white" />

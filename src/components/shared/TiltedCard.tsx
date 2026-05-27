@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 interface TiltedCardProps {
@@ -111,8 +112,10 @@ export default function TiltedCard({
 
         {/* Card Main Image */}
         {imageSrc && (
-          <img
+          <Image
             alt={altText}
+            fill
+            sizes="(min-width: 1024px) 45vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover transition-filter duration-300"
             src={imageSrc}
             style={{

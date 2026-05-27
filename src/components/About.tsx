@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   RiCommunityLine,
@@ -45,9 +46,11 @@ export default function About() {
       >
         <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-gradient-to-br from-navy/5 via-gold/5 to-navy/5 shadow-card-lg">
           {/* Background image */}
-          <img
+          <Image
             src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80"
             alt="VINMOC Team Collaboration"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover opacity-45"
           />
 

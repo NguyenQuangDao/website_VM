@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { RiArrowRightLine, RiCalendarLine } from "react-icons/ri";
 
 const articles = [
@@ -63,9 +64,11 @@ export default function BlogPreview() {
             <motion.article key={article.title} variants={cardVariants}>
               <div className="blog-card group cursor-pointer">
                 <div className="relative h-52 overflow-hidden">
-                  <img
+                  <Image
                     src={article.image}
                     alt={article.title}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, 100vw"
                     className="blog-card-img absolute inset-0 h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />

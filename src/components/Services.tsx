@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   RiArrowLeftSLine,
   RiArrowRightLine,
@@ -100,7 +101,7 @@ export default function Services() {
                   <div className="group relative cursor-pointer rounded-[20px] overflow-hidden transition-all duration-500 hover:-translate-y-2">
                     {/* Background image with overlay */}
                     <div className="absolute inset-0">
-                      <img src={service.image} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <Image src={service.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1a1f35] via-[#1a1f35]/80 to-[#1a1f35]/40" />
                     </div>
 

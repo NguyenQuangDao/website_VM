@@ -1,5 +1,4 @@
-"use client";
-
+import Link from "next/link";
 import {
   RiArrowRightSLine,
   RiFacebookCircleLine,
@@ -8,26 +7,45 @@ import {
   RiSendPlaneLine,
   RiYoutubeLine
 } from "react-icons/ri";
+import { partners } from "@/lib/site-data";
 
-const companyLinks = [
-  { label: "About us", href: "#about" },
-  { label: "Our team", href: "#team" },
-  { label: "Career", href: "#" },
-  { label: "Contact", href: "#contact" }
-];
-
-const serviceLinks = [
-  { label: "Investment Consulting", href: "#services" },
-  { label: "Investment Coaching", href: "#services" },
-  { label: "Financial Technology", href: "#services" },
-  { label: "Booking", href: "#contact" }
-];
-
-const ecosystemLinks = [
-  { label: "Ebila E-learning", href: "#ecosystem" },
-  { label: "Ebila AI", href: "#ecosystem" },
-  { label: "Offline Courses", href: "#ecosystem" },
-  { label: "Signal Newsletter", href: "#ecosystem" }
+const linkGroups = [
+  {
+    title: "Company",
+    links: [
+      { label: "About us", href: "/about" },
+      { label: "Our team", href: "/team" },
+      { label: "Career", href: "/career" },
+      { label: "Contact", href: "/contact" }
+    ]
+  },
+  {
+    title: "Services",
+    links: [
+      { label: "Investment Consulting", href: "/services" },
+      { label: "Investment Coaching", href: "/services" },
+      { label: "Financial Technology", href: "/services" },
+      { label: "Booking", href: "/contact" }
+    ]
+  },
+  {
+    title: "Ecosystem",
+    links: [
+      { label: "Ebila E-learning", href: "/ecosystem" },
+      { label: "Ebila AI", href: "/ecosystem" },
+      { label: "Offline Courses", href: "/ecosystem" },
+      { label: "Signal Newsletter", href: "/ecosystem" }
+    ]
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Blog", href: "/blog" },
+      { label: "Events", href: "/blog" },
+      { label: "FAQ", href: "/services" },
+      { label: "Security", href: "/about" }
+    ]
+  }
 ];
 
 const socialLinks = [
@@ -37,56 +55,40 @@ const socialLinks = [
   { label: "Website", icon: RiGlobalLine, href: "https://vinmoc.com" }
 ];
 
-function FooterLinkGroup({ links, title }: { links: { href: string; label: string }[]; title: string }) {
-  return (
-    <div>
-      <h4 className="mb-5 text-base font-semibold text-white">{title}</h4>
-      <ul className="space-y-3">
-        {links.map((link) => (
-          <li key={link.label}>
-            <a
-              className="group inline-flex items-center gap-1 text-sm text-white/50 transition-colors hover:text-gold"
-              href={link.href}
-            >
-              <RiArrowRightSLine aria-hidden className="text-white/30 transition-colors group-hover:text-gold" size={14} />
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default function Footer() {
   return (
-    <footer className="bg-[#1a1f35] pt-12">
-      {/* Divider */}
-      <div className="h-[1px] w-full bg-white/10" />
+    <footer className="bg-navy-deep text-white">
+      <div className="border-y border-white/10 py-4">
+        <div className="section-shell flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          {partners.map((partner) => (
+            <span className="font-heading text-sm font-black uppercase tracking-[0.1em] text-white/35" key={partner}>
+              {partner}
+            </span>
+          ))}
+        </div>
+      </div>
 
-      <div className="section-shell max-w-7xl pb-0 pt-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <a className="flex items-center gap-2" href="#home">
-              <span className="h-2.5 w-2.5 rounded-full bg-gold" />
-              <span className="font-heading text-[26px] font-bold text-white">VINMOC</span>
-            </a>
-            <p className="mt-5 text-sm leading-7 text-white/50">
+      <div className="section-shell py-12 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_2fr_1fr]">
+          <div>
+            <Link className="flex items-center gap-3" href="/">
+              <span className="h-3 w-3 rounded-full bg-gold" />
+              <span className="font-heading text-[28px] font-black text-white">VINMOC</span>
+            </Link>
+            <p className="mt-5 max-w-sm text-sm leading-7 text-white/52">
               Trao quyền cho nhà đầu tư toàn cầu thông qua tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.
             </p>
             <div className="mt-6 flex gap-2">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
-
                 return (
                   <a
-                    key={social.label}
                     aria-label={social.label}
-                    className="flex h-10 w-10 min-w-10 items-center justify-center border border-white/10 rounded-full bg-transparent text-white/50 hover:border-gold hover:text-gold transition-colors"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/50 transition-colors hover:border-gold hover:text-gold"
                     href={social.href}
-                    target="_blank"
+                    key={social.label}
                     rel="noopener noreferrer"
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
                   >
                     <Icon aria-hidden size={20} />
                   </a>
@@ -95,42 +97,46 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Link columns */}
-          <FooterLinkGroup links={companyLinks} title="Company" />
-          <FooterLinkGroup links={serviceLinks} title="Services" />
-          <FooterLinkGroup links={ecosystemLinks} title="Ecosystem" />
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+            {linkGroups.map((group) => (
+              <div key={group.title}>
+                <h4 className="font-heading text-base font-bold text-white">{group.title}</h4>
+                <ul className="mt-5 space-y-3">
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <Link className="group inline-flex items-center gap-1 text-sm font-medium text-white/48 transition-colors hover:text-gold" href={link.href}>
+                        <RiArrowRightSLine aria-hidden className="text-white/24 transition-colors group-hover:text-gold" size={14} />
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
-          {/* Newsletter */}
           <div>
-            <h4 className="mb-5 text-base font-semibold text-white">Stay Updated</h4>
-            <p className="text-sm text-white/50">Đăng ký nhận thông tin mới nhất về đầu tư và sự kiện.</p>
+            <h4 className="font-heading text-base font-bold text-white">Stay Updated</h4>
+            <p className="mt-5 text-sm leading-7 text-white/52">Đăng ký nhận thông tin mới nhất về đầu tư và sự kiện.</p>
             <div className="mt-4 flex gap-2">
               <input
                 aria-label="Email subscription"
-                className="bg-white/5 border border-white/10 rounded-xl h-11 px-4 text-white placeholder:text-white/30 text-sm w-full outline-none focus:border-gold hover:border-gold/30 transition-colors"
+                className="h-11 w-full rounded-[14px] border border-white/10 bg-white/[0.055] px-4 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold"
                 placeholder="Email address"
                 type="email"
               />
-              <button
-                aria-label="Subscribe to newsletter"
-                className="btn-gold h-11 w-11 min-w-11 flex items-center justify-center rounded-xl"
-              >
+              <button aria-label="Subscribe to newsletter" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-gold text-navy" type="button">
                 <RiSendPlaneLine aria-hidden size={18} />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Bottom bar Divider */}
-        <div className="h-[1px] w-full bg-white/10 mt-12" />
-        <div className="flex flex-col items-center justify-between gap-4 py-6 sm:flex-row">
-          <p className="text-[13px] text-white/40">© 2026 VINMOC Group. All rights reserved.</p>
-          <div className="flex gap-3">
-            {["Next.js", "HeroUI", "Tailwind"].map((tech) => (
-              <span
-                className="rounded-full border border-white/10 px-3 py-1 text-[12px] text-white/40"
-                key={tech}
-              >
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+          <p className="text-[13px] text-white/38">© 2026 VINMOC Group. All rights reserved.</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {["Next.js", "HeroUI", "ReactBits", "Tailwind"].map((tech) => (
+              <span className="rounded-full border border-white/10 px-3 py-1 text-[12px] text-white/38" key={tech}>
                 {tech}
               </span>
             ))}

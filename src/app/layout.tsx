@@ -23,13 +23,16 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vinmoc Group – Together to Success",
+  title: {
+    default: "VINMOC Group - Together to Success",
+    template: "%s | VINMOC Group"
+  },
   description: "VINMOC Group đồng hành cùng nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bền vững bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className="light" lang="en" suppressHydrationWarning>
+    <html className="light" lang="vi" suppressHydrationWarning>
       <body className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} font-sans antialiased`}>
         <Navbar />
         <main>{children}</main>

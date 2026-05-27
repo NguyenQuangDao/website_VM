@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const partners = [
   { name: "FxPro", image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=200&q=80" },
@@ -48,7 +49,7 @@ export default function Partners() {
             <motion.div key={partner.name} variants={itemVariants}>
               <div className="group relative overflow-hidden rounded-[20px] bg-white shadow-card transition-all duration-500 hover:-translate-y-2 hover:shadow-card-hover">
                 <div className="absolute inset-0">
-                  <img src={partner.image} alt="" className="h-full w-full object-cover opacity-20 transition-opacity duration-500 group-hover:opacity-30" />
+                  <Image src={partner.image} alt="" fill sizes="(min-width: 768px) 20vw, 50vw" className="object-cover opacity-20 transition-opacity duration-500 group-hover:opacity-30" />
                 </div>
                 <div className="relative flex h-28 items-center justify-center p-4">
                   <span className="gradient-text font-heading text-xl font-bold">{partner.name}</span>

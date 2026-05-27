@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { RiFileShield2Line, RiLockPasswordLine, RiShieldCheckLine, RiVerifiedBadgeLine } from "react-icons/ri";
 
 const trustBadges = [
@@ -74,7 +75,7 @@ export default function SecurityCertificates() {
               <motion.div key={badge.title} variants={cardVariants}>
                 <div className="group relative overflow-hidden rounded-[20px] bg-white shadow-card transition-all duration-500 hover:-translate-y-2 hover:shadow-card-hover">
                   <div className="absolute inset-0">
-                    <img src={badge.image} alt="" className="h-full w-full object-cover opacity-10 transition-opacity duration-500 group-hover:opacity-20" />
+                    <Image src={badge.image} alt="" fill sizes="(min-width: 1024px) 25vw, 100vw" className="object-cover opacity-10 transition-opacity duration-500 group-hover:opacity-20" />
                   </div>
                   <div className="relative p-6">
                     <div

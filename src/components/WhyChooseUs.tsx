@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { RiFlowChart, RiPlantLine, RiRobot2Line } from "react-icons/ri";
 
 const reasons = [
@@ -86,10 +87,12 @@ export default function WhyChooseUs() {
                     </div>
                     <p className="mt-3 text-[15px] leading-7 text-ink-body">{reason.desc}</p>
                   </div>
-                  <div className="hidden h-24 w-24 overflow-hidden rounded-full sm:block">
-                    <img
+                  <div className="relative hidden h-24 w-24 overflow-hidden rounded-full sm:block">
+                    <Image
                       src={reason.image}
                       alt=""
+                      fill
+                      sizes="96px"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                   </div>
