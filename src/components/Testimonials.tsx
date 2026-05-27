@@ -1,122 +1,147 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Avatar, Button, Card, CardBody, Chip, Divider } from "@heroui/react";
-import { RiArrowLeftLine, RiArrowRightLine, RiDoubleQuotesL, RiStarFill } from "react-icons/ri";
+import { useEffect, useState } from "react";
+import { Link } from "@heroui/react";
+import { AnimatePresence, motion } from "framer-motion";
+import { RiArrowRightLine, RiCloseLine, RiPlayFill } from "react-icons/ri";
 
-const testimonials = [
-  {
-    quote: "VINMOC giúp tôi hệ thống lại tư duy đầu tư, có lộ trình học rõ ràng và kỷ luật hơn khi ra quyết định.",
-    name: "Học viên đầu tư",
-    company: "Cộng đồng VINMOC"
-  },
-  {
-    quote: "Các chương trình huấn luyện tạo cảm giác được đồng hành dài hạn, không chỉ học kiến thức mà còn rèn phương pháp.",
-    name: "Nhà đầu tư cá nhân",
-    company: "Investment Coaching"
-  },
-  {
-    quote: "Hệ sinh thái Ebila mở ra cách tiếp cận mới giữa giáo dục, dữ liệu và công nghệ cho nhà đầu tư hiện đại.",
-    name: "Đối tác công nghệ",
-    company: "Fintech Ecosystem"
-  }
-];
+const rotatingWords = ["mindset", "skill", "tools"];
 
 export default function Testimonials() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % testimonials.length);
-    }, 5000);
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % rotatingWords.length);
+    }, 3000);
 
-    return () => window.clearInterval(interval);
+    return () => clearInterval(interval);
   }, []);
 
-  const visibleTestimonials = useMemo(() => {
-    return testimonials.map((_, offset) => testimonials[(activeIndex + offset) % testimonials.length]);
-  }, [activeIndex]);
-
-  const goToPrevious = () => {
-    setActiveIndex((current) => (current - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const goToNext = () => {
-    setActiveIndex((current) => (current + 1) % testimonials.length);
-  };
-
   return (
-    <section className="py-20 lg:py-24" aria-label="Client testimonials">
-      <div className="bg-[radial-gradient(circle_at_center,rgba(108,99,255,0.08),transparent_62%)]">
-        <div className="section-shell">
-          <div className="section-heading reveal">
-            <Chip className="neu-badge text-primary" size="sm">
-              Testimonials
-            </Chip>
-            <h2 className="mt-6 text-[34px] font-bold leading-tight sm:text-[40px]">
-              Niềm tin từ học viên, nhà đầu tư và <span className="gradient-text">đối tác</span>
-            </h2>
-            <p className="mt-4 text-[17px] leading-8 text-[#718096]">
-              Khu vực testimonial có thể thay bằng đánh giá thật khi VINMOC cung cấp danh sách khách hàng/học viên.
-            </p>
-          </div>
+    <section className="relative overflow-hidden py-24 lg:py-32">
+      {/* Parallax background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed bg-no-repeat"
+        style={{
+          backgroundImage: `url(https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1920&q=80)`,
+          filter: "brightness(0.25)"
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#1a1f35]/90 via-[#242e45]/85 to-[#0d1120]/95" />
 
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {visibleTestimonials.map((testimonial, index) => (
-              <Card
-                className={`neu-raised reveal relative overflow-hidden rounded-[24px] border-none p-0 ${
-                  index === 0 ? "lg:-translate-y-3" : ""
-                }`}
-                key={testimonial.name}
-              >
-                <CardBody className="relative p-7">
-                  <RiDoubleQuotesL aria-hidden className="absolute right-6 top-6 text-primary/15" size={48} />
-                  <div className="flex gap-1 text-[#FFB800]">
-                    {Array.from({ length: 5 }).map((_, starIndex) => (
-                      <RiStarFill aria-hidden key={starIndex} size={18} />
-                    ))}
-                  </div>
-                  <p className="mt-6 text-[17px] italic leading-7 text-[#4A5568]">&ldquo;{testimonial.quote}&rdquo;</p>
-                  <Divider className="neu-divider my-6" />
-                  <div className="flex items-center gap-3">
-                    <Avatar color="primary" isBordered name={testimonial.name} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-base font-bold text-[#2D3748]">{testimonial.name}</p>
-                      <p className="truncate text-[13px] text-[#718096]">{testimonial.company}</p>
-                    </div>
-                    <Chip className="neu-badge text-primary" size="sm">
-                      5.0 ★
-                    </Chip>
-                  </div>
-                </CardBody>
-              </Card>
-            ))}
-          </div>
+      {/* Radial glow */}
+      <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/[0.06] blur-[100px]" />
 
-          <div className="mt-9 flex items-center justify-center gap-4">
-            <Button aria-label="Previous testimonial" className="neu-raised h-12 w-12 min-w-12 text-[#4A5568]" isIconOnly radius="full" onPress={goToPrevious}>
-              <RiArrowLeftLine aria-hidden size={20} />
-            </Button>
-            <div className="flex items-center gap-2">
-              {testimonials.map((testimonial, index) => (
-                <Button
-                  aria-label={`Show testimonial from ${testimonial.name}`}
-                  className={`h-3 !min-w-0 rounded-full p-0 ${
-                    activeIndex === index ? "neu-pressed w-8 bg-primary" : "neu-raised w-3 bg-transparent"
-                  }`}
-                  isIconOnly
-                  key={testimonial.name}
-                  size="sm"
-                  onPress={() => setActiveIndex(index)}
-                />
-              ))}
-            </div>
-            <Button aria-label="Next testimonial" className="neu-raised h-12 w-12 min-w-12 text-[#4A5568]" isIconOnly radius="full" onPress={goToNext}>
-              <RiArrowRightLine aria-hidden size={20} />
-            </Button>
-          </div>
-        </div>
+      <div className="section-shell relative text-center">
+        {/* Text Rotator */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0 }}
+        >
+          <h2 className="mx-auto max-w-4xl text-[28px] font-bold leading-tight text-white sm:text-[36px] lg:text-[44px]">
+            We make the investor solutions for{" "}
+            <span className="relative inline-block">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-rotate-word inline-block"
+                  exit={{ opacity: 0, y: -20 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  key={rotatingWords[currentIndex]}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                >
+                  {rotatingWords[currentIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </h2>
+        </motion.div>
+
+        {/* Play Button */}
+        <motion.div
+          className="mt-12 flex justify-center"
+          initial={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, scale: 1 }}
+        >
+          <button
+            aria-label="Play VINMOC story video"
+            className="play-btn pulse-glow"
+            onClick={() => setIsModalOpen(true)}
+            type="button"
+          >
+            <RiPlayFill aria-hidden className="ml-1 text-navy" size={28} />
+          </button>
+        </motion.div>
+
+        {/* CTA Text */}
+        <motion.div
+          className="mt-12"
+          initial={{ opacity: 0, y: 20 }}
+          transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0 }}
+        >
+          <p className="text-lg text-white/70">Together, we can achieve success.</p>
+          <Link
+            className="mt-3 inline-flex items-center gap-2 text-[15px] font-semibold text-gold transition-all hover:gap-3"
+            href="#contact"
+          >
+            {"What\u2019s your plan?"}
+            <RiArrowRightLine aria-hidden size={18} />
+          </Link>
+        </motion.div>
       </div>
+
+      {/* YouTube Custom Modal overlay */}
+      <AnimatePresence>
+        {isModalOpen && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              className="absolute inset-0 bg-black/85 backdrop-blur-md"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsModalOpen(false)}
+            />
+
+            {/* Modal Dialog Content Container */}
+            <motion.div
+              className="relative w-full max-w-4xl rounded-2xl bg-black overflow-hidden shadow-2xl z-10"
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 250 }}
+            >
+              {/* Close button */}
+              <button
+                aria-label="Close video"
+                className="absolute top-4 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm transition-all"
+                onClick={() => setIsModalOpen(false)}
+              >
+                <RiCloseLine size={24} />
+              </button>
+
+              {/* Video wrapper */}
+              <div className="relative w-full overflow-hidden" style={{ paddingBottom: "56.25%" }}>
+                <iframe
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full"
+                  src={isModalOpen ? "https://www.youtube.com/embed/X79ttCXe48g?autoplay=1" : ""}
+                  title="VINMOC Story"
+                />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

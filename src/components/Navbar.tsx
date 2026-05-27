@@ -1,131 +1,235 @@
 "use client";
 
-import { useState } from "react";
-import {
-  Button,
-  Link,
-  Navbar as HeroNavbar,
-  NavbarBrand,
-  NavbarContent,
-  NavbarItem,
-  NavbarMenu,
-  NavbarMenuItem,
-  NavbarMenuToggle
-} from "@heroui/react";
-import { RiArrowRightLine } from "react-icons/ri";
+import { useEffect, useState } from "react";
+import { Link } from "@heroui/react";
+import { RiArrowRightLine, RiCloseLine, RiMenuLine } from "react-icons/ri";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "#services" }, // Updated to anchor for single-page scrolling or routing
   { label: "Ecosystem", href: "#ecosystem" },
-  { label: "Blog", href: "#blog" },
   { label: "Team", href: "#team" },
-  { label: "Career", href: "#career" },
+  { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" }
 ];
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeItem, setActiveItem] = useState("Home");
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Determine if background should be scrolled (glass style)
+      setIsScrolled(currentScrollY > 50);
+
+      // Determine visibility (hide on scroll down, show on scroll up)
+      if (currentScrollY > lastScrollY && currentScrollY > 150) {
+        setIsVisible(false); // scrolling down
+      } else {
+        setIsVisible(true); // scrolling up
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
+  // Adjust scroll destination for smooth anchors
+  const handleNavClick = (e: React.MouseEvent<any>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      const targetId = href.replace("#", "");
+      const element = document.getElementById(targetId);
+      if (element) {
+        setIsMenuOpen(false);
+        const headerOffset = 80;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth"
+        });
+      }
+    }
+  };
 
   return (
-    <HeroNavbar
-      className="neu-navbar px-3 sm:px-6"
-      classNames={{
-        wrapper: "max-w-7xl px-0",
-        item: "data-[active=true]:text-primary"
-      }}
-      height="72px"
-      isBlurred={false}
-      isMenuOpen={isMenuOpen}
-      maxWidth="full"
-      position="sticky"
-      onMenuOpenChange={setIsMenuOpen}
-    >
-      <NavbarContent justify="start">
-        <NavbarMenuToggle aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} className="lg:hidden" />
-        <NavbarBrand className="gap-3">
-          <Link aria-label="VINMOC home" className="gap-3" color="foreground" href="#home" onPress={() => setActiveItem("Home")}>
-            <span className="neu-icon-circle flex !h-8 !w-8 items-center justify-center rounded-full">
-              <span className="block h-2 w-2 rounded-full bg-primary" />
+    <>
+      <motion.header
+        className={`fixed top-0 left-0 right-0 z-50 h-20 transition-all duration-300 ${
+          isScrolled 
+            ? "bg-white/80 backdrop-blur-md border-b border-black/5 shadow-sm" 
+            : "bg-transparent"
+        }`}
+        animate={{ y: isVisible ? 0 : -80 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+      >
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
+          {/* Logo Brand */}
+          <Link 
+            aria-label="VINMOC home" 
+            className="flex items-center gap-2" 
+            href="/"
+            onClick={(e) => handleNavClick(e, "#top")}
+          >
+            <motion.span 
+              className="h-3 w-3 rounded-full bg-gold"
+              animate={{ scale: [1, 1.3, 1] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+            />
+            <span className={`font-heading text-2xl font-bold leading-none transition-colors duration-300 ${
+              isScrolled || pathname !== "/" ? "text-ink-heading" : "text-white"
+            }`}>
+              VINMOC
             </span>
-            <span className="gradient-text font-heading text-[28px] font-bold leading-none">VINMOC</span>
           </Link>
-        </NavbarBrand>
-      </NavbarContent>
 
-      <NavbarContent className="hidden gap-0.5 lg:flex" justify="center">
-        {navItems.map((item) => {
-          const isActive = activeItem === item.label;
+          {/* Desktop Nav List */}
+          <nav className="hidden lg:flex items-center gap-2">
+            {navItems.map((item) => {
+              // Simple active logic for anchors or pathname
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.label}
+                  className={`group relative rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+                    isActive 
+                      ? "text-gold" 
+                      : isScrolled || pathname !== "/" 
+                        ? "text-navy/80 hover:text-gold" 
+                        : "text-white/80 hover:text-gold"
+                  }`}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                >
+                  {item.label}
+                  {/* Underline Indicator */}
+                  <span className={`absolute bottom-1 left-4 right-4 h-0.5 rounded-full bg-gold transition-transform duration-300 origin-center ${
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  }`} />
+                </Link>
+              );
+            })}
+          </nav>
 
-          return (
-            <NavbarItem key={item.label} isActive={isActive}>
-              <Link
-                className={`group relative rounded-full px-3 py-2 text-[14px] font-medium text-[#4A5568] transition-colors hover:text-primary xl:px-4 xl:text-[15px] ${
-                  isActive ? "neu-pressed text-primary" : ""
-                }`}
-                color="foreground"
-                href={item.href}
-                onPress={() => setActiveItem(item.label)}
-              >
-                {item.label}
-                {!isActive ? (
-                  <span className="absolute bottom-0 left-4 right-4 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-primary to-secondary transition-transform duration-200 group-hover:scale-x-100" />
-                ) : null}
-              </Link>
-            </NavbarItem>
-          );
-        })}
-      </NavbarContent>
-
-      <NavbarContent justify="end">
-        <NavbarItem className="hidden sm:flex">
-          <Button
-            as={Link}
-            className="neu-btn-primary h-11 px-6 text-[15px] font-semibold"
-            endContent={<RiArrowRightLine aria-hidden size={18} />}
-            href="#contact"
-            radius="full"
-            size="md"
-            onPress={() => setActiveItem("Contact")}
-          >
-            Book a Meeting
-          </Button>
-        </NavbarItem>
-      </NavbarContent>
-
-      <NavbarMenu className="neu-bg border-t border-white/60 pt-4">
-        {navItems.map((item) => (
-          <NavbarMenuItem key={item.label}>
+          {/* Action CTA & Mobile Toggle */}
+          <div className="flex items-center gap-4">
             <Link
-              className="neu-flat mb-3 block w-full rounded-2xl px-5 py-4 text-[15px] font-semibold text-[#4A5568]"
-              href={item.href}
-              onPress={() => {
-                setActiveItem(item.label);
-                setIsMenuOpen(false);
-              }}
+              className="hidden sm:inline-flex items-center justify-center bg-gold text-navy font-bold h-11 px-6 rounded-full shadow-lg shadow-gold/25 hover:shadow-gold/40 hover:scale-102 hover:brightness-105 transition-all duration-300 text-sm select-none"
+              href="#contact"
+              onClick={(e) => handleNavClick(e, "#contact")}
             >
-              {item.label}
+              Contact Us
+              <RiArrowRightLine aria-hidden size={16} className="ml-1.5" />
             </Link>
-          </NavbarMenuItem>
-        ))}
-        <NavbarMenuItem>
-          <Button
-            as={Link}
-            className="neu-btn-primary mt-2 w-full text-[15px] font-semibold"
-            endContent={<RiArrowRightLine aria-hidden size={18} />}
-            href="#contact"
-            radius="full"
-            onPress={() => {
-              setActiveItem("Contact");
-              setIsMenuOpen(false);
-            }}
-          >
-            Book a Meeting
-          </Button>
-        </NavbarMenuItem>
-      </NavbarMenu>
-    </HeroNavbar>
+
+            {/* Mobile Hamburger Button */}
+            <button
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 lg:hidden ${
+                isScrolled || pathname !== "/"
+                  ? "border-black/10 text-navy hover:bg-black/5"
+                  : "border-white/20 text-white hover:bg-white/10"
+              }`}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <RiCloseLine size={24} /> : <RiMenuLine size={24} />}
+            </button>
+          </div>
+        </div>
+      </motion.header>
+
+      {/* Mobile Menu Drawer Overlay */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <>
+            {/* Backdrop blur */}
+            <motion.div
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMenuOpen(false)}
+            />
+
+            {/* Drawer menu */}
+            <motion.div
+              className="fixed bottom-0 right-0 top-0 z-50 w-full max-w-sm bg-white p-6 shadow-2xl lg:hidden flex flex-col justify-between"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            >
+              <div>
+                {/* Header */}
+                <div className="flex items-center justify-between border-b border-black/5 pb-4 mb-6">
+                  <div className="flex items-center gap-2">
+                    <span className="h-3 w-3 rounded-full bg-gold" />
+                    <span className="font-heading text-xl font-bold text-navy">VINMOC</span>
+                  </div>
+                  <button
+                    aria-label="Close menu"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-black/5 text-navy hover:bg-black/5"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <RiCloseLine size={22} />
+                  </button>
+                </div>
+
+                {/* Nav Links */}
+                <nav className="flex flex-col gap-2">
+                  {navItems.map((item, idx) => {
+                    const isActive = pathname === item.href;
+                    return (
+                      <motion.div
+                        key={item.label}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.05 }}
+                      >
+                        <Link
+                          className={`block w-full rounded-xl px-4 py-3 text-base font-bold transition-all ${
+                            isActive
+                              ? "text-gold bg-gold/5"
+                              : "text-navy/80 hover:bg-black/5 hover:text-gold"
+                          }`}
+                          href={item.href}
+                          onClick={(e) => handleNavClick(e, item.href)}
+                        >
+                          {item.label}
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              {/* Bottom CTA */}
+              <div className="border-t border-black/5 pt-6 mt-6">
+                <Link
+                  className="w-full flex items-center justify-center bg-gold text-navy font-bold h-12 rounded-xl text-base select-none"
+                  href="#contact"
+                  onClick={(e) => handleNavClick(e, "#contact")}
+                >
+                  Contact Us
+                  <RiArrowRightLine aria-hidden size={18} className="ml-1.5" />
+                </Link>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

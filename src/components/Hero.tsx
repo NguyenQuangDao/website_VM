@@ -1,147 +1,166 @@
 "use client";
 
-import { Avatar, AvatarGroup, Button, Chip } from "@heroui/react";
 import { motion } from "framer-motion";
 import {
+  RiArrowDownSLine,
   RiArrowRightLine,
   RiAwardLine,
-  RiBarChartLine,
-  RiBookOpenLine,
+  RiCalendarEventLine,
   RiGlobalLine,
-  RiLineChartLine,
-  RiPulseLine
+  RiPlayCircleLine
 } from "react-icons/ri";
+import TextReveal from "@/components/shared/TextReveal";
 
-const dashboardStats = [
-  { value: "50K+", label: "Nhà đầu tư", icon: RiBarChartLine, color: "#6C63FF" },
-  { value: "5+", label: "Quốc gia", icon: RiGlobalLine, color: "#00C9A7" },
-  { value: "2015", label: "Thành lập", icon: RiAwardLine, color: "#FF6B6B" }
+const trustStats = [
+  { value: "350+", label: "Sự kiện", icon: RiCalendarEventLine },
+  { value: "5+", label: "Quốc gia", icon: RiGlobalLine },
+  { value: "50K+", label: "Nhà đầu tư", icon: RiAwardLine }
 ];
 
-const pillars = [
-  { label: "Tri thức đầu tư", value: 95 },
-  { label: "Công nghệ tài chính", value: 88 },
-  { label: "Cộng đồng toàn cầu", value: 92 }
-];
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.15, delayChildren: 0.3 }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
+};
+
+const particles = Array.from({ length: 20 }, (_, i) => ({
+  id: i,
+  x: Math.random() * 100,
+  y: Math.random() * 100,
+  size: Math.random() * 4 + 2,
+  duration: Math.random() * 6 + 4,
+  delay: Math.random() * 3
+}));
 
 export default function Hero() {
   return (
     <section
-      className="section-shell grid grid-cols-1 items-center gap-12 pb-16 pt-16 md:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.72fr)] md:pb-20 md:pt-24 lg:gap-16 lg:pt-28"
+      className="relative min-h-screen overflow-hidden flex items-center"
       id="home"
     >
-      <div className="max-w-3xl">
-        <Chip className="neu-badge mb-7 w-fit text-primary" size="sm" variant="flat">
-          Global investment knowledge & fintech ecosystem
-        </Chip>
+      {/* Background with overlay gradient */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80)`,
+          filter: "brightness(0.22)"
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#1a1f35]/95 via-[#242e45]/90 to-[#0d1120]/97" />
 
-        <h1 className="max-w-3xl text-[42px] font-extrabold leading-[1.08] text-[#2D3748] sm:text-[52px] lg:text-[60px] xl:text-[64px]">
-          Empowering Global Investors
-          <span className="block">
-            Through <span className="gradient-text">Knowledge & Technology</span>
-          </span>
-        </h1>
-
-        <p className="mt-6 max-w-xl text-[17px] leading-8 text-[#718096] sm:text-lg">
-          VINMOC Group đồng hành cùng nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bền vững bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <AvatarGroup isBordered max={4} size="md">
-            <Avatar color="primary" name="VI" />
-            <Avatar color="secondary" name="AI" />
-            <Avatar color="success" name="ED" />
-            <Avatar color="warning" name="FX" />
-          </AvatarGroup>
-          <span className="text-sm font-medium text-[#4A5568]">50,000+ nhà đầu tư được hỗ trợ</span>
-        </div>
-
-        <div className="mt-9 flex flex-wrap gap-4">
-          <Button
-            as="a"
-            className="neu-btn-primary h-14 px-7 text-[15px] font-semibold"
-            endContent={<RiArrowRightLine aria-hidden size={20} />}
-            href="#ecosystem"
-            radius="full"
-            size="lg"
-          >
-            Khám phá hệ sinh thái
-          </Button>
-          <Button
-            as="a"
-            className="neu-btn h-14 px-7 text-[15px] font-semibold text-[#4A5568]"
-            href="#contact"
-            radius="full"
-            size="lg"
-            startContent={<RiBookOpenLine aria-hidden className="text-primary" size={22} />}
-          >
-            Book a Meeting
-          </Button>
-        </div>
+      {/* Particles */}
+      <div className="particles-container">
+        {particles.map((p) => (
+          <div
+            key={p.id}
+            className="particle"
+            style={{
+              left: `${p.x}%`,
+              top: `${p.y}%`,
+              width: p.size,
+              height: p.size,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`
+            }}
+          />
+        ))}
       </div>
 
-      <div className="relative mx-auto w-full max-w-md lg:max-w-[470px]">
-        <div className="neu-raised relative aspect-square overflow-hidden rounded-[40px] p-6 sm:p-8">
-          <div className="absolute inset-8 rounded-full border border-white/60" />
-          <div className="absolute inset-16 rounded-full border border-primary/15" />
-          <div className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-primary/15 to-secondary/20 blur-2xl" />
+      {/* Decorative elements */}
+      <div className="absolute -left-32 top-1/4 h-[500px] w-[500px] rounded-full bg-gold/[0.08] blur-[120px]" />
+      <div className="absolute -right-20 bottom-1/4 h-[400px] w-[400px] rounded-full bg-gold/[0.05] blur-[100px]" />
+      <div className="absolute left-1/2 top-1/3 h-[300px] w-[300px] -translate-x-1/2 rounded-full bg-gold/[0.04] blur-[80px]" />
 
-          <div className="relative grid grid-cols-3 gap-3">
-            {dashboardStats.map((item) => {
-              const Icon = item.icon;
+      <div className="section-shell relative flex min-h-screen flex-col items-center justify-center pb-20 pt-28 text-center z-10 w-full">
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+          className="max-w-4xl mx-auto flex flex-col items-center"
+        >
+          <motion.div variants={itemVariants}>
+            <span className="mb-8 inline-block border border-gold/20 bg-gold/10 px-5 py-1.5 rounded-full text-[12px] font-bold uppercase tracking-[0.15em] text-gold backdrop-blur-sm select-none">
+              ✦ Global investment knowledge & fintech ecosystem
+            </span>
+          </motion.div>
+
+          <motion.h1
+            className="text-[42px] font-extrabold leading-[1.1] text-white sm:text-[54px] lg:text-[66px] xl:text-[74px] tracking-tight"
+            variants={itemVariants}
+          >
+            <TextReveal text="Empowering Global Investors" type="word" staggerDelay={0.06} />
+          </motion.h1>
+
+          <motion.h1
+            className="mt-2 text-[42px] font-extrabold leading-[1.1] sm:text-[54px] lg:text-[66px] xl:text-[74px] tracking-tight text-white"
+            variants={itemVariants}
+          >
+            Through <span className="gradient-text-hero">Knowledge & Technology</span>
+          </motion.h1>
+
+          <motion.p
+            className="mx-auto mt-8 max-w-2xl text-[16px] leading-8 text-white/60 sm:text-lg"
+            variants={itemVariants}
+          >
+            VINMOC Group đồng hành cùng nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bền vững bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.
+          </motion.p>
+
+          <motion.div
+            className="mt-10 flex flex-wrap items-center justify-center gap-4"
+            variants={itemVariants}
+          >
+            <a
+              className="btn-gold h-14 px-8 text-[15px] font-bold pulse-glow inline-flex items-center justify-center gap-2 select-none"
+              href="#ecosystem"
+            >
+              Khám phá hệ sinh thái
+              <RiArrowRightLine aria-hidden size={20} />
+            </a>
+            <a
+              className="btn-ghost h-14 px-8 text-[15px] font-bold inline-flex items-center justify-center gap-2 select-none"
+              href="#contact"
+            >
+              <RiPlayCircleLine aria-hidden size={22} className="mr-1" />
+              Watch Our Story
+            </a>
+          </motion.div>
+
+          {/* Trust stats */}
+          <motion.div
+            className="mt-16 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
+            variants={itemVariants}
+          >
+            {trustStats.map((stat) => {
+              const Icon = stat.icon;
 
               return (
-                <div className="neu-pressed rounded-2xl p-3" key={item.label}>
-                  <Icon aria-hidden color={item.color} size={22} />
-                  <div className="mt-3 font-mono text-[20px] font-bold leading-none text-[#2D3748]">{item.value}</div>
-                  <div className="mt-1 text-[10px] font-semibold uppercase leading-4 tracking-[0.05em] text-[#718096]">
-                    {item.label}
+                <div
+                  className="glass-dark flex items-center gap-3 rounded-2xl px-5 py-3.5 hover:border-gold/30 hover:bg-white/[0.04] transition-all duration-300 shadow-sm"
+                  key={stat.label}
+                >
+                  <Icon aria-hidden className="text-gold" size={22} />
+                  <div className="text-left">
+                    <p className="font-mono text-lg font-bold leading-none text-white">{stat.value}</p>
+                    <p className="text-[12px] font-medium text-white/50 mt-1">{stat.label}</p>
                   </div>
                 </div>
               );
             })}
+          </motion.div>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+          <div className="scroll-indicator flex flex-col items-center gap-2 text-white/40">
+            <span className="text-[11px] font-medium uppercase tracking-widest">Scroll</span>
+            <RiArrowDownSLine size={20} />
           </div>
-
-          <div className="relative mt-8 space-y-6">
-            {pillars.map((pillar, index) => (
-              <div key={pillar.label}>
-                <div className="mb-2 flex items-center justify-between text-[13px] font-semibold text-[#4A5568]">
-                  <span>{pillar.label}</span>
-                  <span className="font-mono text-[#2D3748]">{pillar.value}%</span>
-                </div>
-                <div className="neu-progress-track h-2.5">
-                  <motion.div
-                    aria-label={`${pillar.label} ${pillar.value}%`}
-                    className="neu-progress-fill h-full"
-                    initial={{ width: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2 + index * 0.12, ease: "easeOut" }}
-                    viewport={{ once: true }}
-                    whileInView={{ width: `${pillar.value}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="neu-flat relative mt-8 flex items-center gap-3 rounded-2xl p-3">
-            <Avatar color="primary" isBordered name="VM" size="md" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-[#2D3748]">Ebila AI Signal Brief</p>
-              <p className="text-xs text-[#718096]">Market intelligence</p>
-            </div>
-            <Chip color="success" size="sm" variant="dot">
-              Active
-            </Chip>
-          </div>
-
-          <div className="absolute inset-x-10 bottom-4 h-16 rounded-full bg-white/20 blur-3xl" />
-        </div>
-
-        <div className="neu-raised glow-pulse float-anim absolute -right-3 -top-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/10 to-secondary/10 sm:-right-5">
-          <RiLineChartLine aria-hidden color="#6C63FF" size={28} />
-        </div>
-        <div className="neu-raised float-anim absolute -bottom-5 -left-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-secondary/10 to-primary/10 sm:-left-5">
-          <RiPulseLine aria-hidden color="#00C9A7" size={28} />
         </div>
       </div>
     </section>

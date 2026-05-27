@@ -1,6 +1,8 @@
 "use client";
 
-import { Accordion, AccordionItem, Chip } from "@heroui/react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { RiAddLine, RiSubtractLine } from "react-icons/ri";
 
 const faqs = [
   {
@@ -30,33 +32,83 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  return (
-    <section className="section-shell py-20 lg:py-24" id="faq">
-      <div className="section-heading reveal">
-        <Chip className="neu-badge text-primary" size="sm">
-          FAQ
-        </Chip>
-        <h2 className="mt-6 text-[34px] font-bold leading-tight sm:text-[40px]">
-          Câu hỏi thường gặp về <span className="gradient-text">VINMOC Group</span>
-        </h2>
-      </div>
+  const [openIndexes, setOpenIndexes] = useState<Set<number>>(new Set());
 
-      <Accordion
-        className="mt-10 grid gap-4 px-0"
-        itemClasses={{
-          base: "neu-raised reveal rounded-[24px] px-5",
-          title: "font-heading text-base font-bold text-[#2D3748]",
-          content: "text-[15px] leading-7 text-[#718096] pb-5"
-        }}
-        selectionMode="multiple"
-        variant="light"
-      >
-        {faqs.map((faq) => (
-          <AccordionItem key={faq.question} aria-label={faq.question} title={faq.question}>
-            {faq.answer}
-          </AccordionItem>
-        ))}
-      </Accordion>
+  const toggleIndex = (index: number) => {
+    const newOpenIndexes = new Set(openIndexes);
+    if (newOpenIndexes.has(index)) {
+      newOpenIndexes.delete(index);
+    } else {
+      newOpenIndexes.add(index);
+    }
+    setOpenIndexes(newOpenIndexes);
+  };
+
+  return (
+    <section className="py-20 lg:py-28 bg-[#fcfcfc]" id="faq">
+      <div className="section-shell">
+        <motion.div
+          className="section-heading max-w-2xl text-center mb-16"
+          initial={{ opacity: 0, y: 24 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0 }}
+        >
+          <span className="section-label">FAQ</span>
+          <h2 className="mt-4 text-[34px] font-bold leading-tight text-ink-heading sm:text-[40px]">
+            Câu hỏi thường gặp về <span className="gradient-text">VINMOC Group</span>
+          </h2>
+        </motion.div>
+
+        <div className="mx-auto max-w-4xl flex flex-col gap-4">
+          {faqs.map((faq, idx) => {
+            const isOpen = openIndexes.has(idx);
+            return (
+              <motion.div
+                key={faq.question}
+                className={`overflow-hidden rounded-[20px] border border-black/5 bg-white shadow-card transition-all duration-300 ${
+                  isOpen ? "shadow-card-hover border-gold/20" : "hover:shadow-card-hover"
+                }`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.05 }}
+              >
+                {/* Trigger Header */}
+                <button
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between px-6 py-5 text-left font-heading text-base sm:text-[17px] font-bold text-ink-heading transition-colors hover:text-gold"
+                  onClick={() => toggleIndex(idx)}
+                >
+                  <span>{faq.question}</span>
+                  <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                    isOpen ? "bg-gold text-navy" : "bg-light-gray text-ink-muted"
+                  }`}>
+                    {isOpen ? <RiSubtractLine size={18} /> : <RiAddLine size={18} />}
+                  </div>
+                </button>
+
+                {/* Collapsible Panel */}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="content"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                    >
+                      <div className="border-t border-black/5 px-6 pb-6 pt-4 text-[15px] leading-7 text-ink-body bg-light-gray/20">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }
