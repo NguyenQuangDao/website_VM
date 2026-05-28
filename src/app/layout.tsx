@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import I18nProvider from "@/components/I18nProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -34,10 +35,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html className="light" lang="vi" suppressHydrationWarning>
       <body className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} font-sans antialiased`}>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <I18nProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </I18nProvider>
       </body>
     </html>
   );
 }
+

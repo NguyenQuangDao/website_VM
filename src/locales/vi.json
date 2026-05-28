@@ -1,0 +1,532 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "about": "Giới thiệu",
+    "services": "Dịch vụ",
+    "ecosystem": "Hệ sinh thái",
+    "team": "Đội ngũ",
+    "blog": "Tin tức",
+    "career": "Tuyển dụng",
+    "contact": "Liên hệ",
+    "book_meeting": "Đặt lịch hẹn"
+  },
+  "global_cta": {
+    "heading": "Kết nối với VINMOC để khám phá giải pháp đầu tư, đào tạo và công nghệ tài chính phù hợp.",
+    "book_meeting": "Đặt lịch tư vấn",
+    "become_partner": "Hợp tác đối tác",
+    "join_team": "Gia nhập VINMOC",
+    "btn_book": "Đặt buổi họp",
+    "btn_join": "Gia nhập VINMOC"
+  },
+  "hero": {
+    "description": "Trao quyền cho nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.",
+    "title1": "Trao quyền cho nhà đầu tư toàn cầu",
+    "title2_prefix": "Bằng ",
+    "title2_span": "Tri thức & Công nghệ",
+    "book_meeting": "Đặt lịch hẹn",
+    "become_partner": "Trở thành đối tác"
+  },
+  "home": {
+    "partners_label": "Được tin cậy bởi các đối tác toàn cầu",
+    "stats": {
+      "events": "Sự kiện",
+      "countries": "Quốc gia",
+      "investors": "Nhà đầu tư được trao quyền"
+    },
+    "about": {
+      "label": "Về VINMOC",
+      "title": "Kiến tạo thịnh vượng ",
+      "title_span": "bằng tri thức và công nghệ",
+      "description": "VINMOC Group trang bị cho nhà đầu tư kiến thức, công cụ và hệ thống đúng để đạt được tăng trưởng bền vững trên thị trường tài chính.",
+      "learn_more": "Tìm hiểu thêm"
+    },
+    "gallery": {
+      "label": "Cuộc sống tại VINMOC",
+      "title": "Không gian sáng tạo ",
+      "title_span": "tại VINMOC Group",
+      "description": "Môi trường làm việc hiện đại, các hoạt động văn hóa và khoảnh khắc đáng nhớ."
+    },
+    "services_eco": {
+      "label": "Hệ sinh thái & Dịch vụ",
+      "title": "Hành trình toàn diện & ",
+      "title_span": "Hệ sinh thái VINMOC",
+      "description": "Từ giáo dục, tư vấn chiến lược đến ứng dụng công nghệ tài chính, các giải pháp được thiết kế đồng bộ để đồng hành cùng nhà đầu tư.",
+      "motto_title": "Phương châm phát triển",
+      "motto_desc": "Sự phát triển bền vững của nhà đầu tư được kiến tạo dựa trên ba trụ cột dịch vụ cốt lõi và hệ sinh thái sản phẩm hỗ trợ thực chiến của VINMOC Group.",
+      "motto_step1_title": "Trang bị nền tảng",
+      "motto_step1_desc": "Xây dựng tư duy đầu tư bài bản và tri thức hệ thống.",
+      "motto_step2_title": "Huấn luyện thực chiến",
+      "motto_step2_desc": "Cá nhân hóa chiến lược đầu tư và kỷ luật hành động.",
+      "motto_step3_title": "Công nghệ & Dữ liệu",
+      "motto_step3_desc": "Ứng dụng AI, dashboard thông minh tối ưu quyết định.",
+      "cta_title": "Bắt đầu hành trình đầu tư của bạn",
+      "cta_desc": "Liên hệ ngay với đội ngũ VINMOC để nhận tư vấn lộ trình và giải pháp phù hợp.",
+      "cta_btn": "Kết nối ngay",
+      "strategic_title": "Ba trụ cột dịch vụ chính",
+      "eco_title": "Hệ sinh thái sản phẩm",
+      "service_detail": "Chi tiết dịch vụ",
+      "product_explore": "Khám phá sản phẩm"
+    },
+    "trust_hub": {
+      "label": "Tín hiệu niềm tin",
+      "title": "Tin tức, đội ngũ và tín hiệu niềm tin trong ",
+      "title_span": "một hệ sinh thái",
+      "description": "Trang chủ giữ vai trò tổng quan, còn từng chuyên mục riêng giúp người dùng đi sâu vào nội dung phù hợp.",
+      "team_label": "Xem trước đội ngũ",
+      "team_title": "Core team dẫn dắt hệ sinh thái VINMOC",
+      "team_btn": "Tìm hiểu đội ngũ"
+    }
+  },
+  "about": {
+    "journey_label": "Hành trình của chúng tôi",
+    "journey_title1": "Xây dựng niềm tin.",
+    "journey_title2": "Tạo dựng tác động.",
+    "values_label": "Giá trị cốt lõi",
+    "values_title1": "Nguyên tắc dẫn dắt",
+    "values_title2": "chúng tôi mỗi ngày.",
+    "team_label": "Đội ngũ dẫn dắt",
+    "team_title1": "Nhà lãnh đạo giàu kinh nghiệm",
+    "team_title2": "với tầm nhìn toàn cầu.",
+    "stats": {
+      "trusted_by": "Được tin cậy bởi",
+      "operating_in": "Hoạt động tại",
+      "delivered": "Đã tổ chức",
+      "industry": "Lĩnh vực",
+      "investors_val": "50.000+ Nhà đầu tư",
+      "countries_val": "5+ Quốc gia",
+      "events_val": "350+ Sự kiện",
+      "industry_val": "Giải thưởng & Công nhận"
+    }
+  },
+  "services": {
+    "hero_title": "Kiến thức đầu tư, Huấn luyện & Giải pháp Công nghệ Tài chính",
+    "hero_desc": "Các dịch vụ của VINMOC kết nối tri thức, huấn luyện và công nghệ để giúp nhà đầu tư phát triển bền vững.",
+    "hero_btn_consult": "Đăng ký tư vấn",
+    "hero_btn_explore": "Khám phá sản phẩm",
+    "hero_stat": "Trụ cột: Mindset, Skill, Tools",
+    "categories_label": "Danh mục dịch vụ",
+    "categories_title": "Dịch vụ được thiết kế theo hành trình ",
+    "categories_title_span": "nhà đầu tư bền vững",
+    "categories_desc": "Mỗi nhóm dịch vụ có CTA rõ ràng, lợi ích cụ thể và liên kết về trang liên hệ để đặt lịch.",
+    "btn_book": "Đặt lịch tư vấn",
+    "process_label": "Quy trình dịch vụ",
+    "process_title": "Con đường dẫn tới ",
+    "process_title_span": "thành công bền vững",
+    "process_desc": "VINMOC gom dịch vụ quanh ba lớp trọng tâm để tránh trải nghiệm rời rạc: tư duy, kỹ năng và công cụ.",
+    "pricing_label": "Xem trước dịch vụ",
+    "pricing_title": "Gói dịch vụ có thể tinh chỉnh theo nhu cầu ",
+    "pricing_title_span": "cá nhân hoặc đối tác",
+    "pricing_desc": "Khi chưa công bố mức giá cố định, website giữ cấu trúc gói để đội ngũ VINMOC dễ cập nhật sau.",
+    "btn_meeting": "Đặt lịch hẹn",
+    "faq_label": "FAQ",
+    "faq_title": "Câu hỏi thường gặp về ",
+    "faq_title_span": "dịch vụ VINMOC",
+    "faq_desc": "Các câu trả lời ngắn, rõ và đưa người dùng về hành động liên hệ phù hợp."
+  },
+  "ecosystem": {
+    "hero_title": "Hệ sinh thái Sản phẩm & Học tập VINMOC",
+    "hero_desc": "Giới thiệu toàn bộ hệ sinh thái sản phẩm và thương hiệu của VINMOC: ebila.net, ebila.ai, khóa học offline và tư vấn/huấn luyện.",
+    "hero_btn_explore": "Khám phá",
+    "hero_btn_meeting": "Đặt lịch hẹn",
+    "hero_stat": "Mảnh ghép chính trong hệ sinh thái",
+    "product_label": "Hệ sinh thái sản phẩm",
+    "product_title": "Mỗi sản phẩm giữ một vai trò trong hành trình ",
+    "product_title_span": "tri thức, công nghệ và cộng đồng",
+    "product_desc": "Các module dưới đây dùng cùng một hệ thống và phong cách để người dùng hiểu mối quan hệ giữa sản phẩm và dịch vụ.",
+    "flow_label": "Sự vận hành của hệ sinh thái",
+    "flow_title": "Từ học tập đến công cụ AI và ",
+    "flow_title_span": "đồng hành cá nhân hóa",
+    "flow_desc": "Mô hình vận hành giữ cấu trúc đơn giản để người dùng hiểu điểm bắt đầu phù hợp: học kiến thức, cập nhật thị trường, tham gia workshop hoặc đặt lịch tư vấn.",
+    "use_case": "Ứng dụng thực tế",
+    "use_case_desc": "Học tập, tín hiệu, hội thảo, tư vấn",
+    "cta_label": "Hệ sinh thái CTA",
+    "cta_title": "Kết nối đúng sản phẩm với đúng ",
+    "cta_title_span": "nhu cầu đầu tư",
+    "cta_desc": "Trang Ecosystem đóng vai trò định tuyến người dùng về sản phẩm hoặc hành động liên hệ phù hợp.",
+    "cta_btn": "Liên hệ ngay"
+  },
+  "team": {
+    "hero_title": "Đội ngũ Đứng sau Sự thành công của Bạn",
+    "hero_desc": "VINMOC Group quy tụ chuyên gia nghiên cứu thị trường, chuyên gia huấn luyện đầu tư và kỹ sư công nghệ tận tâm.",
+    "hero_btn_join": "Gia nhập đội ngũ",
+    "hero_btn_contact": "Liên hệ chúng tôi",
+    "hero_stat": "Chuyên gia giàu kinh nghiệm",
+    "members_label": "Đội ngũ cốt lõi",
+    "members_title": "Những người dẫn dắt ",
+    "members_title_span": "sứ mệnh của VINMOC",
+    "members_desc": "Các chuyên gia dày dặn kinh nghiệm trong phân tích tài chính, quản trị danh mục và phát triển công nghệ.",
+    "culture_label": "Văn hóa VINMOC",
+    "culture_title": "Giá trị thúc đẩy ",
+    "culture_title_span": "môi trường làm việc tại đây",
+    "culture_desc": "Chúng tôi xây dựng môi trường sáng tạo, học tập liên tục để liên tục tạo thêm giá trị cho cộng đồng đầu tư."
+  },
+  "blog": {
+    "hero_title": "Tin tức, Sự kiện & Đào tạo từ VINMOC",
+    "hero_desc": "Không gian nội dung cho tin tức, sự kiện, hoạt động cộng đồng và bài viết thương hiệu của VINMOC Group.",
+    "hero_btn_contact": "Liên hệ chúng tôi",
+    "hero_btn_services": "Khám phá dịch vụ",
+    "hero_stat": "Nhóm nội dung: Tin tức, Sự kiện, Cộng đồng, Giáo dục",
+    "featured_label": "Bài viết nổi bật",
+    "featured_title": "Bài viết nổi bật về ",
+    "featured_title_span": "Ebila AI",
+    "featured_desc": "Trang tin tức tích hợp bộ lọc/tìm kiếm để sẵn sàng mở rộng thành cổng thông tin khi có CMS.",
+    "listing_label": "Danh sách bài viết",
+    "listing_title": "Tìm nội dung theo chuyên mục và ",
+    "listing_title_span": "từ khóa",
+    "listing_desc": "Các bộ lọc tìm kiếm hoạt động bằng trạng thái tại chỗ để mang lại trải nghiệm tra cứu mượt mà.",
+    "all": "Tất cả",
+    "search_placeholder": "Tìm bài viết..."
+  },
+  "career": {
+    "hero_title": "Đồng hành Kiến tạo Tương lai Tài chính",
+    "hero_desc": "Hãy gia nhập đội ngũ VINMOC để cùng nhau phát triển giải pháp giáo dục tài chính và công nghệ đầu tư tiên tiến toàn cầu.",
+    "hero_btn_open": "Vị trí đang tuyển",
+    "hero_btn_contact": "Liên hệ tuyển dụng",
+    "hero_stat": "Môi trường năng động, linh hoạt",
+    "list_label": "Vị trí tuyển dụng",
+    "list_title": "Cơ hội đồng hành ",
+    "list_title_span": "cùng chúng tôi",
+    "list_desc": "Dưới đây là các vị trí thường xuyên tuyển dụng, chúng tôi luôn chào đón những cộng sự tài năng, cùng tư duy phát triển bền vững.",
+    "btn_apply": "Ứng tuyển ngay",
+    "level": "Cấp bậc",
+    "location": "Địa điểm",
+    "type": "Hình thức",
+    "requirements": "Yêu cầu công việc",
+    "benefits": "Quyền lợi được hưởng",
+    "culture_label": "Lợi ích & Văn hóa",
+    "culture_title": "Lý do bạn nên đồng hành ",
+    "culture_title_span": "cùng VINMOC Group",
+    "culture_desc": "Môi trường học tập liên tục, công nghệ đi đầu và các chương trình kết nối cộng đồng đầy cảm hứng.",
+    "c1_title": "Học tập liên tục",
+    "c1_desc": "Được tiếp cận các khóa huấn luyện chuyên sâu, workshop và coaching tài chính thực chiến miễn phí.",
+    "c2_title": "Môi trường cởi mở",
+    "c2_desc": "Văn hóa làm việc linh hoạt, tôn trọng sự sáng tạo cá nhân và khuyến khích tư duy hệ thống.",
+    "c3_title": "Tác động cộng đồng",
+    "c3_desc": "Cùng tham gia xây dựng và lan tỏa giá trị kiến thức tài chính đúng đắn đến hàng chục ngàn nhà đầu tư.",
+    "departments": {
+      "investment": "Đầu tư",
+      "education": "Đào tạo",
+      "technology": "Công nghệ"
+    }
+  },
+  "contact": {
+    "hero_title": "Kết nối với Đội ngũ VINMOC",
+    "hero_desc": "Chúng tôi luôn sẵn sàng lắng nghe, tư vấn và đồng hành cùng bạn trên hành trình đầu tư bền vững.",
+    "hero_btn_form": "Gửi yêu cầu",
+    "hero_btn_about": "Tìm hiểu thêm",
+    "hero_stat": "Phản hồi nhanh trong 24 giờ",
+    "form_label": "Form liên hệ",
+    "form_title": "Gửi tin nhắn cho chúng tôi để nhận ",
+    "form_title_span": "tư vấn chi tiết",
+    "form_desc": "Hãy điền thông tin và nhu cầu của bạn, đội ngũ VINMOC sẽ chủ động liên hệ trong thời gian sớm nhất.",
+    "name": "Họ và tên",
+    "email": "Địa chỉ Email",
+    "phone": "Số điện thoại",
+    "company": "Tên công ty / Tổ chức",
+    "company_placeholder": "Nhập tên công ty của bạn",
+    "success_msg": "Cảm ơn bạn! Chúng tôi sẽ liên hệ lại sớm nhất.",
+    "career_question": "Bạn đang tìm kiếm cơ hội nghề nghiệp?",
+    "service_type": "Nhu cầu tư vấn",
+    "select_service": "Chọn nhu cầu tư vấn...",
+    "s1": "Tư vấn Đầu tư",
+    "s2": "Huấn luyện Đầu tư",
+    "s3": "Công nghệ Ebila AI / Học tập",
+    "s4": "Cơ hội Hợp tác / Khác",
+    "message": "Nội dung lời nhắn",
+    "btn_submit": "Gửi yêu cầu ngay",
+    "info_label": "Thông tin liên hệ",
+    "info_title": "Thông tin liên hệ & ",
+    "info_title_span": "Hỗ trợ đối tác",
+    "info_desc": "Các kênh thông tin chính thức giúp bạn kết nối nhanh nhất với ban đại diện VINMOC Group.",
+    "i1_title": "Hỗ trợ chung",
+    "i2_title": "Hợp tác & Truyền thông",
+    "i3_title": "Địa chỉ văn phòng",
+    "corporate_btn": "Mở trang liên hệ doanh nghiệp",
+    "channels": {
+      "vietnam": {
+        "label": "Kênh Việt Nam",
+        "desc": "Tiếp nhận nhu cầu tư vấn, đào tạo và hợp tác trong nước."
+      },
+      "international": {
+        "label": "Kênh quốc tế",
+        "desc": "Đồng hành cùng nhà đầu tư và đối tác ở các thị trường ngoài Việt Nam."
+      },
+      "email": {
+        "label": "Email",
+        "desc": "Gửi thông tin chi tiết để đội ngũ VINMOC phản hồi đúng nhu cầu."
+      },
+      "booking": {
+        "label": "Booking",
+        "desc": "Đặt lịch trao đổi cho dịch vụ, sản phẩm hoặc cơ hội hợp tác."
+      }
+    }
+  },
+  "footer": {
+    "stay_updated": "Nhận thông tin",
+    "stay_updated_desc": "Đăng ký nhận thông tin mới nhất về đầu tư và sự kiện.",
+    "email_placeholder": "Địa chỉ Email",
+    "copyright": "© 2026 VINMOC Group. Bảo lưu mọi quyền."
+  },
+  "data": {
+    "services": {
+      "investment-education": {
+        "title": "Đào tạo Đầu tư",
+        "shortDescription": "Kiến thức là sức mạnh",
+        "description": "Hệ thống hóa kiến thức đầu tư thành lộ trình học rõ ràng, dễ theo dõi và có thể áp dụng theo từng giai đoạn phát triển.",
+        "benefits": ["Lộ trình từ nền tảng đến nâng cao", "Workshop và coaching thực hành", "Cộng đồng học tập liên tục"],
+        "ctaLabel": "Khám phá"
+      },
+      "investment-consulting": {
+        "title": "Tư vấn Đầu tư",
+        "shortDescription": "Tư vấn cá nhân hóa",
+        "description": "Đồng hành cá nhân hóa để tối ưu chiến lược, quản trị rủi ro và duy trì kỷ luật trong hành trình đầu tư dài hạn.",
+        "benefits": ["Cá nhân hóa theo mục tiêu", "Tối ưu hiệu suất đầu tư", "Quản trị rủi ro dài hạn"],
+        "ctaLabel": "Đặt lịch hẹn"
+      },
+      "investment-coaching": {
+        "title": "Huấn luyện Đầu tư",
+        "shortDescription": "Tư duy, kỹ năng, công cụ",
+        "description": "Các chương trình huấn luyện giúp nhà đầu tư xây dựng tư duy, kỹ năng phân tích và hệ thống hành động nhất quán.",
+        "benefits": ["Mindset đầu tư bền vững", "Kỹ năng phân tích thị trường", "Coaching và sự kiện offline"],
+        "ctaLabel": "Tìm hiểu thêm"
+      },
+      "financial-technology": {
+        "title": "Công nghệ Tài chính",
+        "shortDescription": "Công cụ hỗ trợ bởi AI",
+        "description": "Ứng dụng công nghệ tài chính, AI và dashboard dữ liệu để hỗ trợ nhà đầu tư cập nhật bối cảnh thị trường.",
+        "benefits": ["AI và bản tin tín hiệu", "Dashboard dữ liệu", "Công cụ hỗ trợ phân tích"],
+        "ctaLabel": "Khám phá"
+      },
+      "trading-technology": {
+        "title": "Công nghệ Giao dịch",
+        "shortDescription": "Công cụ đọc bối cảnh",
+        "description": "Các công cụ hỗ trợ theo dõi, phân tích và ra quyết định trong bối cảnh thị trường thay đổi liên tục.",
+        "benefits": ["Cập nhật bối cảnh nhanh", "Hỗ trợ phân tích dữ liệu", "Kết nối với hệ sinh thái Ebila"],
+        "ctaLabel": "Tìm hiểu thêm"
+      },
+      "social-responsibility": {
+        "title": "Trách nhiệm Xã hội",
+        "shortDescription": "Tạo giá trị cộng đồng",
+        "description": "Các hoạt động cộng đồng và trách nhiệm xã hội giúp VINMOC tạo thêm giá trị ngoài phạm vi đào tạo và công nghệ.",
+        "benefits": ["Hoạt động cộng đồng", "Giá trị dài hạn", "Kết nối nhà đầu tư"],
+        "ctaLabel": "Tìm hiểu thêm"
+      }
+    },
+    "mockupServices": [
+      {
+        "title": "Đào tạo Đầu tư",
+        "subtitle": "Chương trình chuyên nghiệp & Chứng chỉ",
+        "description": "Các chương trình đào tạo chuyên sâu, các buổi thảo luận thực hành giúp xây dựng tri thức vững chắc và tư duy đầu tư dài hạn.",
+        "meta": "Investor Education"
+      },
+      {
+        "title": "Giải pháp Đầu tư",
+        "subtitle": "Tư vấn định hướng nghiên cứu",
+        "description": "Các chiến lược định hướng dựa trên dữ liệu nghiên cứu thị trường, giải pháp quản lý danh mục và tư vấn thị trường toàn cầu.",
+        "meta": "Investment Solutions"
+      },
+      {
+        "title": "Sản phẩm Công nghệ",
+        "subtitle": "Công cụ & Phân tích bằng AI",
+        "description": "Các nền tảng công nghệ tài chính được thiết kế để phân tích thị trường thông minh hơn và đưa ra quyết định đúng đắn.",
+        "meta": "Fintech Products"
+      },
+      {
+        "title": "Dịch vụ Doanh nghiệp",
+        "subtitle": "Hỗ trợ nguồn vốn & Quan hệ cổ đông",
+        "description": "Hỗ trợ kết nối nguồn vốn, xây dựng quan hệ nhà đầu tư và tư vấn phát triển mối quan hệ đối tác chiến lược.",
+        "meta": "Corporate Services"
+      }
+    ],
+    "focusSteps": [
+      {
+        "title": "Tư duy (Mindset)",
+        "description": "Xây dựng tư duy đầu tư đúng đắn để đưa ra quyết định sáng suốt và quản lý rủi ro hiệu quả."
+      },
+      {
+        "title": "Kỹ năng (Skill)",
+        "description": "Nâng cao kỹ năng phân tích thị trường, đọc bối cảnh và xây dựng chiến lược đầu tư bài bản."
+      },
+      {
+        "title": "Công cụ (Tools)",
+        "description": "Trang bị công cụ công nghệ tài chính hiện đại, từ AI đến bản tin tín hiệu và dashboard dữ liệu."
+      }
+    ],
+    "packages": [
+      { "name": "Basic", "note": "Nền tảng học tập và định hướng ban đầu" },
+      { "name": "Pro", "note": "Huấn luyện, tư vấn và công cụ hỗ trợ sâu hơn" },
+      { "name": "Enterprise / Đối tác", "note": "Giải pháp đồng hành dành cho đội ngũ và tổ chức liên kết" }
+    ],
+    "products": [
+      {
+        "id": "ebila-net",
+        "name": "ebila.net",
+        "tag": "E-learning",
+        "description": "Nền tảng học đầu tư với khóa học, video, bài học và lộ trình phát triển kỹ năng."
+      },
+      {
+        "id": "ebila-ai",
+        "name": "ebila.ai",
+        "tag": "AI Signals",
+        "description": "Bản tin tín hiệu và công nghệ AI hỗ trợ phân tích, cập nhật bối cảnh thị trường."
+      },
+      {
+        "id": "offline-courses",
+        "name": "Khóa học offline",
+        "tag": "Workshop",
+        "description": "Các chương trình huấn luyện, coaching, sự kiện đào tạo và kết nối cộng đồng."
+      },
+      {
+        "id": "advisory-coaching",
+        "name": "Tư vấn & huấn luyện",
+        "tag": "Advisory",
+        "description": "Đồng hành cá nhân hóa, tối ưu hiệu suất đầu tư và quản trị rủi ro dài hạn."
+      }
+    ],
+    "bentoProducts": [
+      {
+        "title": "Học viện VINMOC",
+        "subtitle": "Lộ trình học tập chi tiết từ cơ bản đến nâng cao.",
+        "tag": "Academy"
+      },
+      {
+        "title": "Nghiên cứu VINMOC",
+        "subtitle": "Phân tích bối cảnh thị trường và các báo cáo hành động thực tế.",
+        "tag": "Research"
+      },
+      {
+        "title": "Kết nối VINMOC",
+        "subtitle": "Các sự kiện, cộng đồng giao lưu và cơ hội kết nối đối tác toàn cầu.",
+        "tag": "Connect"
+      },
+      {
+        "title": "Đầu tư VINMOC",
+        "subtitle": "Các giải pháp đầu tư thông minh hướng tới tăng trưởng dài hạn.",
+        "tag": "Invest"
+      }
+    ],
+    "timelineItems": [
+      { "year": "2017", "title": "Thành lập VINMOC", "description": "VINMOC được thành lập với sứ mệnh phổ cập kiến thức và đồng hành cùng nhà đầu tư." },
+      { "year": "2019", "title": "Chương trình Quốc tế", "description": "Mở rộng sang các thị trường quốc tế và triển khai các chương trình toàn cầu." },
+      { "year": "2021", "title": "Ra mắt Công nghệ", "description": "Giới thiệu các sản phẩm công nghệ tài chính và giải pháp đầu tư ứng dụng dữ liệu." },
+      { "year": "2023", "title": "Bứt phá quy mô", "description": "Đạt mốc hỗ trợ hơn 50.000 nhà đầu tư và hoạt động tại hơn 5 quốc gia." },
+      { "year": "2024+", "title": "Tương lai Đầu tư", "description": "Mở rộng hệ sinh thái số và xây dựng hạ tầng tài chính bền vững tương lai." }
+    ],
+    "values": [
+      { "title": "Chính trực", "description": "Chúng tôi hoạt động minh bạch và duy trì các tiêu chuẩn đạo đức nghề nghiệp cao nhất." },
+      { "title": "Xuất sắc", "description": "Chúng tôi theo đuổi sự hoàn hảo trong mọi hoạt động phục vụ khách hàng và đối tác." },
+      { "title": "Đổi mới", "description": "Chúng tôi liên tục đón nhận công nghệ và ý tưởng mới để tạo ra các giải pháp đột phá." },
+      { "title": "Tác động", "description": "Chúng tôi cam kết tạo ra giá trị tích cực và bền vững lâu dài cho cộng đồng." }
+    ],
+    "culturePoints": [
+      "Tinh thần học tập liên tục",
+      "Tư duy hệ thống",
+      "Đồng hành cùng cộng đồng",
+      "Đổi mới bằng công nghệ",
+      "Tôn trọng giá trị dài hạn"
+    ],
+    "teamMembers": {
+      "michael-nguyen": {
+        "role": "Nhà sáng lập & CEO",
+        "position": "Founder & CEO",
+        "bio": "Đồng sáng lập và định hướng chiến lược phát triển hệ sinh thái VINMOC toàn cầu."
+      },
+      "linh-tran": {
+        "role": "Giám đốc Đầu tư",
+        "position": "Chief Investment Officer",
+        "bio": "Quản lý danh mục đầu tư và chịu trách nhiệm xây dựng chiến lược phân bổ tài sản dài hạn."
+      },
+      "david-le": {
+        "role": "Trưởng bộ phận Nghiên cứu",
+        "position": "Head of Research",
+        "bio": "Dẫn dắt đội ngũ nghiên cứu thị trường, phân tích vĩ mô và bối cảnh dữ liệu tài chính."
+      },
+      "anna-pham": {
+        "role": "Giám đốc Vận hành",
+        "position": "Head of Operations",
+        "bio": "Điều phối hoạt động doanh nghiệp, thiết lập quan hệ đối tác chiến lược và mở rộng kinh doanh."
+      }
+    },
+    "blogPosts": {
+      "ebila-ai-investor-assistant": {
+        "title": "Ebila AI - Trợ thủ đắc lực cho nhà đầu tư",
+        "excerpt": "Khám phá cách trí tuệ nhân tạo Ebila hỗ trợ nhà đầu tư phân tích thị trường và ra quyết định kỷ luật hơn."
+      },
+      "sustainable-investing": {
+        "title": "Chiến lược đầu tư bền vững trong thời kỳ biến động",
+        "excerpt": "Những nguyên tắc giúp nhà đầu tư giữ vững tâm lý và tối ưu quyết định trong giai đoạn thị trường không ổn định."
+      },
+      "vinmoc-workshop-hcm": {
+        "title": "VINMOC tổ chức hội thảo đầu tư tại TP.HCM",
+        "excerpt": "Sự kiện quy tụ nhà đầu tư với chủ đề Mindset - Skill - Tools cho hành trình phát triển bền vững."
+      },
+      "cashching-kids-community": {
+        "title": "Cashching Kids và hoạt động cộng đồng",
+        "excerpt": "Góc nhìn về các hoạt động cộng đồng, giáo dục tài chính và trách nhiệm xã hội trong hệ sinh thái VINMOC."
+      }
+    },
+    "jobs": {
+      "investment-expert-pool": {
+        "title": "Chuyên gia Đầu tư (Talent Pool)",
+        "location": "Việt Nam / Quốc tế",
+        "level": "Có kinh nghiệm",
+        "description": "Dành cho các chuyên gia có kinh nghiệm nghiên cứu thị trường, đào tạo hoặc đồng hành trực tiếp cùng nhà đầu tư.",
+        "requirements": ["Tư duy hệ thống tốt", "Nền tảng thị trường tài chính sâu sắc", "Khả năng diễn đạt và truyền cảm hứng rõ ràng"],
+        "benefits": ["Tham gia hệ sinh thái giáo dục đầu tư hàng đầu", "Làm việc cùng đội ngũ chuyên gia chất lượng", "Cơ hội phát triển sản phẩm tài chính toàn cầu"]
+      },
+      "education-program-pool": {
+        "title": "Vận hành Chương trình Đào tạo (Talent Pool)",
+        "location": "Việt Nam",
+        "level": "Trung/Cao cấp",
+        "description": "Dành cho nhân sự thiết kế và xây dựng chương trình đào tạo, tổ chức workshop và nâng cao trải nghiệm học viên.",
+        "requirements": ["Kinh nghiệm thực tiễn thiết kế nội dung hoặc vận hành lớp học", "Kỹ năng sắp xếp và biên tập bài viết tốt", "Tư duy lấy người học làm trung tâm"],
+        "benefits": ["Tham gia tổ chức các sự kiện đào tạo lớn", "Đóng góp trực tiếp cho sự phát triển của cộng đồng", "Lộ trình phát triển bền vững cùng VINMOC"]
+      },
+      "fintech-product-pool": {
+        "title": "Phát triển Sản phẩm Fintech (Talent Pool)",
+        "location": "Từ xa (Remote) / Linh hoạt (Hybrid)",
+        "level": "Trung/Cao cấp",
+        "description": "Dành cho nhân sự quản trị sản phẩm, dữ liệu hoặc công nghệ yêu thích lĩnh vực tài chính và trí tuệ nhân tạo (AI).",
+        "requirements": ["Tư duy phát triển sản phẩm định hướng dữ liệu", "Quan tâm và am hiểu về AI/Machine Learning", "Khả năng phối hợp liên phòng ban với chuyên gia đầu tư"],
+        "benefits": ["Trực tiếp xây dựng sản phẩm Ebila AI tiên tiến", "Môi trường công nghệ tài chính năng động, đổi mới", "Cơ hội thử nghiệm các giải pháp công nghệ mới nhất"]
+      }
+    },
+    "faqs": [
+      {
+        "question": "VINMOC Group cung cấp những dịch vụ nào?",
+        "answer": "VINMOC tập trung vào tư vấn đầu tư, huấn luyện đầu tư và công nghệ tài chính thông qua các sản phẩm như ebila.net, ebila.ai và chương trình offline."
+      },
+      {
+        "question": "Tôi có thể đăng ký tư vấn đầu tư như thế nào?",
+        "answer": "Bạn có thể dùng trang Contact, chọn nhu cầu tư vấn đầu tư và đội ngũ VINMOC sẽ phản hồi để sắp xếp buổi trao đổi phù hợp."
+      },
+      {
+        "question": "Các khóa huấn luyện phù hợp với ai?",
+        "answer": "Chương trình phù hợp với nhà đầu tư cá nhân, học viên mới, người muốn hệ thống hóa kiến thức và đội nhóm cần nâng cao năng lực phân tích thị trường."
+      },
+      {
+        "question": "Ebila AI là gì?",
+        "answer": "Ebila AI là một phần trong hệ sinh thái công nghệ tài chính của VINMOC, hướng tới bản tin tín hiệu và công cụ hỗ trợ phân tích thị trường."
+      },
+      {
+        "question": "VINMOC có chương trình hợp tác/affiliate không?",
+        "answer": "Có. Các đối tác, affiliate, đơn vị tài chính, truyền thông hoặc đào tạo có thể gửi thông tin qua trang Contact để đội ngũ VINMOC đánh giá cơ hội hợp tác."
+      }
+    ],
+    "circularItems": [
+      "Lớp học Sáng",
+      "Khóa chuyên sâu Giao dịch",
+      "Sự kiện Cộng đồng",
+      "Gắn kết Đội ngũ",
+      "Hội thảo Cuối tuần"
+    ],
+    "galleryImages": [
+      "Hội thảo Công nghệ Tài chính VINMOC",
+      "Phòng nghiên cứu công nghệ Lab hiện đại",
+      "Phiên họp Core Team & Đối tác chiến lược",
+      "Hợp tác phát triển chiến lược toàn cầu",
+      "Môi trường làm việc trẻ trung năng động",
+      "Lễ ký kết hợp tác phát triển ebila.net"
+    ]
+  }
+}

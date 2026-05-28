@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { RiArrowRightLine } from "react-icons/ri";
@@ -7,11 +8,7 @@ import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import { partners } from "@/lib/site-data";
-
-export const metadata: Metadata = {
-  title: "Ecosystem",
-  description: "Ebila, Ebila AI, khóa học offline và tư vấn/huấn luyện trong hệ sinh thái VINMOC."
-};
+import { useTranslation } from "react-i18next";
 
 const bentoProducts = [
   {
@@ -49,17 +46,22 @@ const bentoProducts = [
 ];
 
 export default function EcosystemPage() {
+  const { t } = useTranslation();
+
   return (
     <>
+      <title>{t("nav.ecosystem")} | VINMOC Group</title>
+      <meta name="description" content="Ebila, Ebila AI, khóa học offline và tư vấn/huấn luyện trong hệ sinh thái VINMOC." />
+
       <PageHero
-        title="The VINMOC Product & Learning Ecosystem"
-        description="Giới thiệu toàn bộ hệ sinh thái sản phẩm và thương hiệu của VINMOC: ebila.net, ebila.ai, khóa học offline và tư vấn/huấn luyện."
-        primaryLabel="Explore"
+        title={t("ecosystem.hero_title")}
+        description={t("ecosystem.hero_desc")}
+        primaryLabel={t("ecosystem.hero_btn_explore")}
         primaryHref="/contact"
-        secondaryLabel="Book a Meeting"
+        secondaryLabel={t("ecosystem.hero_btn_meeting")}
         secondaryHref="/contact"
         image="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80"
-        stat={{ value: "4", label: "Mảnh ghép chính trong hệ sinh thái" }}
+        stat={{ value: "4", label: t("ecosystem.hero_stat") }}
         vantaBackground="topology"
       />
 
@@ -67,18 +69,18 @@ export default function EcosystemPage() {
       <section className="bg-black py-20 lg:py-28 text-white relative z-10">
         <div className="section-shell">
           <SectionHeading
-            label="Product ecosystem"
+            label={t("ecosystem.product_label")}
             title={
               <>
-                Mỗi sản phẩm giữ một vai trò trong hành trình <span className="gradient-text">tri thức, công nghệ và cộng đồng</span>
+                {t("ecosystem.product_title")}<span className="gradient-text">{t("ecosystem.product_title_span")}</span>
               </>
             }
-            description="Các module dưới đây dùng cùng một hệ thống và phong cách để người dùng hiểu mối quan hệ giữa sản phẩm và dịch vụ."
+            description={t("ecosystem.product_desc")}
           />
 
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {bentoProducts.map((item, index) => (
-              <Link aria-label={item.title} className={`${item.colSpan} block`} href={item.href} key={item.title}>
+              <Link aria-label={t(`data.bentoProducts.${index}.title`, item.title)} className={`${item.colSpan} block`} href={item.href} key={item.title}>
                 <BorderGlow className="h-full border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
                   <div className="group relative flex min-h-[300px] lg:h-full flex-col overflow-hidden rounded-[22px] p-6 justify-between">
                     {item.image ? (
@@ -99,14 +101,20 @@ export default function EcosystemPage() {
                       </div>
 
                       <div>
-                        <p className="text-micro font-light uppercase tracking-[0.12em] text-gold">{item.tag}</p>
-                        <h3 className="mt-2 text-heading-md font-normal text-white leading-snug">{item.title}</h3>
-                        <p className="mt-2 text-body-md font-light leading-relaxed text-white/50">{item.subtitle}</p>
+                        <p className="text-micro font-light uppercase tracking-[0.12em] text-gold">
+                          {t(`data.bentoProducts.${index}.tag`, item.tag)}
+                        </p>
+                        <h3 className="mt-2 text-heading-md font-normal text-white leading-snug">
+                          {t(`data.bentoProducts.${index}.title`, item.title)}
+                        </h3>
+                        <p className="mt-2 text-body-md font-light leading-relaxed text-white/50">
+                          {t(`data.bentoProducts.${index}.subtitle`, item.subtitle)}
+                        </p>
                       </div>
 
                       <div className="mt-auto pt-6">
                         <span className="inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all duration-300 group-hover:gap-3">
-                          Explore
+                          {t("ecosystem.hero_btn_explore")}
                           <span aria-hidden>→</span>
                         </span>
                       </div>
@@ -125,21 +133,25 @@ export default function EcosystemPage() {
           <SectionHeading
             align="left"
             inverse
-            label="Ecosystem flow"
+            label={t("ecosystem.flow_label")}
             title={
               <>
-                Từ học tập đến công cụ AI và <span className="gradient-text">đồng hành cá nhân hóa</span>
+                {t("ecosystem.flow_title")}<span className="gradient-text">{t("ecosystem.flow_title_span")}</span>
               </>
             }
-            description="Flow giữ cấu trúc đơn giản để người dùng hiểu điểm bắt đầu phù hợp: học kiến thức, cập nhật thị trường, tham gia workshop hoặc đặt lịch tư vấn."
+            description={t("ecosystem.flow_desc")}
           />
           <div className="relative rounded-[28px] border border-white/5 bg-white/[0.01] p-6">
             <div className="grid gap-4 md:grid-cols-2">
               {bentoProducts.map((product, index) => (
                 <BorderGlow className="rounded-[22px] border border-white/5 bg-black/60 p-5" key={product.title}>
                   <p className="font-mono text-micro font-light text-gold">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-3 text-heading-md font-normal text-white">{product.title}</h3>
-                  <p className="mt-2 text-body-md font-light leading-relaxed text-white/50">{product.subtitle}</p>
+                  <h3 className="mt-3 text-heading-md font-normal text-white">
+                    {t(`data.bentoProducts.${index}.title`, product.title)}
+                  </h3>
+                  <p className="mt-2 text-body-md font-light leading-relaxed text-white/50">
+                    {t(`data.bentoProducts.${index}.subtitle`, product.subtitle)}
+                  </p>
                 </BorderGlow>
               ))}
             </div>
@@ -154,23 +166,23 @@ export default function EcosystemPage() {
             <Image src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&q=80" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover opacity-60" />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 rounded-[20px] border border-white/5 bg-black/80 p-5 text-white backdrop-blur-md">
-              <p className="text-micro font-light uppercase tracking-[0.14em] text-gold">Use case</p>
-              <h3 className="mt-2 text-heading-md font-normal">Learning, signals, workshop, advisory</h3>
+              <p className="text-micro font-light uppercase tracking-[0.14em] text-gold">{t("ecosystem.use_case")}</p>
+              <h3 className="mt-2 text-heading-md font-normal">{t("ecosystem.use_case_desc")}</h3>
             </div>
           </div>
           <div>
             <SectionHeading
               align="left"
-              label="Product CTA"
+              label={t("ecosystem.cta_label")}
               title={
                 <>
-                  Kết nối đúng sản phẩm với đúng <span className="gradient-text">nhu cầu đầu tư</span>
+                  {t("ecosystem.cta_title")}<span className="gradient-text">{t("ecosystem.cta_title_span")}</span>
                 </>
               }
-              description="Trang Ecosystem đóng vai trò định tuyến người dùng về sản phẩm hoặc hành động liên hệ."
+              description={t("ecosystem.cta_desc")}
             />
             <Link className="btn-gold mt-8 inline-flex h-12 items-center justify-center gap-2 px-7 text-button-sm font-normal" href="/contact">
-              Contact Us
+              {t("ecosystem.cta_btn")}
               <RiArrowRightLine aria-hidden size={18} />
             </Link>
           </div>
@@ -182,3 +194,4 @@ export default function EcosystemPage() {
     </>
   );
 }
+

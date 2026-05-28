@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { RiArrowRightLine, RiCheckLine } from "react-icons/ri";
@@ -9,11 +10,7 @@ import SectionHeading from "@/components/shared/SectionHeading";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import { faqs } from "@/lib/site-data";
 import ScrollStack, { ScrollStackItem } from "@/components/react-bits/ScrollStack";
-
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Investment knowledge, coaching and financial technology solutions by VINMOC Group."
-};
+import { useTranslation } from "react-i18next";
 
 const mockupServices = [
   {
@@ -72,17 +69,27 @@ const packages = [
 ];
 
 export default function ServicesPage() {
+  const { t } = useTranslation();
+
+  const translatedFaqs = faqs.map((faq, index) => ({
+    question: t(`data.faqs.${index}.question`, faq.question),
+    answer: t(`data.faqs.${index}.answer`, faq.answer)
+  }));
+
   return (
     <>
+      <title>{t("nav.services")} | VINMOC Group</title>
+      <meta name="description" content="Investment knowledge, coaching and financial technology solutions by VINMOC Group." />
+
       <PageHero
-        title="Investment Knowledge, Coaching & Financial Technology Solutions"
-        description="Các dịch vụ của VINMOC kết nối tri thức, huấn luyện và công nghệ để giúp nhà đầu tư phát triển bền vững."
-        primaryLabel="Book Consultation"
+        title={t("services.hero_title")}
+        description={t("services.hero_desc")}
+        primaryLabel={t("services.hero_btn_consult")}
         primaryHref="/contact"
-        secondaryLabel="Explore Products"
+        secondaryLabel={t("services.hero_btn_explore")}
         secondaryHref="/ecosystem"
         image="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&q=80"
-        stat={{ value: "3", label: "Trụ cột: Mindset, Skill, Tools" }}
+        stat={{ value: "3", label: t("services.hero_stat") }}
         vantaBackground="waves"
       />
 
@@ -90,13 +97,13 @@ export default function ServicesPage() {
       <section className="bg-black py-20 lg:py-28 text-white relative z-10">
         <div className="section-shell">
           <SectionHeading
-            label="Service categories"
+            label={t("services.categories_label")}
             title={
               <>
-                Dịch vụ được thiết kế theo hành trình <span className="gradient-text">nhà đầu tư bền vững</span>
+                {t("services.categories_title")}<span className="gradient-text">{t("services.categories_title_span")}</span>
               </>
             }
-            description="Mỗi nhóm dịch vụ có CTA rõ ràng, lợi ích cụ thể và liên kết về trang liên hệ để đặt lịch."
+            description={t("services.categories_desc")}
           />
           <div className="mt-12">
             <ScrollStack useWindowScroll={true} itemDistance={100} baseScale={0.88} rotationAmount={2} blurAmount={1}>
@@ -106,7 +113,7 @@ export default function ServicesPage() {
                     <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-white/5 h-[200px] md:h-full">
                       <Image
                         src={service.image}
-                        alt={service.title}
+                        alt={t(`data.mockupServices.${index}.title`, service.title)}
                         fill
                         sizes="(min-width: 768px) 50vw, 100vw"
                         className="object-cover"
@@ -114,16 +121,22 @@ export default function ServicesPage() {
                     </div>
                     <div className="flex flex-col text-left justify-center">
                       <span className="font-mono text-heading-md font-light text-gold">0{index + 1}</span>
-                      <h3 className="mt-2 text-display-md text-white font-normal leading-tight">{service.title}</h3>
-                      <p className="mt-2 text-micro font-light uppercase tracking-[0.1em] text-gold">{service.subtitle}</p>
-                      <p className="mt-4 text-body-md font-light leading-relaxed text-white/60">{service.description}</p>
+                      <h3 className="mt-2 text-display-md text-white font-normal leading-tight">
+                        {t(`data.mockupServices.${index}.title`, service.title)}
+                      </h3>
+                      <p className="mt-2 text-micro font-light uppercase tracking-[0.1em] text-gold">
+                        {t(`data.mockupServices.${index}.subtitle`, service.subtitle)}
+                      </p>
+                      <p className="mt-4 text-body-md font-light leading-relaxed text-white/60">
+                        {t(`data.mockupServices.${index}.description`, service.description)}
+                      </p>
                       
                       <div className="mt-6">
                         <Link
                           className="btn-gold inline-flex h-11 items-center justify-center gap-2 px-6 text-button-sm font-normal"
                           href={service.href}
                         >
-                          Book Consultation
+                          {t("services.btn_book")}
                           <RiArrowRightLine size={16} />
                         </Link>
                       </div>
@@ -142,13 +155,13 @@ export default function ServicesPage() {
           <SectionHeading
             align="left"
             inverse
-            label="Service process"
+            label={t("services.process_label")}
             title={
               <>
-                The road to <span className="gradient-text">enduring success</span>
+                {t("services.process_title")}<span className="gradient-text">{t("services.process_title_span")}</span>
               </>
             }
-            description="VINMOC gom dịch vụ quanh ba lớp trọng tâm để tránh trải nghiệm rời rạc: tư duy, kỹ năng và công cụ."
+            description={t("services.process_desc")}
           />
           <div className="space-y-5">
             {focusSteps.map((step, index) => (
@@ -158,8 +171,12 @@ export default function ServicesPage() {
                     {String(index + 1).padStart(2, "0")}
                   </div>
                   <div>
-                    <h3 className="text-heading-md font-normal text-white">{step.title}</h3>
-                    <p className="mt-3 text-body-md font-light leading-relaxed text-white/50">{step.description}</p>
+                    <h3 className="text-heading-md font-normal text-white">
+                      {t(`data.focusSteps.${index}.title`, step.title)}
+                    </h3>
+                    <p className="mt-3 text-body-md font-light leading-relaxed text-white/50">
+                      {t(`data.focusSteps.${index}.description`, step.description)}
+                    </p>
                   </div>
                 </div>
               </BorderGlow>
@@ -172,22 +189,26 @@ export default function ServicesPage() {
       <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
-            label="Pricing preview"
+            label={t("services.pricing_label")}
             title={
               <>
-                Gói dịch vụ có thể tinh chỉnh theo nhu cầu <span className="gradient-text">cá nhân hoặc đối tác</span>
+                {t("services.pricing_title")}<span className="gradient-text">{t("services.pricing_title_span")}</span>
               </>
             }
-            description="Khi chưa công bố mức giá cố định, website giữ cấu trúc gói để đội ngũ VINMOC dễ cập nhật sau."
+            description={t("services.pricing_desc")}
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {packages.map((item) => (
+            {packages.map((item, index) => (
               <BorderGlow className="border border-white/5 bg-white/[0.01] p-6 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all flex flex-col justify-between" key={item.name}>
                 <div>
-                  <h3 className="text-heading-lg font-normal text-white">{item.name}</h3>
-                  <p className="mt-4 text-body-md font-light leading-relaxed text-white/50">{item.note}</p>
+                  <h3 className="text-heading-lg font-normal text-white">
+                    {t(`data.packages.${index}.name`, item.name)}
+                  </h3>
+                  <p className="mt-4 text-body-md font-light leading-relaxed text-white/50">
+                    {t(`data.packages.${index}.note`, item.note)}
+                  </p>
                   <ul className="mt-6 space-y-3 border-t border-white/5 pt-4">
-                    {["Book a Meeting", "Contact Us", "Learn more"].map((feature) => (
+                    {[t("nav.book_meeting"), t("ecosystem.cta_btn"), t("home.about.learn_more")].map((feature) => (
                       <li className="flex items-center gap-3 text-body-md font-light text-white/60" key={feature}>
                         <RiCheckLine aria-hidden className="text-gold" size={16} />
                         {feature}
@@ -196,7 +217,7 @@ export default function ServicesPage() {
                   </ul>
                 </div>
                 <Link className="mt-8 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3" href="/contact">
-                  Book a Meeting
+                  {t("services.btn_meeting")}
                   <RiArrowRightLine aria-hidden size={18} />
                 </Link>
               </BorderGlow>
@@ -210,15 +231,15 @@ export default function ServicesPage() {
         <div className="section-shell grid gap-12 lg:grid-cols-[0.72fr_1fr]">
           <SectionHeading
             align="left"
-            label="FAQ"
+            label={t("services.faq_label")}
             title={
               <>
-                Câu hỏi thường gặp về <span className="gradient-text">dịch vụ VINMOC</span>
+                {t("services.faq_title")}<span className="gradient-text">{t("services.faq_title_span")}</span>
               </>
             }
-            description="Các câu trả lời giữ ngắn, rõ và đưa người dùng về hành động liên hệ phù hợp."
+            description={t("services.faq_desc")}
           />
-          <FAQAccordion items={faqs} />
+          <FAQAccordion items={translatedFaqs} />
         </div>
       </section>
 
@@ -226,3 +247,4 @@ export default function ServicesPage() {
     </>
   );
 }
+

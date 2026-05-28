@@ -6,6 +6,7 @@ import { RiArrowRightLine, RiCalendarLine, RiSearchLine } from "react-icons/ri";
 import type { BlogPost } from "@/lib/site-data";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import BlogMasonryInfinite from "@/components/react-bits/BlogMasonryInfinite";
+import { useTranslation } from "react-i18next";
 
 type BlogExplorerProps = {
   posts: BlogPost[];
@@ -16,6 +17,7 @@ const categories = ["All", "News", "Events", "Community", "Education"] as const;
 export default function BlogExplorer({ posts }: BlogExplorerProps) {
   const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>("All");
   const [query, setQuery] = useState("");
+  const { t } = useTranslation();
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
@@ -32,7 +34,7 @@ export default function BlogExplorer({ posts }: BlogExplorerProps) {
           <RiSearchLine aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/40" size={18} />
           <input
             className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.02] pl-11 pr-4 text-body-md font-light text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold"
-            placeholder="Search articles"
+            placeholder={t("blog.search_placeholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -48,7 +50,7 @@ export default function BlogExplorer({ posts }: BlogExplorerProps) {
               onClick={() => setActiveCategory(category)}
               type="button"
             >
-              {category}
+              {t(`blog.${category.toLowerCase()}`, category)}
             </button>
           ))}
         </div>
@@ -58,3 +60,4 @@ export default function BlogExplorer({ posts }: BlogExplorerProps) {
     </div>
   );
 }
+

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   RiArrowRightSLine,
@@ -9,45 +11,7 @@ import {
 } from "react-icons/ri";
 import { partners } from "@/lib/site-data";
 import Image from "next/image";
-
-const linkGroups = [
-  {
-    title: "Company",
-    links: [
-      { label: "About us", href: "/about" },
-      { label: "Our team", href: "/team" },
-      { label: "Career", href: "/career" },
-      { label: "Contact", href: "/contact" }
-    ]
-  },
-  {
-    title: "Services",
-    links: [
-      { label: "Investment Consulting", href: "/services" },
-      { label: "Investment Coaching", href: "/services" },
-      { label: "Financial Technology", href: "/services" },
-      { label: "Booking", href: "/contact" }
-    ]
-  },
-  {
-    title: "Ecosystem",
-    links: [
-      { label: "Ebila E-learning", href: "/ecosystem" },
-      { label: "Ebila AI", href: "/ecosystem" },
-      { label: "Offline Courses", href: "/ecosystem" },
-      { label: "Signal Newsletter", href: "/ecosystem" }
-    ]
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Blog", href: "/blog" },
-      { label: "Events", href: "/blog" },
-      { label: "FAQ", href: "/services" },
-      { label: "Security", href: "/about" }
-    ]
-  }
-];
+import { useTranslation } from "react-i18next";
 
 const socialLinks = [
   { label: "LinkedIn", icon: RiLinkedinBoxLine, href: "#" },
@@ -57,6 +21,47 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const { t } = useTranslation();
+
+  const linkGroups = [
+    {
+      title: t("nav.company", "Company"),
+      links: [
+        { label: t("nav.about"), href: "/about" },
+        { label: t("nav.team"), href: "/team" },
+        { label: t("nav.career"), href: "/career" },
+        { label: t("nav.contact"), href: "/contact" }
+      ]
+    },
+    {
+      title: t("nav.services"),
+      links: [
+        { label: t("data.services.investment-consulting.title"), href: "/services" },
+        { label: t("data.services.investment-coaching.title"), href: "/services" },
+        { label: t("data.services.financial-technology.title"), href: "/services" },
+        { label: t("nav.book_meeting"), href: "/contact" }
+      ]
+    },
+    {
+      title: t("nav.ecosystem"),
+      links: [
+        { label: "Ebila E-learning", href: "/ecosystem" },
+        { label: "Ebila AI", href: "/ecosystem" },
+        { label: t("ecosystem.hero_btn_explore", "Offline Courses"), href: "/ecosystem" },
+        { label: "Signal Newsletter", href: "/ecosystem" }
+      ]
+    },
+    {
+      title: t("blog.hero_stat", "Resources"),
+      links: [
+        { label: t("nav.blog"), href: "/blog" },
+        { label: t("blog.listing_label", "Events"), href: "/blog" },
+        { label: "FAQ", href: "/services" },
+        { label: "Security", href: "/about" }
+      ]
+    }
+  ];
+
   return (
     <footer className="bg-black text-white border-t border-white/5">
       <div className="border-b border-white/5 py-6">
@@ -81,7 +86,7 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-5 max-w-sm text-body-md font-light leading-7 text-white/50">
-              Trao quyền cho nhà đầu tư toàn cầu thông qua tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.
+              {t("hero.description")}
             </p>
             <div className="mt-6 flex gap-2">
               {socialLinks.map((social) => {
@@ -121,13 +126,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-heading text-body-lg font-normal text-white">Stay Updated</h4>
-            <p className="mt-5 text-body-md font-light leading-7 text-white/50">Đăng ký nhận thông tin mới nhất về đầu tư và sự kiện.</p>
+            <h4 className="font-heading text-body-lg font-normal text-white">{t("footer.stay_updated")}</h4>
+            <p className="mt-5 text-body-md font-light leading-7 text-white/50">{t("footer.stay_updated_desc")}</p>
             <div className="mt-4 flex gap-2">
               <input
                 aria-label="Email subscription"
                 className="h-11 w-full rounded-full border border-white/10 bg-white/[0.03] px-4 text-body-md text-white outline-none transition-colors placeholder:text-white/30 focus:border-gold"
-                placeholder="Email address"
+                placeholder={t("footer.email_placeholder")}
                 type="email"
               />
               <button aria-label="Subscribe to newsletter" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold text-black transition-transform hover:scale-105" type="button">
@@ -138,10 +143,11 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-center gap-4 border-t border-white/5 pt-6 sm:flex-row">
-          <p className="text-caption font-light text-white/30">© 2026 VINMOC Group. All rights reserved.</p>
+          <p className="text-caption font-light text-white/30">{t("footer.copyright")}</p>
         </div>
       </div>
     </footer>
   );
 }
+
 

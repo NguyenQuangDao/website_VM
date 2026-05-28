@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { RiCloseLine, RiGlobalLine, RiLinkedinLine } from "react-icons/ri";
 import type { TeamMember } from "@/lib/site-data";
 import BorderGlow from "@/components/react-bits/BorderGlow";
+import { useTranslation } from "react-i18next";
 
 type TeamGridProps = {
   members: TeamMember[];
@@ -13,6 +14,7 @@ type TeamGridProps = {
 
 export default function TeamGrid({ members }: TeamGridProps) {
   const [selected, setSelected] = useState<TeamMember | null>(null);
+  const { t } = useTranslation();
 
   return (
     <>
@@ -29,15 +31,19 @@ export default function TeamGrid({ members }: TeamGridProps) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
                   <p className="text-heading-sm font-normal text-white">{member.name}</p>
-                  <p className="mt-1 text-micro-cap font-normal uppercase tracking-[0.1em] text-gold">{member.role}</p>
+                  <p className="mt-1 text-micro-cap font-normal uppercase tracking-[0.1em] text-gold">
+                    {t(`data.teamMembers.${member.id}.role`, member.role)}
+                  </p>
                 </div>
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between">
-                <p className="text-body-md font-light leading-relaxed text-white/50">{member.bio}</p>
+                <p className="text-body-md font-light leading-relaxed text-white/50">
+                  {t(`data.teamMembers.${member.id}.bio`, member.bio)}
+                </p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {member.experience.map((item) => (
+                  {member.experience.map((item, idx) => (
                     <span className="rounded-full bg-white/5 px-2.5 py-1 text-micro font-light text-white/60" key={item}>
-                      {item}
+                      {t(`data.teamMembers.${member.id}.experience.${idx}`, item)}
                     </span>
                   ))}
                 </div>
@@ -77,15 +83,19 @@ export default function TeamGrid({ members }: TeamGridProps) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-6 right-6">
                   <h3 className="text-display-md font-light text-white">{selected.name}</h3>
-                  <p className="mt-2 text-micro-cap font-normal uppercase tracking-[0.12em] text-gold">{selected.role}</p>
+                  <p className="mt-2 text-micro-cap font-normal uppercase tracking-[0.12em] text-gold">
+                    {t(`data.teamMembers.${selected.id}.role`, selected.role)}
+                  </p>
                 </div>
               </div>
               <div className="p-6">
-                <p className="text-body-lg font-light leading-relaxed text-white/50">{selected.bio}</p>
+                <p className="text-body-lg font-light leading-relaxed text-white/50">
+                  {t(`data.teamMembers.${selected.id}.bio`, selected.bio)}
+                </p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {selected.experience.map((item) => (
+                  {selected.experience.map((item, idx) => (
                     <span className="rounded-full bg-gold/10 px-3 py-1 text-micro font-light text-gold-light" key={item}>
-                      {item}
+                      {t(`data.teamMembers.${selected.id}.experience.${idx}`, item)}
                     </span>
                   ))}
                 </div>
@@ -109,3 +119,4 @@ export default function TeamGrid({ members }: TeamGridProps) {
     </>
   );
 }
+

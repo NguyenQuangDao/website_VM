@@ -5,9 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { RiArrowRightLine, RiCloseLine, RiMenuLine } from "react-icons/ri";
+import { RiArrowRightLine, RiCloseLine, RiMenuLine, RiTranslate2 } from "react-icons/ri";
 import PillNav from "@/components/react-bits/PillNav";
 import { navItems } from "@/lib/site-data";
+import { useTranslation } from "react-i18next";
 
 function isActiveRoute(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -20,6 +21,8 @@ export default function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
   const pathname = usePathname();
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language || "vi";
 
   // Always use light text because the overall theme background is black #000
   const lightText = true;
@@ -37,6 +40,16 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const toggleLanguage = () => {
+    const nextLang = currentLang.startsWith("vi") ? "en" : "vi";
+    i18n.changeLanguage(nextLang);
+  };
+
+  const translatedNavItems = navItems.map((item) => ({
+    ...item,
+    label: t(`nav.${item.href === "/" ? "home" : item.href.slice(1)}`)
+  }));
+
   return (
     <>
       <motion.header
@@ -52,17 +65,30 @@ export default function Navbar() {
               alt="VINMOC Logo"
               width={150}
               height={60}
+              priority
             />
           </Link>
 
-          <PillNav isLightText={lightText} items={navItems} pathname={pathname} />
+          <PillNav isLightText={lightText} items={translatedNavItems} pathname={pathname} />
 
           <div className="flex items-center gap-3">
+            {/* Language Switcher */}
+            <button
+              onClick={toggleLanguage}
+              className="h-10 px-3 flex items-center justify-center rounded-full border border-white/10 hover:border-gold/30 bg-white/[0.02] hover:bg-white/[0.05] transition-all text-caption font-light uppercase tracking-wider text-white gap-1.5 cursor-pointer"
+              aria-label="Switch Language"
+            >
+              <RiTranslate2 className="text-gold" size={16} />
+              <span className={currentLang.startsWith("vi") ? "text-gold font-normal" : "text-white/40"}>VI</span>
+              <span className="text-white/20">|</span>
+              <span className={currentLang.startsWith("en") ? "text-gold font-normal" : "text-white/40"}>EN</span>
+            </button>
+
             <Link
               className="hidden h-11 items-center justify-center gap-2 rounded-full bg-gold px-5 text-button-sm font-normal text-black shadow-[0_4px_16px_rgba(212,175,55,0.15)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
               href="/contact"
             >
-              Book a Meeting
+              {t("nav.book_meeting")}
               <RiArrowRightLine aria-hidden size={16} />
             </Link>
             <button
@@ -113,7 +139,7 @@ export default function Navbar() {
                       </button>
                     </div>
                     <nav className="space-y-4">
-                      {navItems.map((item, index) => {
+                      {translatedNavItems.map((item, index) => {
                         const active = isActiveRoute(pathname, item.href);
 
                         return (
@@ -139,7 +165,7 @@ export default function Navbar() {
                   </div>
                   <div className="border-t border-white/10 pt-6">
                     <Link className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gold text-button-sm font-normal text-black" href="/contact" onClick={() => setIsMenuOpen(false)}>
-                      Book a Meeting
+                      {t("nav.book_meeting")}
                       <RiArrowRightLine aria-hidden size={18} />
                     </Link>
                   </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { RiArrowRightLine } from "react-icons/ri";
 import { VantaBirds } from "./vanta";
 import Image from "next/image";
+import { useTranslation } from "react-i18next";
 
 const containerVariants = {
   hidden: {},
@@ -19,6 +20,8 @@ const itemVariants = {
 };
 
 export default function Hero() {
+  const { t } = useTranslation();
+
   return (
     <section
       className="relative min-h-screen overflow-hidden flex flex-col justify-between bg-black pt-28"
@@ -60,24 +63,22 @@ export default function Hero() {
             className="mt-6 max-w-xl text-display-sm font-light leading-7 text-white/50"
             variants={itemVariants}
           >
-            Trao quyền cho nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.
+            {t("hero.description")}
           </motion.p>
 
           <motion.h1
             className="mt-4 text-display-lg leading-[1.08] text-white tracking-tight"
             variants={itemVariants}
           >
-            Empowering Global Investors
+            {t("hero.title1")}
           </motion.h1>
-
 
           <motion.h1
             className="mt-1 text-display-lg leading-[1.08] tracking-tight text-white"
             variants={itemVariants}
           >
-            Through <span className="gradient-text-hero">Knowledge & Technology</span>
+            {t("hero.title2_prefix")}<span className="gradient-text-hero">{t("hero.title2_span")}</span>
           </motion.h1>
-
 
           <motion.div
             className="mt-8 flex flex-wrap items-center justify-center gap-4"
@@ -87,14 +88,14 @@ export default function Hero() {
               className="btn-gold h-12 px-8 text-button-sm font-normal inline-flex items-center justify-center gap-2 select-none"
               href="/contact"
             >
-              Book a Meeting
+              {t("hero.book_meeting")}
               <RiArrowRightLine aria-hidden size={16} />
             </Link>
             <Link
               className="btn-ghost h-12 px-8 text-button-sm font-normal inline-flex items-center justify-center gap-2 select-none"
               href="/contact"
             >
-              Become a Partner
+              {t("hero.become_partner")}
             </Link>
           </motion.div>
         </motion.div>

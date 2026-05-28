@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import { RiArrowRightLine, RiCheckLine } from "react-icons/ri";
+import { useTranslation } from "react-i18next";
 
 type FormState = {
   name: string;
@@ -16,11 +17,12 @@ const initialState: FormState = {
   name: "",
   email: "",
   company: "",
-  role: "Investor",
+  role: "s1",
   message: ""
 };
 
 export default function ContactForm() {
+  const { t } = useTranslation();
   const [form, setForm] = useState(initialState);
   const [submitted, setSubmitted] = useState(false);
 
@@ -52,15 +54,18 @@ export default function ContactForm() {
         onSubmit={handleSubmit}
       >
         <div>
-          <p className="text-micro font-light uppercase tracking-[0.16em] text-gold-light">Let's Connect</p>
-          <h2 className="text-display-lg font-light text-white mt-1">Book a Meeting</h2>
+          <p className="text-micro font-light uppercase tracking-[0.16em] text-gold-light">{t("contact.form_label")}</p>
+          <h2 className="text-display-lg font-light text-white mt-1">
+            {t("contact.form_title")}
+            <span className="gradient-text">{t("contact.form_title_span")}</span>
+          </h2>
           <p className="text-body-md font-light text-white/50 mt-2">
-            Fill in your details and our team will get back to you shortly.
+            {t("contact.form_desc")}
           </p>
         </div>
 
         <label className="field-label flex flex-col gap-2">
-          Full Name
+          {t("contact.name")}
           <input
             className="field-input mt-0"
             value={form.name}
@@ -71,7 +76,7 @@ export default function ContactForm() {
         </label>
 
         <label className="field-label flex flex-col gap-2">
-          Work Email
+          {t("contact.email")}
           <input
             className="field-input mt-0"
             type="email"
@@ -83,37 +88,37 @@ export default function ContactForm() {
         </label>
 
         <label className="field-label flex flex-col gap-2">
-          Company
+          {t("contact.company")}
           <input
             className="field-input mt-0"
             value={form.company}
             onChange={(event) => updateField("company", event.target.value)}
-            placeholder="Global Capital Partners"
+            placeholder={t("contact.company_placeholder", "Global Capital Partners")}
             required
           />
         </label>
 
         <label className="field-label flex flex-col gap-2">
-          Your Role
+          {t("contact.service_type")}
           <select 
             className="field-input mt-0 bg-black pr-10 appearance-none cursor-pointer"
             value={form.role} 
             onChange={(event) => updateField("role", event.target.value)}
           >
-            <option value="Investor">Investor</option>
-            <option value="Partner">Partner</option>
-            <option value="Institution">Institution</option>
-            <option value="Other">Other</option>
+            <option value="s1">{t("contact.s1")}</option>
+            <option value="s2">{t("contact.s2")}</option>
+            <option value="s3">{t("contact.s3")}</option>
+            <option value="s4">{t("contact.s4")}</option>
           </select>
         </label>
 
         <label className="field-label flex flex-col gap-2">
-          Message
+          {t("contact.message")}
           <textarea
             className="field-input mt-0 min-h-24 resize-y"
             value={form.message}
             onChange={(event) => updateField("message", event.target.value)}
-            placeholder="I'm interested in learning more about partnership opportunities."
+            placeholder={t("contact.message_placeholder", "I'm interested in learning more about partnership opportunities.")}
             required
           />
         </label>
@@ -123,25 +128,25 @@ export default function ContactForm() {
           disabled={!isValid}
           type="submit"
         >
-          Send Message
+          {t("contact.btn_submit")}
           <RiArrowRightLine aria-hidden size={18} />
         </button>
 
         {submitted ? (
           <div className="flex items-center gap-3 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-body-md font-light text-emerald-400">
             <RiCheckLine aria-hidden size={18} />
-            Thank you! We'll be in touch soon.
+            {t("contact.success_msg")}
           </div>
         ) : null}
       </form>
 
       <div className="flex flex-col items-center gap-3 mt-2">
-        <p className="text-caption font-light text-white/40">Looking for opportunities?</p>
+        <p className="text-caption font-light text-white/40">{t("contact.career_question")}</p>
         <Link 
           className="btn-ghost flex h-12 w-full items-center justify-center gap-2 px-6 text-button-sm font-normal" 
           href="/career"
         >
-          Join VINMOC
+          {t("global_cta.btn_join")}
           <RiArrowRightLine aria-hidden size={16} />
         </Link>
       </div>

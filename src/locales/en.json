@@ -1,0 +1,532 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "ecosystem": "Ecosystem",
+    "team": "Team",
+    "blog": "Blog",
+    "career": "Career",
+    "contact": "Contact",
+    "book_meeting": "Book a Meeting"
+  },
+  "global_cta": {
+    "heading": "Connect with VINMOC to explore customized investment, education, and financial technology solutions.",
+    "book_meeting": "Book Consultation",
+    "become_partner": "Become a Partner",
+    "join_team": "Join VINMOC",
+    "btn_book": "Book a Meeting",
+    "btn_join": "Join VINMOC"
+  },
+  "hero": {
+    "description": "Empowering global investors to create sustainable prosperity through knowledge, structured education systems, and modern financial technology.",
+    "title1": "Empowering Global Investors",
+    "title2_prefix": "Through ",
+    "title2_span": "Knowledge & Technology",
+    "book_meeting": "Book a Meeting",
+    "become_partner": "Become a Partner"
+  },
+  "home": {
+    "partners_label": "Trusted by partners worldwide",
+    "stats": {
+      "events": "Events Delivered",
+      "countries": "Countries Available",
+      "investors": "Investors Empowered"
+    },
+    "about": {
+      "label": "About VINMOC",
+      "title": "Creating prosperity ",
+      "title_span": "through knowledge and technology",
+      "description": "VINMOC Group equips investors with the right knowledge, tools, and systems to achieve sustainable growth in financial markets.",
+      "learn_more": "Learn more"
+    },
+    "gallery": {
+      "label": "Life at VINMOC",
+      "title": "Creative spaces ",
+      "title_span": "at VINMOC Group",
+      "description": "Modern working environments, cultural activities, and memorable team moments."
+    },
+    "services_eco": {
+      "label": "Ecosystem & Services",
+      "title": "Comprehensive Journey & ",
+      "title_span": "VINMOC Ecosystem",
+      "description": "From structured education and strategic consulting to AI fintech products, our solutions are designed synergistically to support investors.",
+      "motto_title": "Development Motto",
+      "motto_desc": "The sustainable growth of investors is built upon VINMOC Group's three core service pillars and supported by our practical product ecosystem.",
+      "motto_step1_title": "Platform Equipping",
+      "motto_step1_desc": "Build structured investment mindset and systematic knowledge.",
+      "motto_step2_title": "Practical Coaching",
+      "motto_step2_desc": "Personalize investment strategies and implement action discipline.",
+      "motto_step3_title": "Tech & Data",
+      "motto_step3_desc": "Apply AI and smart dashboards to optimize decision-making.",
+      "cta_title": "Start Your Investment Journey",
+      "cta_desc": "Contact the VINMOC team today to receive advice on the roadmap and solutions that fit your goals.",
+      "cta_btn": "Connect Now",
+      "strategic_title": "Three Core Service Pillars",
+      "eco_title": "Product Ecosystem",
+      "service_detail": "Service Details",
+      "product_explore": "Explore Products"
+    },
+    "trust_hub": {
+      "label": "Trust signals",
+      "title": "News, team, and trust signals in ",
+      "title_span": "a unified ecosystem",
+      "description": "The homepage provides a high-level overview, while each specific route allows users to dive deep into relevant content.",
+      "team_label": "Team preview",
+      "team_title": "Core team leading the VINMOC ecosystem",
+      "team_btn": "Explore team"
+    }
+  },
+  "about": {
+    "journey_label": "Our Journey",
+    "journey_title1": "Building trust.",
+    "journey_title2": "Delivering impact.",
+    "values_label": "Our Values",
+    "values_title1": "Principles that",
+    "values_title2": "guide us every day.",
+    "team_label": "Leadership Team",
+    "team_title1": "Experienced leaders",
+    "team_title2": "with a global mindset.",
+    "stats": {
+      "trusted_by": "Trusted by",
+      "operating_in": "Operating in",
+      "delivered": "Delivered",
+      "industry": "Industry",
+      "investors_val": "50K+ Investors",
+      "countries_val": "5+ Countries",
+      "events_val": "350+ Events",
+      "industry_val": "Awards & Recognition"
+    }
+  },
+  "services": {
+    "hero_title": "Investment Knowledge, Coaching & Financial Technology Solutions",
+    "hero_desc": "VINMOC's services bridge structured knowledge, hands-on coaching, and modern technology to support investors' long-term development.",
+    "hero_btn_consult": "Book Consultation",
+    "hero_btn_explore": "Explore Products",
+    "hero_stat": "Pillars: Mindset, Skill, Tools",
+    "categories_label": "Service categories",
+    "categories_title": "Services designed for the ",
+    "categories_title_span": "sustainable investor journey",
+    "categories_desc": "Each service group features clear CTAs, specific benefits, and direct links to book consultations.",
+    "btn_book": "Book Consultation",
+    "process_label": "Service process",
+    "process_title": "The road to ",
+    "process_title_span": "enduring success",
+    "process_desc": "VINMOC groups services around three key layers to ensure a cohesive experience: mindset, skills, and tools.",
+    "pricing_label": "Pricing preview",
+    "pricing_title": "Service packages customizable for ",
+    "pricing_title_span": "individuals or partners",
+    "pricing_desc": "While fixed prices are not yet published, the website keeps a package structure for easy updates by the VINMOC team.",
+    "btn_meeting": "Book a Meeting",
+    "faq_label": "FAQ",
+    "faq_title": "Frequently Asked Questions about ",
+    "faq_title_span": "VINMOC Services",
+    "faq_desc": "Short, clear answers that guide users toward booking appropriate consultations."
+  },
+  "ecosystem": {
+    "hero_title": "The VINMOC Product & Learning Ecosystem",
+    "hero_desc": "Introducing the complete product and brand ecosystem of VINMOC: ebila.net, ebila.ai, offline workshops, and customized coaching/advisory.",
+    "hero_btn_explore": "Explore",
+    "hero_btn_meeting": "Book a Meeting",
+    "hero_stat": "Key components in the ecosystem",
+    "product_label": "Product ecosystem",
+    "product_title": "Each product plays a distinct role in the journey of ",
+    "product_title_span": "knowledge, technology, and community",
+    "product_desc": "The modules below share a unified system and visual style, helping users understand the relationship between products and services.",
+    "flow_label": "Ecosystem flow",
+    "flow_title": "From learning to AI tools and ",
+    "flow_title_span": "personalized advisory",
+    "flow_desc": "The flow is structured simply so users know where to start: acquiring knowledge, getting market updates, joining workshops, or booking consulting.",
+    "use_case": "Use case",
+    "use_case_desc": "Learning, signals, workshop, advisory",
+    "cta_label": "Product CTA",
+    "cta_title": "Connect the right product with the right ",
+    "cta_title_span": "investment needs",
+    "cta_desc": "The Ecosystem page routes users to specific digital products or contact channels based on their requirements.",
+    "cta_btn": "Contact Us"
+  },
+  "team": {
+    "hero_title": "The Team Behind Your Success",
+    "hero_desc": "VINMOC Group brings together dedicated market researchers, professional investment coaches, and advanced technology engineers.",
+    "hero_btn_join": "Join our team",
+    "hero_btn_contact": "Contact Us",
+    "hero_stat": "Experienced specialists & advisors",
+    "members_label": "Core team",
+    "members_title": "The people driving ",
+    "members_title_span": "VINMOC's mission",
+    "members_desc": "Experienced specialists in financial analysis, portfolio management, and technology development.",
+    "culture_label": "VINMOC Culture",
+    "culture_title": "Values that drive ",
+    "culture_title_span": "our working environment",
+    "culture_desc": "We build a collaborative, continuous learning environment to consistently create value for the investment community."
+  },
+  "blog": {
+    "hero_title": "News, Events & Education from VINMOC",
+    "hero_desc": "The content hub for corporate updates, global events, community activities, and branding publications of VINMOC Group.",
+    "hero_btn_contact": "Contact Us",
+    "hero_btn_services": "Explore Services",
+    "hero_stat": "Categories: News, Events, Community, Education",
+    "featured_label": "Featured article",
+    "featured_title": "Featured article about ",
+    "featured_title_span": "Ebila AI",
+    "featured_desc": "The blog keeps a search/filter structure to scale into a larger content hub with an integrated CMS.",
+    "listing_label": "Post listing",
+    "listing_title": "Find content by category and ",
+    "listing_title_span": "keywords",
+    "listing_desc": "Filter and search controls work with local state to simulate a dynamic content hub experience.",
+    "all": "All",
+    "search_placeholder": "Search articles..."
+  },
+  "career": {
+    "hero_title": "Co-Creating the Future of Finance",
+    "hero_desc": "Join the VINMOC team to build advanced global financial education and investment technology solutions.",
+    "hero_btn_open": "Open Positions",
+    "hero_btn_contact": "Contact Recruitment",
+    "hero_stat": "Dynamic & hybrid work environment",
+    "list_label": "Job positions",
+    "list_title": "Opportunities to grow ",
+    "list_title_span": "with us",
+    "list_desc": "Explore our active talent pools. We always welcome talented team members who share our long-term growth mindset.",
+    "btn_apply": "Apply Now",
+    "level": "Level",
+    "location": "Location",
+    "type": "Work Type",
+    "requirements": "Key Requirements",
+    "benefits": "Core Benefits",
+    "culture_label": "Benefits & Culture",
+    "culture_title": "Why you should build your career ",
+    "culture_title_span": "with VINMOC Group",
+    "culture_desc": "Continuous learning environments, leading technology, and inspiring community programs.",
+    "c1_title": "Continuous Learning",
+    "c1_desc": "Free access to our premium coaching programs, private workshops, and financial strategy sessions.",
+    "c2_title": "Open Work Culture",
+    "c2_desc": "Flexible work environments that respect individual creativity and value structured, systemic thinking.",
+    "c3_title": "Community Impact",
+    "c3_desc": "Contribute directly to spreading correct, healthy financial education to tens of thousands of global investors.",
+    "departments": {
+      "investment": "Investment",
+      "education": "Education",
+      "technology": "Technology"
+    }
+  },
+  "contact": {
+    "hero_title": "Connect with the VINMOC Team",
+    "hero_desc": "We are always ready to listen, advise, and accompany you on your sustainable investment journey.",
+    "hero_btn_form": "Send Request",
+    "hero_btn_about": "Learn More",
+    "hero_stat": "Quick response within 24 hours",
+    "form_label": "Contact form",
+    "form_title": "Send us a message to receive ",
+    "form_title_span": "detailed advisory",
+    "form_desc": "Fill in your details and requirements; our consulting team will get back to you shortly.",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "company": "Company / Organization",
+    "company_placeholder": "Enter your company name",
+    "success_msg": "Thank you! We'll be in touch soon.",
+    "career_question": "Looking for opportunities?",
+    "service_type": "Advisory Need",
+    "select_service": "Select your need...",
+    "s1": "Investment Consulting",
+    "s2": "Investment Coaching",
+    "s3": "Ebila AI Tech / Learning",
+    "s4": "Partnership / Other",
+    "message": "Message details",
+    "btn_submit": "Submit Request Now",
+    "info_label": "Contact Info",
+    "info_title": "Contact Details & ",
+    "info_title_span": "Partner Support",
+    "info_desc": "Official contact channels to reach the VINMOC Group representative team directly.",
+    "i1_title": "General Inquiries",
+    "i2_title": "Partnership & Press",
+    "i3_title": "Office Address",
+    "corporate_btn": "Open corporate contact page",
+    "channels": {
+      "vietnam": {
+        "label": "Vietnam Channel",
+        "desc": "Handling advisory, training, and domestic partnership requests."
+      },
+      "international": {
+        "label": "International Channel",
+        "desc": "Accompanying investors and partners in markets outside of Vietnam."
+      },
+      "email": {
+        "label": "Email",
+        "desc": "Send detailed information for the VINMOC team to respond to your needs."
+      },
+      "booking": {
+        "label": "Booking",
+        "desc": "Schedule a meeting for services, products, or collaboration opportunities."
+      }
+    }
+  },
+  "footer": {
+    "stay_updated": "Stay Updated",
+    "stay_updated_desc": "Subscribe to receive the latest updates about investing and events.",
+    "email_placeholder": "Email address",
+    "copyright": "© 2026 VINMOC Group. All rights reserved."
+  },
+  "data": {
+    "services": {
+      "investment-education": {
+        "title": "Investment Education",
+        "shortDescription": "Knowledge is power",
+        "description": "Systematizing investment knowledge into a clear, easy-to-follow learning path applicable to every stage of investor development.",
+        "benefits": ["Basic to advanced roadmaps", "Practical workshops and coaching", "Continuous learning community"],
+        "ctaLabel": "Explore"
+      },
+      "investment-consulting": {
+        "title": "Investment Consulting",
+        "shortDescription": "Personalized advisory",
+        "description": "Personalized support to optimize strategy, manage risks, and maintain discipline in the long-term investment journey.",
+        "benefits": ["Goal-tailored customization", "Optimize portfolio performance", "Long-term risk management"],
+        "ctaLabel": "Book a Meeting"
+      },
+      "investment-coaching": {
+        "title": "Investment Coaching",
+        "shortDescription": "Mindset, skill, tools",
+        "description": "Coaching programs that help investors build the mindset, analytical skills, and consistent action plans.",
+        "benefits": ["Sustainable investing mindset", "Market analysis skills", "Coaching & offline networking"],
+        "ctaLabel": "Learn More"
+      },
+      "financial-technology": {
+        "title": "Financial Technology",
+        "shortDescription": "AI-powered tools",
+        "description": "Applying financial technology, AI systems, and smart dashboards to support investors in updating market context.",
+        "benefits": ["AI alerts &信号 signals", "Contextual data dashboards", "Analytical support tools"],
+        "ctaLabel": "Explore"
+      },
+      "trading-technology": {
+        "title": "Trading Technology",
+        "shortDescription": "Tools for market context",
+        "description": "Tools designed for tracking, analyzing, and decision-making in a continuously shifting market environment.",
+        "benefits": ["Rapid context updates", "Data analysis support", "Integration with Ebila ecosystem"],
+        "ctaLabel": "Learn More"
+      },
+      "social-responsibility": {
+        "title": "Social Responsibility",
+        "shortDescription": "Creating community value",
+        "description": "Community engagement and social responsibility programs that enable VINMOC to build positive impact beyond technology.",
+        "benefits": ["Community activities", "Long-term social value", "Investor connection networks"],
+        "ctaLabel": "Learn More"
+      }
+    },
+    "mockupServices": [
+      {
+        "title": "Investor Education",
+        "subtitle": "Professional programs & certifications",
+        "description": "Professional programs, workshops and certifications to build knowledge and long-term investing mindset.",
+        "meta": "Investor Education"
+      },
+      {
+        "title": "Investment Solutions",
+        "subtitle": "Research-driven advisory",
+        "description": "Research-driven strategies, portfolio solutions and advisory for global markets.",
+        "meta": "Investment Solutions"
+      },
+      {
+        "title": "Fintech Products",
+        "subtitle": "AI analysis and tools",
+        "description": "Technology platforms and tools designed for smarter analysis and better decisions.",
+        "meta": "Fintech Products"
+      },
+      {
+        "title": "Corporate Services",
+        "subtitle": "Capital & relations support",
+        "description": "Capital introduction, investor relations and strategic partnership support.",
+        "meta": "Corporate Services"
+      }
+    ],
+    "focusSteps": [
+      {
+        "title": "Mindset",
+        "description": "Build the right investing mindset to make informed decisions and manage risks effectively."
+      },
+      {
+        "title": "Skill",
+        "description": "Develop market analysis capabilities, read trends, and build structured investment plans."
+      },
+      {
+        "title": "Tools",
+        "description": "Equip yourself with modern fintech tools, ranging from AI signals to interactive data dashboards."
+      }
+    ],
+    "packages": [
+      { "name": "Basic", "note": "Educational foundations and initial orientation" },
+      { "name": "Pro", "note": "Deep-dive coaching, advisory, and advanced analytics tools" },
+      { "name": "Enterprise / Partner", "note": "Accompanying solutions tailored for corporate groups or partners" }
+    ],
+    "products": [
+      {
+        "id": "ebila-net",
+        "name": "ebila.net",
+        "tag": "E-learning",
+        "description": "Investment education platform featuring active courses, videos, and skill paths."
+      },
+      {
+        "id": "ebila-ai",
+        "name": "ebila.ai",
+        "tag": "AI Signals",
+        "description": "AI signal newsletters and tools supporting analysis and market context tracking."
+      },
+      {
+        "id": "offline-courses",
+        "name": "Offline Courses",
+        "tag": "Workshop",
+        "description": "Training programs, private coaching, structured workshops, and community events."
+      },
+      {
+        "id": "advisory-coaching",
+        "name": "Tư vấn & huấn luyện",
+        "tag": "Advisory",
+        "description": "Personalized consulting, portfolio optimization, and long-term risk management."
+      }
+    ],
+    "bentoProducts": [
+      {
+        "title": "VINMOC Academy",
+        "subtitle": "Structured learning paths from beginner to advanced.",
+        "tag": "Academy"
+      },
+      {
+        "title": "VINMOC Research",
+        "subtitle": "Market insights and actionable reports.",
+        "tag": "Research"
+      },
+      {
+        "title": "VINMOC Connect",
+        "subtitle": "Events, communities and networking opportunities.",
+        "tag": "Connect"
+      },
+      {
+        "title": "VINMOC Invest",
+        "subtitle": "Smart investment solutions for long-term growth.",
+        "tag": "Invest"
+      }
+    ],
+    "timelineItems": [
+      { "year": "2017", "title": "VINMOC Founded", "description": "VINMOC was founded with a mission to educate and empower investors." },
+      { "year": "2019", "title": "Global Programs", "description": "Expanded to international markets and launched global programs." },
+      { "year": "2021", "title": "Fintech Launch", "description": "Launched fintech products and investment solutions." },
+      { "year": "2023", "title": "Scale", "description": "Reached 50K+ investors and 5+ countries." },
+      { "year": "2024+", "title": "Future of Investing", "description": "Scaling our ecosystem and building the future of investing." }
+    ],
+    "values": [
+      { "title": "Integrity", "description": "We operate with transparency and uphold the highest standards." },
+      { "title": "Excellence", "description": "We pursue excellence in everything we do for our clients and partners." },
+      { "title": "Innovation", "description": "We embrace technology and new ideas to create better solutions." },
+      { "title": "Impact", "description": "We are committed to creating long-term positive impact." }
+    ],
+    "culturePoints": [
+      "Continuous learning spirit",
+      "Systematic thinking",
+      "Accompanying the community",
+      "Innovating through technology",
+      "Respecting long-term values"
+    ],
+    "teamMembers": {
+      "michael-nguyen": {
+        "role": "Founder & CEO",
+        "position": "Founder & CEO",
+        "bio": "Co-founded and directs strategy for the VINMOC ecosystem."
+      },
+      "linh-tran": {
+        "role": "Chief Investment Officer",
+        "position": "Chief Investment Officer",
+        "bio": "Manages investment portfolios and asset management strategies."
+      },
+      "david-le": {
+        "role": "Head of Research",
+        "position": "Head of Research",
+        "bio": "Leads research and market analysis divisions."
+      },
+      "anna-pham": {
+        "role": "Head of Operations",
+        "position": "Head of Operations",
+        "bio": "Coordinates operations, partnerships and business developments."
+      }
+    },
+    "blogPosts": {
+      "ebila-ai-investor-assistant": {
+        "title": "Ebila AI - Power Assistant for Investors",
+        "excerpt": "Discover how Ebila AI assists investors in analyzing the market and making disciplined decisions."
+      },
+      "sustainable-investing": {
+        "title": "Sustainable Investing Strategy in Volatile Times",
+        "excerpt": "Principles to help investors maintain psychology and optimize decisions during market uncertainty."
+      },
+      "vinmoc-workshop-hcm": {
+        "title": "VINMOC Organized Investment Workshop in HCMC",
+        "excerpt": "Event gathered investors with Mindset - Skill - Tools theme for sustainable development journey."
+      },
+      "cashching-kids-community": {
+        "title": "Cashching Kids and Community Operations",
+        "excerpt": "Perspectives on community activities, financial education, and social responsibility in VINMOC ecosystem."
+      }
+    },
+    "jobs": {
+      "investment-expert-pool": {
+        "title": "Investment Expert Talent Pool",
+        "location": "Vietnam / International",
+        "level": "Experienced",
+        "description": "For experts with experience in market research, coaching, or directly accompanying investors.",
+        "requirements": ["Systematic thinking", "Deep financial market foundation", "Clear and inspiring communication skills"],
+        "benefits": ["Join a leading investment education ecosystem", "Work with high-quality specialist team", "Global financial product development opportunities"]
+      },
+      "education-program-pool": {
+        "title": "Education Program Talent Pool",
+        "location": "Vietnam",
+        "level": "Mid/Senior",
+        "description": "For members designing and building training programs, workshops, and student experience.",
+        "requirements": ["Practical content design or program operations experience", "Good editing and organizational skills", "Student-centric mindset"],
+        "benefits": ["Participate in organizing large-scale training events", "Directly contribute to community development", "Long-term growth roadmap with VINMOC"]
+      },
+      "fintech-product-pool": {
+        "title": "Fintech Product Talent Pool",
+        "location": "Remote / Hybrid",
+        "level": "Mid/Senior",
+        "description": "For product, data, or engineering members passionate about finance and artificial intelligence (AI).",
+        "requirements": ["Data-driven product development mindset", "Understanding of and interest in AI/Machine Learning", "Cross-functional coordination with investment specialists"],
+        "benefits": ["Directly build the advanced Ebila AI product", "Dynamic, innovative financial technology environment", "Opportunities to test the latest technological solutions"]
+      }
+    },
+    "faqs": [
+      {
+        "question": "What services does VINMOC Group offer?",
+        "answer": "VINMOC focuses on investment consulting, investment coaching, and fintech products through digital offerings like ebila.net, ebila.ai, and offline programs."
+      },
+      {
+        "question": "How can I apply for investment consulting?",
+        "answer": "You can use the Contact page, choose your advisory needs, and the VINMOC team will follow up to arrange a suitable consultation session."
+      },
+      {
+        "question": "Who are the coaching programs suitable for?",
+        "answer": "The programs are suitable for retail investors, beginners, individuals wanting to systematize their knowledge, and teams needing to enhance analysis capabilities."
+      },
+      {
+        "question": "What is Ebila AI?",
+        "answer": "Ebila AI is part of VINMOC's fintech ecosystem, focusing on signals newsletters and market analysis support tools."
+      },
+      {
+        "question": "Does VINMOC have a partner/affiliate program?",
+        "answer": "Yes. Partners, affiliates, financial institutions, media, or educational bodies can submit requests on the Contact page for team evaluation."
+      }
+    ],
+    "circularItems": [
+      "Morning Class",
+      "Trading Masterclass",
+      "Community Event",
+      "Team Building",
+      "Weekend Workshop"
+    ],
+    "galleryImages": [
+      "VINMOC Fintech Workshop & Panel",
+      "Modern & fully-equipped Tech Lab",
+      "Core Team & Strategic Partners Meeting",
+      "Global strategic development agreement",
+      "Dynamic & youthful work environment",
+      "MOU signing ceremony for ebila.net development"
+    ]
+  }
+}

@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+"use client";
+
 import Image from "next/image";
 import {
   RiShieldLine,
@@ -12,15 +13,16 @@ import BorderGlow from "@/components/react-bits/BorderGlow";
 import { teamMembers, timelineItems, values } from "@/lib/site-data";
 import SectionHeading from "@/components/shared/SectionHeading";
 import AboutGalleryHub from "@/components/AboutGalleryHub";
-
-export const metadata: Metadata = {
-  title: "About",
-  description: "Lịch sử, tầm nhìn, sứ mệnh và giá trị cốt lõi của VINMOC Group."
-};
+import { useTranslation } from "react-i18next";
 
 export default function AboutPage() {
+  const { t } = useTranslation();
+
   return (
     <>
+      <title>{t("nav.about")} | VINMOC Group</title>
+      <meta name="description" content="Lịch sử, tầm nhìn, sứ mệnh và giá trị cốt lõi của VINMOC Group." />
+
       <div className="min-h-screen bg-black pt-28 pb-12 text-white relative z-10">
         <main className="section-shell">
 
@@ -30,14 +32,14 @@ export default function AboutPage() {
             {/* Column 1: Our Journey */}
             <div className="flex flex-col">
               <div>
-                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">Our Journey</p>
-                <h2 className="mt-2 text-display-lg font-light text-white leading-tight">Building trust.</h2>
-                <h2 className="text-display-lg font-light text-white leading-tight">Delivering impact.</h2>
+                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{t("about.journey_label")}</p>
+                <h2 className="mt-2 text-display-lg font-light text-white leading-tight">{t("about.journey_title1")}</h2>
+                <h2 className="text-display-lg font-light text-white leading-tight">{t("about.journey_title2")}</h2>
               </div>
 
               {/* Timeline tree */}
               <div className="relative border-l border-white/10 pl-6 ml-4 space-y-6 mt-8">
-                {timelineItems.map((item) => (
+                {timelineItems.map((item, idx) => (
                   <div key={item.year} className="relative">
                     {/* Node Circle */}
                     <span className="absolute -left-[30px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-gold bg-black shadow-[0_0_8px_rgba(212,175,55,0.5)]">
@@ -47,7 +49,7 @@ export default function AboutPage() {
                     <span className="text-heading-sm font-normal text-gold">{item.year}</span>
                     {/* Description */}
                     <p className="text-body-md font-light text-white/50 mt-1.5 leading-relaxed">
-                      {item.description}
+                      {t(`data.timelineItems.${idx}.description`, item.description)}
                     </p>
                   </div>
                 ))}
@@ -57,14 +59,14 @@ export default function AboutPage() {
             {/* Column 2: Our Values */}
             <div className="flex flex-col">
               <div>
-                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">Our Values</p>
-                <h2 className="mt-2 text-display-lg font-light text-white leading-tight">Principles that</h2>
-                <h2 className="text-display-lg font-light text-white leading-tight">guide us every day.</h2>
+                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{t("about.values_label")}</p>
+                <h2 className="mt-2 text-display-lg font-light text-white leading-tight">{t("about.values_title1")}</h2>
+                <h2 className="text-display-lg font-light text-white leading-tight">{t("about.values_title2")}</h2>
               </div>
 
               {/* Values Card Stack */}
               <div className="space-y-4 mt-8">
-                {values.map((val) => {
+                {values.map((val, idx) => {
                   let Icon = RiShieldLine;
                   if (val.title === "Excellence") Icon = RiTrophyLine;
                   if (val.title === "Innovation") Icon = RiLightbulbLine;
@@ -76,9 +78,9 @@ export default function AboutPage() {
                         <Icon size={20} />
                       </div>
                       <div>
-                        <h3 className="text-heading-sm font-normal text-white">{val.title}</h3>
+                        <h3 className="text-heading-sm font-normal text-white">{t(`data.values.${idx}.title`, val.title)}</h3>
                         <p className="text-body-md font-light text-white/50 mt-1.5 leading-relaxed">
-                          {val.description}
+                          {t(`data.values.${idx}.description`, val.description)}
                         </p>
                       </div>
                     </BorderGlow>
@@ -90,9 +92,9 @@ export default function AboutPage() {
             {/* Column 3: Leadership Team */}
             <div className="flex flex-col">
               <div>
-                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">Leadership Team</p>
-                <h2 className="mt-2 text-display-lg font-light text-white leading-tight">Experienced leaders</h2>
-                <h2 className="text-display-lg font-light text-white leading-tight">with a global mindset.</h2>
+                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{t("about.team_label")}</p>
+                <h2 className="mt-2 text-display-lg font-light text-white leading-tight">{t("about.team_title1")}</h2>
+                <h2 className="text-display-lg font-light text-white leading-tight">{t("about.team_title2")}</h2>
               </div>
 
               {/* Leadership Profiles Grid */}
@@ -111,7 +113,9 @@ export default function AboutPage() {
                       </div>
                       <div>
                         <h3 className="text-body-md font-normal text-white leading-tight">{member.name}</h3>
-                        <p className="text-micro font-light text-white/40 mt-1">{member.role}</p>
+                        <p className="text-micro font-light text-white/40 mt-1">
+                          {t(`data.teamMembers.${member.id}.role`, member.role)}
+                        </p>
                       </div>
                     </div>
                     <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2">
@@ -126,10 +130,10 @@ export default function AboutPage() {
               {/* Corporate Stats strip */}
               <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/5 pt-6">
                 {[
-                  { label: "Trusted by", value: "50K+ Investors" },
-                  { label: "Operating in", value: "5+ Countries" },
-                  { label: "Delivered", value: "350+ Events" },
-                  { label: "Industry", value: "Awards & Recognition" }
+                  { label: t("about.stats.trusted_by"), value: t("about.stats.investors_val") },
+                  { label: t("about.stats.operating_in"), value: t("about.stats.countries_val") },
+                  { label: t("about.stats.delivered"), value: t("about.stats.events_val") },
+                  { label: t("about.stats.industry"), value: t("about.stats.industry_val") }
                 ].map((stat) => (
                   <div key={stat.label} className="flex flex-col">
                     <span className="text-micro font-light uppercase tracking-wider text-white/40">{stat.label}</span>
@@ -143,24 +147,8 @@ export default function AboutPage() {
         </main>
       </div>
 
-      {/* Gallery Section */}
-      {/* <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
-        <div className="section-shell">
-          <SectionHeading
-            align="center"
-            label="Corporate Gallery"
-            title={
-              <>
-                Hành trình VINMOC <span className="gradient-text">qua từng khoảnh khắc</span>
-              </>
-            }
-            description="Xem lại các dấu mốc phát triển, sự kiện toàn cầu, hoạt động văn hóa và không gian làm việc của đại gia đình VINMOC."
-          />
-          <AboutGalleryHub />
-        </div>
-      </section> */}
-
       <GlobalCTA />
     </>
   );
 }
+

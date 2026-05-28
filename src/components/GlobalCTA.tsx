@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { RiArrowRightLine, RiBriefcaseLine, RiHandbagLine, RiPhoneLine } from "react-icons/ri";
 import BorderGlow from "@/components/react-bits/BorderGlow";
+import { useTranslation } from "react-i18next";
 
 export default function GlobalCTA() {
+  const { t } = useTranslation();
+
   return (
     <section className="bg-black py-16 lg:py-24 border-t border-white/5">
       <div className="section-shell">
@@ -12,13 +17,13 @@ export default function GlobalCTA() {
             <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
                 <h2 className="max-w-4xl text-display-lg font-light leading-tight text-white">
-                  Kết nối với VINMOC để khám phá giải pháp đầu tư, đào tạo và công nghệ tài chính phù hợp.
+                  {t("global_cta.heading")}
                 </h2>
                 <div className="mt-8 grid gap-4 sm:grid-cols-3">
                   {[
-                    { label: "Book a Meeting", icon: RiPhoneLine },
-                    { label: "Become a Partner", icon: RiHandbagLine },
-                    { label: "Join VINMOC", icon: RiBriefcaseLine }
+                    { label: t("global_cta.book_meeting"), icon: RiPhoneLine },
+                    { label: t("global_cta.become_partner"), icon: RiHandbagLine },
+                    { label: t("global_cta.join_team"), icon: RiBriefcaseLine }
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
@@ -32,11 +37,11 @@ export default function GlobalCTA() {
               </div>
               <div className="flex flex-wrap gap-3 lg:flex-col shrink-0">
                 <Link className="btn-gold inline-flex h-12 items-center justify-center gap-2 px-7 text-button-sm font-normal" href="/contact">
-                  Book a Meeting
+                  {t("global_cta.btn_book")}
                   <RiArrowRightLine aria-hidden size={18} />
                 </Link>
                 <Link className="btn-ghost inline-flex h-12 items-center justify-center px-7 text-button-sm font-normal" href="/career">
-                  Join VINMOC
+                  {t("global_cta.btn_join")}
                 </Link>
               </div>
             </div>
@@ -46,3 +51,4 @@ export default function GlobalCTA() {
     </section>
   );
 }
+

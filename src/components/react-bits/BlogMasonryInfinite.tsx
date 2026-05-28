@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { RiCalendarLine } from "react-icons/ri";
 import type { BlogPost } from "@/lib/site-data";
+import { useTranslation } from "react-i18next";
 
 interface BlogMasonryInfiniteProps {
   posts: BlogPost[];
@@ -27,11 +28,13 @@ export default function BlogMasonryInfinite({
   speed = 40,
   className = ""
 }: BlogMasonryInfiniteProps) {
+  const { t } = useTranslation();
+
   // If there are no posts, render an empty state
   if (posts.length === 0) {
     return (
       <div className="flex h-60 w-full items-center justify-center rounded-[24px] border border-dashed border-white/10 bg-white/[0.01]">
-        <p className="text-body-md font-light text-white/40">No articles found matching search criteria.</p>
+        <p className="text-body-md font-light text-white/40">{t("blog.no_posts", "No articles found matching search criteria.")}</p>
       </div>
     );
   }
@@ -92,7 +95,7 @@ export default function BlogMasonryInfinite({
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
                       <span className="absolute left-4 top-4 rounded-full bg-gold px-2.5 py-0.5 text-micro-cap font-normal uppercase tracking-[0.08em] text-black">
-                        {post.category}
+                        {t(`blog.${post.category.toLowerCase()}`, post.category)}
                       </span>
                       <div className="absolute bottom-4 left-4 flex items-center gap-1.5 text-micro font-light text-white/70">
                         <RiCalendarLine aria-hidden size={12} />
@@ -136,3 +139,4 @@ export default function BlogMasonryInfinite({
     </div>
   );
 }
+
