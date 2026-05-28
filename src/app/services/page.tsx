@@ -100,7 +100,7 @@ export default function ServicesPage() {
           <div className="mt-12">
             <ScrollStack useWindowScroll={true} itemDistance={100} baseScale={0.88} rotationAmount={2} blurAmount={1}>
               {mockupServices.map((service, index) => (
-                <ScrollStackItem key={service.title} itemClassName="h-auto min-h-[420px] md:min-h-0 md:h-[450px] border border-white/10 bg-[#0c0c0c]/90 rounded-[32px] p-8 md:p-12 shadow-2xl backdrop-blur-md">
+                <ScrollStackItem key={service.title} itemClassName="h-auto min-h-[420px] md:min-h-0 md:h-[450px] border border-white/10 bg-[#0c0c0c] rounded-[32px] p-8 md:p-12 shadow-2xl">
                   <div className="grid md:grid-cols-2 gap-8 h-full items-center">
                     <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-white/5 h-[200px] md:h-full">
                       <Image

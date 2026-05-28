@@ -102,25 +102,83 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     [useWindowScroll]
   );
 
-  const updateCardTransforms = useCallback(() => {
-    if (!cardsRef.current.length || isUpdatingRef.current) return;
+  const cardTopsRef = useRef<number[]>([]);
+  const endElementTopRef = useRef<number>(0);
 
-    isUpdatingRef.current = true;
+  const measureOffsets = useCallback(() => {
+    if (!cardsRef.current.length) return;
 
-    const { scrollTop, containerHeight, scrollContainer } = getScrollData();
-    const stackPositionPx = parsePercentage(stackPosition, containerHeight);
-    const scaleEndPositionPx = parsePercentage(scaleEndPosition, containerHeight);
+    // Temporarily reset transforms/filters to measure clean layout offsets
+    const originalTransforms: string[] = [];
+    const originalFilters: string[] = [];
+
+    cardsRef.current.forEach((card, idx) => {
+      if (card) {
+        originalTransforms[idx] = card.style.transform;
+        originalFilters[idx] = card.style.filter;
+        card.style.transform = 'none';
+        card.style.filter = 'none';
+      }
+    });
 
     const endElement = useWindowScroll
       ? (document.querySelector('.scroll-stack-end') as HTMLElement | null)
       : (scrollerRef.current?.querySelector('.scroll-stack-end') as HTMLElement | null);
 
-    const endElementTop = endElement ? getElementOffset(endElement) : 0;
+    cardTopsRef.current = cardsRef.current.map(card => {
+      if (!card) return 0;
+      if (useWindowScroll) {
+        return card.getBoundingClientRect().top + window.scrollY;
+      } else {
+        return card.offsetTop;
+      }
+    });
+
+    if (endElement) {
+      if (useWindowScroll) {
+        endElementTopRef.current = endElement.getBoundingClientRect().top + window.scrollY;
+      } else {
+        endElementTopRef.current = endElement.offsetTop;
+      }
+    }
+
+    // Restore transforms
+    cardsRef.current.forEach((card, idx) => {
+      if (card) {
+        card.style.transform = originalTransforms[idx] || '';
+        card.style.filter = originalFilters[idx] || '';
+      }
+    });
+  }, [useWindowScroll]);
+
+  const updateCardTransforms = useCallback(() => {
+    if (!cardsRef.current.length || isUpdatingRef.current) return;
+
+    isUpdatingRef.current = true;
+
+    const { scrollTop, containerHeight } = getScrollData();
+    const stackPositionPx = parsePercentage(stackPosition, containerHeight);
+    const scaleEndPositionPx = parsePercentage(scaleEndPosition, containerHeight);
+
+    const endElementTop = endElementTopRef.current;
+    const cardTops = cardTopsRef.current;
+
+    // Pre-calculate top card index for blur to avoid layout read/write interleaving
+    let topCardIndex = 0;
+    if (blurAmount) {
+      for (let j = 0; j < cardsRef.current.length; j++) {
+        const jCardTop = cardTops[j] || 0;
+        const jTriggerStart = jCardTop - stackPositionPx - itemStackDistance * j;
+        if (scrollTop >= jTriggerStart) {
+          topCardIndex = j;
+        }
+      }
+    }
 
     cardsRef.current.forEach((card, i) => {
       if (!card) return;
 
-      const cardTop = getElementOffset(card);
+      const cardTop = cardTops[i] || 0;
       const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
       const triggerEnd = cardTop - scaleEndPositionPx;
       const pinStart = cardTop - stackPositionPx - itemStackDistance * i;
@@ -132,20 +190,9 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       const rotation = rotationAmount ? i * rotationAmount * scaleProgress : 0;
 
       let blur = 0;
-      if (blurAmount) {
-        let topCardIndex = 0;
-        for (let j = 0; j < cardsRef.current.length; j++) {
-          const jCardTop = getElementOffset(cardsRef.current[j]);
-          const jTriggerStart = jCardTop - stackPositionPx - itemStackDistance * j;
-          if (scrollTop >= jTriggerStart) {
-            topCardIndex = j;
-          }
-        }
-
-        if (i < topCardIndex) {
-          const depthInStack = topCardIndex - i;
-          blur = Math.max(0, depthInStack * blurAmount);
-        }
+      if (blurAmount && i < topCardIndex) {
+        const depthInStack = topCardIndex - i;
+        blur = Math.max(0, depthInStack * blurAmount);
       }
 
       let translateY = 0;
@@ -202,12 +249,10 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     baseScale,
     rotationAmount,
     blurAmount,
-    useWindowScroll,
     onStackComplete,
     calculateProgress,
     parsePercentage,
-    getScrollData,
-    getElementOffset
+    getScrollData
   ]);
 
   const handleScroll = useCallback(() => {
@@ -296,9 +341,25 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
     setupLenis();
 
+    measureOffsets();
     updateCardTransforms();
 
+    const handleResize = () => {
+      measureOffsets();
+      updateCardTransforms();
+    };
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('load', handleResize);
+
+    // Initial check after a brief moment in case of late image loads or layout shifts
+    const timer = setTimeout(handleResize, 100);
+
     return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('load', handleResize);
+      clearTimeout(timer);
+
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
@@ -323,14 +384,15 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     useWindowScroll,
     onStackComplete,
     setupLenis,
-    updateCardTransforms
+    updateCardTransforms,
+    measureOffsets
   ]);
 
   return (
     <div
-      className={`relative w-full h-full overflow-y-auto overflow-x-visible ${className}`.trim()}
+      className={`relative w-full ${useWindowScroll ? 'h-auto overflow-visible' : 'h-full overflow-y-auto'} overflow-x-visible ${className}`.trim()}
       ref={scrollerRef}
-      style={{
+      style={useWindowScroll ? {} : {
         overscrollBehavior: 'contain',
         WebkitOverflowScrolling: 'touch',
         scrollBehavior: 'smooth',
@@ -339,7 +401,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         willChange: 'scroll-position'
       }}
     >
-      <div className="scroll-stack-inner pt-[20vh] px-20 pb-[50rem] min-h-screen">
+      <div className="scroll-stack-inner pt-[5vh] px-20 pb-[20rem] min-h-screen">
         {children}
         {/* Spacer so the last pin can release cleanly */}
         <div className="scroll-stack-end w-full h-px" />
