@@ -8,6 +8,7 @@ import {
   RiYoutubeLine
 } from "react-icons/ri";
 import { partners } from "@/lib/site-data";
+import Image from "next/image";
 
 const linkGroups = [
   {
@@ -72,8 +73,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_2fr_1fr]">
           <div>
             <Link className="flex items-center gap-3" href="/">
-              <span className="h-3 w-3 rounded-full bg-gold shadow-[0_0_12px_rgba(212,175,55,0.4)]" />
-              <span className="font-heading text-heading-lg font-light text-white tracking-wide">VINMOC</span>
+              <Image
+                src="/logo/Logo_tren_nen_den.png"
+                alt="VINMOC Logo"
+                width={200}
+                height={100}
+              />
             </Link>
             <p className="mt-5 max-w-sm text-body-md font-light leading-7 text-white/50">
               Trao quyền cho nhà đầu tư toàn cầu thông qua tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.

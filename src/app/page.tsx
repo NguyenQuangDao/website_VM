@@ -137,8 +137,8 @@ export default function HomePage() {
               scaleOnHover={1.01}
               showTooltip={false}
             /> */}
-            <div className="flex justify-center items-center h-[550px] md:h-[550px] rounded-[16px] relative overflow-hidden">
-              <div className="w-[400px] h-[480px] md:w-[320px] md:h-[420px] relative">
+            <div className="flex justify-center items-center rounded-[16px] relative overflow-hidden">
+              <div className="w-[300px] h-[350px] md:w-[400px] md:h-[520px] relative">
                 <Stack cards={stackCards} randomRotation sensitivity={50} autoplay={true} />
               </div>
             </div>
@@ -173,88 +173,171 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Services Section */}
-      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10">
+      {/* Combined Services & Ecosystem Section */}
+      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10 overflow-hidden">
+        {/* Decorative background glows */}
+        <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[120px] pointer-events-none animate-pulse duration-10000" />
+        <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
+
         <div className="section-shell">
           <SectionHeading
             inverse
-            label="Services"
+            label="Ecosystem & Services"
             title={
               <>
-                Ba trụ cột giúp nhà đầu tư <span className="gradient-text">phát triển bền vững</span>
+                Hành trình toàn diện & <span className="gradient-text">Hệ sinh thái VINMOC</span>
               </>
             }
-            description="Từ giáo dục đầu tư, tư vấn/huấn luyện đến công nghệ tài chính, các dịch vụ được thiết kế để tạo một hành trình thống nhất."
-          />
-          <MagicBento
-            className="mt-12"
-            items={featuredServices.map((service) => ({
-              title: service.title,
-              subtitle: service.shortDescription,
-              description: service.description,
-              href: "/services",
-              image: service.image,
-              meta: "VINMOC service"
-            }))}
-            variant="dark"
-          />
-        </div>
-      </section>
-
-      {/* Ecosystem Section */}
-      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
-        <div className="section-shell">
-          <SectionHeading
-            align="center"
-            label="Ecosystem"
-            title={
-              <>
-                Hệ sinh thái sản phẩm <span className="gradient-text">VINMOC Group</span>
-              </>
-            }
-            description="Mỗi sản phẩm giữ một vai trò trong hành trình tri thức, công nghệ và cộng đồng đầu tư."
+            description="Từ giáo dục, tư vấn chiến lược đến ứng dụng công nghệ tài chính, các giải pháp được thiết kế đồng bộ để đồng hành cùng nhà đầu tư."
           />
 
-          {/* Custom 3-Column Bento Grid Layout matching mockups */}
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {bentoProducts.map((item, index) => (
-              <Link aria-label={item.title} className={`${item.colSpan} block`} href={item.href} key={item.title}>
-                <BorderGlow className="h-full border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
-                  <div className="group relative flex min-h-[300px] lg:h-full flex-col overflow-hidden rounded-[22px] p-6 justify-between">
-                    {item.image ? (
-                      <div className="absolute inset-0 opacity-20 transition-opacity duration-500 group-hover:opacity-30">
-                        <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-                        <div className="absolute inset-0 bg-black/80" />
-                      </div>
-                    ) : null}
-
-                    <div className="relative z-10 flex h-full flex-col justify-between gap-12">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gold">
-                          <span className="font-heading text-body-lg font-light">{item.tag.slice(0, 1)}</span>
-                        </div>
-                        <span className="font-mono text-micro font-light text-white/30">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                      </div>
-
-                      <div>
-                        <p className="text-micro font-light uppercase tracking-[0.12em] text-gold">{item.tag}</p>
-                        <h3 className="mt-2 text-heading-md font-normal text-white leading-snug">{item.title}</h3>
-                        <p className="mt-2 text-body-md font-light leading-relaxed text-white/50">{item.subtitle}</p>
-                      </div>
-
-                      <div className="mt-auto pt-6">
-                        <span className="inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all duration-300 group-hover:gap-3">
-                          Explore
-                          <span aria-hidden>→</span>
-                        </span>
-                      </div>
+          <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column: Scientific connection model (sticky on desktop) */}
+            <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+              <div className="rounded-[24px] border border-white/5 bg-white/[0.01] p-6 backdrop-blur-md shadow-card">
+                <h3 className="text-heading-sm font-normal text-white mb-4">Phương châm phát triển</h3>
+                <p className="text-body-md font-light text-white/50 leading-relaxed mb-6">
+                  Sự phát triển bền vững của nhà đầu tư được kiến tạo dựa trên ba trụ cột dịch vụ cốt lõi và hệ sinh thái sản phẩm hỗ trợ thực chiến của VINMOC Group.
+                </p>
+                <div className="space-y-4">
+                  <div className="flex gap-4 items-start">
+                    <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center text-gold">
+                      <span className="font-mono text-micro font-medium">01</span>
+                    </div>
+                    <div>
+                      <h4 className="text-body-md font-normal text-white">Trang bị nền tảng</h4>
+                      <p className="text-body-sm font-light text-white/40 mt-0.5">Xây dựng tư duy đầu tư bài bản và tri thức hệ thống.</p>
                     </div>
                   </div>
-                </BorderGlow>
-              </Link>
-            ))}
+                  <div className="flex gap-4 items-start">
+                    <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center text-gold">
+                      <span className="font-mono text-micro font-medium">02</span>
+                    </div>
+                    <div>
+                      <h4 className="text-body-md font-normal text-white">Huấn luyện thực chiến</h4>
+                      <p className="text-body-sm font-light text-white/40 mt-0.5">Cá nhân hóa chiến lược đầu tư và kỷ luật hành động.</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-4 items-start">
+                    <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center text-gold">
+                      <span className="font-mono text-micro font-medium">03</span>
+                    </div>
+                    <div>
+                      <h4 className="text-body-md font-normal text-white">Công nghệ & Dữ liệu</h4>
+                      <p className="text-body-sm font-light text-white/40 mt-0.5">Ứng dụng AI, dashboard thông minh tối ưu quyết định.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Banner */}
+              <div className="rounded-[24px] border border-gold/10 bg-gradient-to-br from-gold/[0.03] to-transparent p-6 relative overflow-hidden group shadow-card">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gold/5 rounded-full blur-xl group-hover:bg-gold/10 transition-colors duration-500" />
+                <h4 className="text-body-md font-normal text-white">Bắt đầu hành trình đầu tư của bạn</h4>
+                <p className="text-body-sm font-light text-white/40 mt-2">
+                  Liên hệ ngay với đội ngũ VINMOC để nhận tư vấn lộ trình và giải pháp phù hợp.
+                </p>
+                <Link
+                  className="mt-5 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all duration-300 group-hover:gap-3"
+                  href="/contact"
+                >
+                  Kết nối ngay
+                  <RiArrowRightLine aria-hidden size={16} />
+                </Link>
+              </div>
+
+            </div>
+
+            {/* Right Column: Services & Ecosystem Products Grids */}
+            <div className="lg:col-span-8 space-y-12">
+              {/* Part 1: Strategic Services */}
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-micro font-light uppercase tracking-[0.14em] text-gold">
+                    Ba trụ cột dịch vụ chính
+                  </h3>
+                  <div className="h-[1px] flex-grow bg-white/5 ml-4" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {featuredServices.map((service, index) => (
+                    <Link href="/services" key={service.id} className="block">
+                      <BorderGlow className="h-full border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
+                        <div className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-[20px] p-5 justify-between">
+                          {service.image ? (
+                            <div className="absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-20">
+                              <Image src={service.image} alt="" fill sizes="(min-width: 768px) 300px, 100vw" className="object-cover" />
+                              <div className="absolute inset-0 bg-black/95" />
+                            </div>
+                          ) : null}
+                          <div className="relative z-10">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono text-micro font-light text-white/30">
+                                0{index + 1}
+                              </span>
+                              <span className="text-gold font-mono text-micro uppercase tracking-wider">
+                                {service.shortDescription}
+                              </span>
+                            </div>
+                            <h4 className="mt-3 text-heading-md font-normal text-white">{service.title}</h4>
+                            <p className="mt-2 text-body-md font-light leading-relaxed text-white/50 line-clamp-3">
+                              {service.description}
+                            </p>
+                          </div>
+                          <div className="relative z-10 mt-6 pt-3 border-t border-white/5 flex items-center justify-between text-button-sm text-gold/80 group-hover:text-gold transition-colors duration-300">
+                            <span>Chi tiết dịch vụ</span>
+                            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                          </div>
+                        </div>
+                      </BorderGlow>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Part 2: Product Ecosystem */}
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-micro font-light uppercase tracking-[0.14em] text-gold">
+                    Hệ sinh thái sản phẩm
+                  </h3>
+                  <div className="h-[1px] flex-grow bg-white/5 ml-4" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {bentoProducts.map((item, index) => (
+                    <Link aria-label={item.title} href={item.href} key={item.title} className="block">
+                      <BorderGlow className="h-full border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
+                        <div className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-[20px] p-5 justify-between">
+                          {item.image ? (
+                            <div className="absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-20">
+                              <Image src={item.image} alt="" fill sizes="(min-width: 768px) 300px, 100vw" className="object-cover" />
+                              <div className="absolute inset-0 bg-black/95" />
+                            </div>
+                          ) : null}
+                          <div className="relative z-10">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono text-micro font-light text-white/30">
+                                0{index + 1}
+                              </span>
+                              <span className="text-gold font-mono text-micro uppercase tracking-wider">
+                                {item.tag}
+                              </span>
+                            </div>
+                            <h4 className="mt-3 text-heading-md font-normal text-white">{item.title}</h4>
+                            <p className="mt-2 text-body-md font-light leading-relaxed text-white/50 line-clamp-3">
+                              {item.subtitle}
+                            </p>
+                          </div>
+                          <div className="relative z-10 mt-6 pt-3 border-t border-white/5 flex items-center justify-between text-button-sm text-gold/80 group-hover:text-gold transition-colors duration-300">
+                            <span>Khám phá sản phẩm</span>
+                            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                          </div>
+                        </div>
+                      </BorderGlow>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

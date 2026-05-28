@@ -106,7 +106,7 @@ export default function AboutPage() {
                           alt={member.name}
                           fill
                           sizes="150px"
-                          className="object-cover grayscale hover:grayscale-0 transition-all duration-300"
+                          className="object-cover hover:grayscale-0 transition-all duration-300"
                         />
                       </div>
                       <div>
@@ -116,7 +116,7 @@ export default function AboutPage() {
                     </div>
                     <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2">
                       <a href={member.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-white/30 hover:text-gold transition-colors">
-                        <RiLinkedinBoxFill size={18} />
+                        <RiLinkedinBoxFill size={18} color="#0C5EA2" />
                       </a>
                     </div>
                   </BorderGlow>
@@ -144,7 +144,7 @@ export default function AboutPage() {
       </div>
 
       {/* Gallery Section */}
-      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
+      {/* <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
             align="center"
@@ -158,7 +158,7 @@ export default function AboutPage() {
           />
           <AboutGalleryHub />
         </div>
-      </section>
+      </section> */}
 
       <GlobalCTA />
     </>
