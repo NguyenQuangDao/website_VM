@@ -89,8 +89,8 @@ export const navItems: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Ecosystem", href: "/ecosystem" },
-  { label: "Blog", href: "/blog" },
   { label: "Team", href: "/team" },
+  { label: "Blog", href: "/blog" },
   { label: "Career", href: "/career" },
   { label: "Contact", href: "/contact" }
 ];

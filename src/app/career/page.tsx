@@ -26,7 +26,7 @@ export default function CareerPage() {
         secondaryHref="/team"
         image="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80"
         stat={{ value: "3", label: "Talent pool đang nhận thông tin ứng viên" }}
-        vantaBackground="clouds"
+        vantaBackground="rings"
       />
 
       {/* Working Culture Section */}

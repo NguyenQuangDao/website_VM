@@ -13,7 +13,9 @@ import {
   VantaClouds2,
   VantaTopology,
   VantaWaves,
-  VantaBirds
+  VantaBirds,
+  VantaRings,
+  VantaNet
 } from "@/components/vanta";
 
 type PageHeroProps = {
@@ -28,7 +30,7 @@ type PageHeroProps = {
     value: string;
     label: string;
   };
-  vantaBackground?: "clouds" | "clouds2" | "topology" | "waves" | "birds" | "particles";
+  vantaBackground?: "clouds" | "clouds2" | "topology" | "waves" | "birds" | "particles" | "rings" | "net";
 };
 
 export default function PageHero({
@@ -102,6 +104,26 @@ export default function PageHero({
             speedLimit={4.0}
             backgroundAlpha={1.0}
             className="absolute inset-0 z-0 opacity-70"
+          />
+        )}
+        {vantaBackground === "rings" && (
+          <VantaRings
+            backgroundColor={0x000000}
+            color={0xd4af37}
+            backgroundAlpha={1.0}
+            className="absolute inset-0 z-0 opacity-80"
+          />
+        )}
+        {vantaBackground === "net" && (
+          <VantaNet
+            backgroundColor={0x000000}
+            color={0xd4af37}
+            points={12.0}
+            maxDistance={22.0}
+            spacing={16.0}
+            showDots={true}
+            backgroundAlpha={1.0}
+            className="absolute inset-0 z-0 opacity-80"
           />
         )}
       </div>
