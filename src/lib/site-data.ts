@@ -1,3 +1,5 @@
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vinmoc.com";
+
 export type NavItem = {
   label: string;
   href: string;

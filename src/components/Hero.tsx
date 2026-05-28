@@ -3,9 +3,11 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { RiArrowRightLine } from "react-icons/ri";
-import { VantaBirds } from "./vanta";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+import dynamic from "next/dynamic";
+
+const VantaBirds = dynamic(() => import("./vanta/VantaBirds"), { ssr: false });
 
 const containerVariants = {
   hidden: {},

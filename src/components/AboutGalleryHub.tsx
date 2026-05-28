@@ -2,11 +2,14 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import CircularGallery from "@/components/react-bits/CircularGallery";
-import DomeGallery from "@/components/react-bits/DomeGallery";
-import Stack from "@/components/react-bits/Stack";
-import MasonryInfinite from "@/components/react-bits/MasonryInfinite";
-import ScrollStack, { ScrollStackItem } from "@/components/react-bits/ScrollStack";
+import dynamic from "next/dynamic";
+
+const DomeGallery = dynamic(() => import("@/components/react-bits/DomeGallery"), { ssr: false });
+const CircularGallery = dynamic(() => import("@/components/react-bits/CircularGallery"), { ssr: false });
+const Stack = dynamic(() => import("@/components/react-bits/Stack"), { ssr: false });
+const MasonryInfinite = dynamic(() => import("@/components/react-bits/MasonryInfinite"), { ssr: false });
+const ScrollStack = dynamic(() => import("@/components/react-bits/ScrollStack"), { ssr: false });
+const ScrollStackItem = dynamic(() => import("@/components/react-bits/ScrollStack").then(mod => mod.ScrollStackItem), { ssr: false });
 
 const galleryImages = [
   {

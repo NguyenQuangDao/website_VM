@@ -8,15 +8,15 @@ import BorderGlow from "@/components/react-bits/BorderGlow";
 import Particles from "@/components/react-bits/Particles";
 import TrueFocus from "@/components/react-bits/TrueFocus";
 import TextType from "@/components/react-bits/TextType";
-import {
-  VantaClouds,
-  VantaClouds2,
-  VantaTopology,
-  VantaWaves,
-  VantaBirds,
-  VantaRings,
-  VantaNet
-} from "@/components/vanta";
+import dynamic from "next/dynamic";
+
+const VantaClouds = dynamic(() => import("@/components/vanta/VantaClouds"), { ssr: false });
+const VantaClouds2 = dynamic(() => import("@/components/vanta/VantaClouds2"), { ssr: false });
+const VantaTopology = dynamic(() => import("@/components/vanta/VantaTopology"), { ssr: false });
+const VantaWaves = dynamic(() => import("@/components/vanta/VantaWaves"), { ssr: false });
+const VantaBirds = dynamic(() => import("@/components/vanta/VantaBirds"), { ssr: false });
+const VantaRings = dynamic(() => import("@/components/vanta/VantaRings"), { ssr: false });
+const VantaNet = dynamic(() => import("@/components/vanta/VantaNet"), { ssr: false });
 
 type PageHeroProps = {
   title: string;
