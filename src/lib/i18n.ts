@@ -1,14 +1,12 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 import viTranslations from "@/locales/vi.json";
 import enTranslations from "@/locales/en.json";
 
-// Check if window is defined (client-side)
-const isClient = typeof window !== "undefined";
-
+// We initialize i18n with "vi" as the default language.
+// This ensures that the server and the client render the exact same content
+// during the initial hydration render, preventing any hydration mismatch.
 i18n
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources: {
@@ -19,12 +17,8 @@ i18n
         translation: enTranslations
       }
     },
+    lng: "vi", // Default language for SSR and initial client load
     fallbackLng: "vi",
-    detection: {
-      order: ["localStorage", "navigator"],
-      lookupLocalStorage: "vinmoc_lang",
-      caches: ["localStorage"]
-    },
     interpolation: {
       escapeValue: false // React already safes from XSS
     },
@@ -32,5 +26,12 @@ i18n
       useSuspense: false // Avoid hydration mismatch issues with Suspense
     }
   });
+
+// Save language preference to localStorage whenever it changes
+if (typeof window !== "undefined") {
+  i18n.on("languageChanged", (lng) => {
+    window.localStorage.setItem("vinmoc_lang", lng);
+  });
+}
 
 export default i18n;

@@ -141,7 +141,7 @@ export default function PageHero({
               borderColor="#d4af37"
               glowColor="rgba(212, 175, 55, 0.4)"
               animationDuration={0.2}
-              pauseBetweenAnimations={1}
+              pauseBetweenAnimations={0.8}
             />
           </h1>
           <div className="mt-6 max-w-xl text-body-lg font-light leading-relaxed text-white/50 min-h-[3em]">
