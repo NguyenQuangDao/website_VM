@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { RiArrowRightLine } from "react-icons/ri";
-import SplitText from "@/components/react-bits/SplitText";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import Particles from "@/components/react-bits/Particles";
+import TrueFocus from "@/components/react-bits/TrueFocus";
+import TextType from "@/components/react-bits/TextType";
 import {
   VantaClouds,
   VantaClouds2,
@@ -42,7 +43,7 @@ export default function PageHero({
   vantaBackground = "particles"
 }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-black pt-28 text-white lg:pt-32 border-b border-white/5">
+    <section className="relative isolate overflow-hidden bg-black pt-28 text-white lg:pt-32 border-b border-white/5 min-h-[100vh] flex flex-col justify-center">
       {/* Background Layer */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
         {vantaBackground === "particles" && (
@@ -62,24 +63,13 @@ export default function PageHero({
         )}
         {vantaBackground === "clouds" && (
           <VantaClouds
-            backgroundColor={0x000000}
-            skyColor={0x030712}
-            cloudColor={0x1f2937}
-            cloudShadowColor={0x0b0f19}
-            sunColor={0xd4af37}
-            sunGlareColor={0x451a03}
-            sunlightColor={0xf59e0b}
-            speed={0.8}
+            speed={1.2}
             className="absolute inset-0 z-0 opacity-60"
           />
         )}
         {vantaBackground === "clouds2" && (
           <VantaClouds2
-            backgroundColor={0x000000}
-            skyColor={0x030712}
-            cloudColor={0x1f2937}
-            lightColor={0xd4af37}
-            speed={0.8}
+            speed={1.2}
             className="absolute inset-0 z-0 opacity-70"
           />
         )}
@@ -122,16 +112,26 @@ export default function PageHero({
       <div className="section-shell relative z-10 grid min-h-[440px] items-center gap-12 pb-16 lg:min-h-[480px] lg:grid-cols-[1fr_0.82fr] lg:pb-24">
         <div>
           <h1 className="max-w-5xl break-words text-display-xl md:text-display-xxl font-light leading-tight text-white tracking-tight">
-            <SplitText text={title} />
+            <TrueFocus
+              sentence={title}
+              manualMode={false}
+              blurAmount={4}
+              borderColor="#d4af37"
+              glowColor="rgba(212, 175, 55, 0.4)"
+              animationDuration={0.2}
+              pauseBetweenAnimations={1}
+            />
           </h1>
-          <motion.p
-            className="mt-6 max-w-xl text-body-lg font-light leading-relaxed text-white/50"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.24, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {description}
-          </motion.p>
+          <div className="mt-6 max-w-xl text-body-lg font-light leading-relaxed text-white/50 min-h-[3em]">
+            <TextType
+              text={description}
+              typingSpeed={20}
+              loop={false}
+              showCursor={true}
+              cursorCharacter="|"
+              cursorClassName="text-gold"
+            />
+          </div>
 
           <motion.div
             className="mt-8 flex flex-wrap items-center gap-4"
@@ -150,28 +150,6 @@ export default function PageHero({
             ) : null}
           </motion.div>
         </div>
-
-        {/* <motion.div
-          className="relative hidden md:block"
-          initial={{ opacity: 0, scale: 0.98, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <BorderGlow className="border border-white/5 bg-white/[0.01] p-3 shadow-card-lg">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-black">
-              {image ? (
-                <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-60" />
-              ) : null}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-              {stat ? (
-                <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/5 bg-black/80 p-5 backdrop-blur-md">
-                  <p className="font-mono text-heading-lg font-light text-gold leading-none">{stat.value}</p>
-                  <p className="mt-2 text-micro font-light text-white/55">{stat.label}</p>
-                </div>
-              ) : null}
-            </div>
-          </BorderGlow>
-        </motion.div> */}
       </div>
     </section>
   );

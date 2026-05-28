@@ -10,6 +10,7 @@ interface VantaClouds2Props {
   cloudColor?: number;
   lightColor?: number;
   speed?: number;
+  texturePath?: string;
 }
 
 export default function VantaClouds2({
@@ -19,6 +20,7 @@ export default function VantaClouds2({
   cloudColor = 0x334455,
   lightColor = 0xffffff,
   speed = 1.0,
+  texturePath = "https://www.vantajs.com/gallery/noise.png",
 }: VantaClouds2Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -53,6 +55,7 @@ export default function VantaClouds2({
             cloudColor,
             lightColor,
             speed,
+            texturePath,
           });
         }
       } catch (err) {
@@ -68,7 +71,7 @@ export default function VantaClouds2({
         effect.destroy();
       }
     };
-  }, [backgroundColor, skyColor, cloudColor, lightColor, speed]);
+  }, [backgroundColor, skyColor, cloudColor, lightColor, speed, texturePath]);
 
   return <div ref={containerRef} className={className} />;
 }
