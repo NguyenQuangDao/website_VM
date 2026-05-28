@@ -30,6 +30,7 @@ export default function ContactPage() {
         secondaryHref="/services"
         image="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&q=80"
         stat={{ value: "5", label: "Nhu cầu form: tư vấn, huấn luyện, công nghệ, hợp tác, ứng tuyển" }}
+        vantaBackground="waves"
       />
 
       {/* Contact Section */}

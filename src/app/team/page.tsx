@@ -24,6 +24,7 @@ export default function TeamPage() {
         secondaryHref="/contact"
         image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80"
         stat={{ value: "4", label: "Nhóm năng lực chính trong đội ngũ" }}
+        vantaBackground="clouds"
       />
 
       {/* Leadership Section */}

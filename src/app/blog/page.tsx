@@ -26,6 +26,7 @@ export default function BlogPage() {
         secondaryHref="/services"
         image="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&q=80"
         stat={{ value: "4", label: "Nhóm nội dung: News, Events, Community, Education" }}
+        vantaBackground="clouds2"
       />
 
       {/* Featured Article Section */}

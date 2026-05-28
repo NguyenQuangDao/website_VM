@@ -7,6 +7,13 @@ import { RiArrowRightLine } from "react-icons/ri";
 import SplitText from "@/components/react-bits/SplitText";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import Particles from "@/components/react-bits/Particles";
+import {
+  VantaClouds,
+  VantaClouds2,
+  VantaTopology,
+  VantaWaves,
+  VantaBirds
+} from "@/components/vanta";
 
 type PageHeroProps = {
   title: string;
@@ -20,6 +27,7 @@ type PageHeroProps = {
     value: string;
     label: string;
   };
+  vantaBackground?: "clouds" | "clouds2" | "topology" | "waves" | "birds" | "particles";
 };
 
 export default function PageHero({
@@ -30,23 +38,82 @@ export default function PageHero({
   secondaryLabel,
   secondaryHref,
   image,
-  stat
+  stat,
+  vantaBackground = "particles"
 }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-black pt-28 text-white lg:pt-32 border-b border-white/5">
-      {/* Particles background */}
-      <div className="absolute inset-0 -z-10 pointer-events-none opacity-45">
-        <Particles
-          particleCount={140}
-          particleSpread={8}
-          speed={0.15}
-          particleColors={["#d4af37", "#ffffff", "#aa7c11"]}
-          moveParticlesOnHover={true}
-          particleHoverFactor={1.2}
-          alphaParticles={true}
-          particleBaseSize={90}
-          sizeRandomness={0.8}
-        />
+      {/* Background Layer */}
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        {vantaBackground === "particles" && (
+          <div className="opacity-45 h-full w-full">
+            <Particles
+              particleCount={140}
+              particleSpread={8}
+              speed={0.15}
+              particleColors={["#d4af37", "#ffffff", "#aa7c11"]}
+              moveParticlesOnHover={true}
+              particleHoverFactor={1.2}
+              alphaParticles={true}
+              particleBaseSize={90}
+              sizeRandomness={0.8}
+            />
+          </div>
+        )}
+        {vantaBackground === "clouds" && (
+          <VantaClouds
+            backgroundColor={0x000000}
+            skyColor={0x030712}
+            cloudColor={0x1f2937}
+            cloudShadowColor={0x0b0f19}
+            sunColor={0xd4af37}
+            sunGlareColor={0x451a03}
+            sunlightColor={0xf59e0b}
+            speed={0.8}
+            className="absolute inset-0 z-0 opacity-60"
+          />
+        )}
+        {vantaBackground === "clouds2" && (
+          <VantaClouds2
+            backgroundColor={0x000000}
+            skyColor={0x030712}
+            cloudColor={0x1f2937}
+            lightColor={0xd4af37}
+            speed={0.8}
+            className="absolute inset-0 z-0 opacity-70"
+          />
+        )}
+        {vantaBackground === "topology" && (
+          <VantaTopology
+            backgroundColor={0x000000}
+            color={0xd4af37}
+            className="absolute inset-0 z-0 opacity-60"
+          />
+        )}
+        {vantaBackground === "waves" && (
+          <VantaWaves
+            color={0x181510}
+            shininess={25.0}
+            waveHeight={10.0}
+            waveSpeed={0.8}
+            zoom={0.9}
+            backgroundAlpha={1.0}
+            className="absolute inset-0 z-0 opacity-80"
+          />
+        )}
+        {vantaBackground === "birds" && (
+          <VantaBirds
+            backgroundColor={0x000000}
+            color1={0xd4af37}
+            color2={0xb8901c}
+            quantity={4.0}
+            birdSize={1.0}
+            wingSpan={25.0}
+            speedLimit={4.0}
+            backgroundAlpha={1.0}
+            className="absolute inset-0 z-0 opacity-70"
+          />
+        )}
       </div>
       {/* Subtle gold radial background spot */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_18%,rgba(212,175,55,0.08),transparent_28%)] pointer-events-none" />
@@ -84,7 +151,7 @@ export default function PageHero({
           </motion.div>
         </div>
 
-        <motion.div
+        {/* <motion.div
           className="relative hidden md:block"
           initial={{ opacity: 0, scale: 0.98, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -104,7 +171,7 @@ export default function PageHero({
               ) : null}
             </div>
           </BorderGlow>
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

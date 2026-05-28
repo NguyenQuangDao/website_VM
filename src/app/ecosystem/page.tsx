@@ -60,6 +60,7 @@ export default function EcosystemPage() {
         secondaryHref="/contact"
         image="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80"
         stat={{ value: "4", label: "Mảnh ghép chính trong hệ sinh thái" }}
+        vantaBackground="topology"
       />
 
       {/* Bento Product Grid Section */}

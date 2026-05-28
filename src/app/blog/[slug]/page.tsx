@@ -47,6 +47,7 @@ export default async function BlogPostPage({ params }: Props) {
           value: post.category,
           label: `Published: ${post.publishedAt}`
         }}
+        vantaBackground="clouds2"
       />
 
       <article className="bg-black py-20 lg:py-28 text-white relative z-10">

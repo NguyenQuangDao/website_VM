@@ -83,6 +83,7 @@ export default function ServicesPage() {
         secondaryHref="/ecosystem"
         image="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&q=80"
         stat={{ value: "3", label: "Trụ cột: Mindset, Skill, Tools" }}
+        vantaBackground="waves"
       />
 
       {/* Services Grid Section */}
