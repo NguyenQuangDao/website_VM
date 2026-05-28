@@ -175,7 +175,6 @@ export default function DomeGallery({
 
   const rotationRef = useRef({ x: 0, y: 0 });
   const startRotRef = useRef({ x: 0, y: 0 });
-  const startPosRef = useRef<{ x: number; y: number } | null>(null);
   const draggingRef = useRef(false);
   const cancelTapRef = useRef(false);
   const movedRef = useRef(false);
@@ -346,36 +345,30 @@ export default function DomeGallery({
 
         const evt = event as PointerEvent;
         pointerTypeRef.current = (evt.pointerType as any) || 'mouse';
-        if (pointerTypeRef.current === 'touch') evt.preventDefault();
-        if (pointerTypeRef.current === 'touch') lockScroll();
         draggingRef.current = true;
         cancelTapRef.current = false;
         movedRef.current = false;
         startRotRef.current = { ...rotationRef.current };
-        startPosRef.current = { x: evt.clientX, y: evt.clientY };
         const potential = (evt.target as Element).closest?.('.item__image') as HTMLElement | null;
         tapTargetRef.current = potential || null;
+        rootRef.current?.setAttribute('data-dragging', 'true');
       },
-      onDrag: ({ event, last, velocity: velArr = [0, 0], direction: dirArr = [0, 0], movement }) => {
-        if (focusedElRef.current || !draggingRef.current || !startPosRef.current) return;
+      onDrag: ({ last, velocity: velArr = [0, 0], direction: dirArr = [0, 0], movement }) => {
+        if (focusedElRef.current || !draggingRef.current) return;
 
-        const evt = event as PointerEvent;
-        if (pointerTypeRef.current === 'touch') evt.preventDefault();
-
-        const dxTotal = evt.clientX - startPosRef.current.x;
-        const dyTotal = evt.clientY - startPosRef.current.y;
+        const [mx, my] = movement;
 
         if (!movedRef.current) {
-          const dist2 = dxTotal * dxTotal + dyTotal * dyTotal;
+          const dist2 = mx * mx + my * my;
           if (dist2 > 16) movedRef.current = true;
         }
 
         const nextX = clamp(
-          startRotRef.current.x - dyTotal / dragSensitivity,
+          startRotRef.current.x - my / dragSensitivity,
           -maxVerticalRotationDeg,
           maxVerticalRotationDeg
         );
-        const nextY = startRotRef.current.y + dxTotal / dragSensitivity;
+        const nextY = startRotRef.current.y + mx / dragSensitivity;
 
         const cur = rotationRef.current;
         if (cur.x !== nextX || cur.y !== nextY) {
@@ -385,16 +378,13 @@ export default function DomeGallery({
 
         if (last) {
           draggingRef.current = false;
+          rootRef.current?.removeAttribute('data-dragging');
           let isTap = false;
 
-          if (startPosRef.current) {
-            const dx = evt.clientX - startPosRef.current.x;
-            const dy = evt.clientY - startPosRef.current.y;
-            const dist2 = dx * dx + dy * dy;
-            const TAP_THRESH_PX = pointerTypeRef.current === 'touch' ? 10 : 6;
-            if (dist2 <= TAP_THRESH_PX * TAP_THRESH_PX) {
-              isTap = true;
-            }
+          const dist2 = mx * mx + my * my;
+          const TAP_THRESH_PX = pointerTypeRef.current === 'touch' ? 10 : 6;
+          if (dist2 <= TAP_THRESH_PX * TAP_THRESH_PX) {
+            isTap = true;
           }
 
           let [vMagX, vMagY] = velArr;
@@ -403,15 +393,14 @@ export default function DomeGallery({
           let vy = vMagY * dirY;
 
           if (!isTap && Math.abs(vx) < 0.001 && Math.abs(vy) < 0.001 && Array.isArray(movement)) {
-            const [mx, my] = movement;
-            vx = (mx / dragSensitivity) * 0.02;
-            vy = (my / dragSensitivity) * 0.02;
+            const [mxVal, myVal] = movement;
+            vx = (mxVal / dragSensitivity) * 0.02;
+            vy = (myVal / dragSensitivity) * 0.02;
           }
 
           if (!isTap && (Math.abs(vx) > 0.005 || Math.abs(vy) > 0.005)) {
             startInertia(vx, vy);
           }
-          startPosRef.current = null;
           cancelTapRef.current = !isTap;
 
           if (isTap && tapTargetRef.current && !focusedElRef.current) {
@@ -420,13 +409,12 @@ export default function DomeGallery({
           tapTargetRef.current = null;
 
           if (cancelTapRef.current) setTimeout(() => (cancelTapRef.current = false), 120);
-          if (pointerTypeRef.current === 'touch') unlockScroll();
           if (movedRef.current) lastDragEndAt.current = performance.now();
           movedRef.current = false;
         }
       }
     },
-    { target: mainRef, eventOptions: { passive: false } }
+    { target: mainRef }
   );
 
   useEffect(() => {
@@ -691,6 +679,7 @@ export default function DomeGallery({
       --rot-x: calc((360deg / var(--segments-y)) / 2);
       --item-width: calc(var(--circ) / var(--segments-x));
       --item-height: calc(var(--circ) / var(--segments-y));
+      touch-action: pan-y;
     }
     
     .sphere-root * { box-sizing: border-box; }
@@ -704,7 +693,7 @@ export default function DomeGallery({
       position: absolute;
       inset: 0;
       margin: auto;
-      perspective: calc(var(--radius) * 2);
+      perspective: calc(var(--radius) * 3);
       perspective-origin: 50% 50%;
     }
     
@@ -725,17 +714,34 @@ export default function DomeGallery({
       margin: auto;
       transform-origin: 50% 50%;
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
       transition: transform 300ms;
       transform: rotateY(calc(var(--rot-y) * (var(--offset-x) + ((var(--item-size-x) - 1) / 2)) + var(--rot-y-delta, 0deg))) 
                  rotateX(calc(var(--rot-x) * (var(--offset-y) - ((var(--item-size-y) - 1) / 2)) + var(--rot-x-delta, 0deg))) 
                  translateZ(var(--radius));
     }
     
+    .sphere-root[data-dragging="true"] .sphere-item {
+      transition: none !important;
+    }
+
+    .sphere-root[data-dragging="true"] .dg-blur-overlay {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
     .sphere-root[data-enlarging="true"] .scrim {
       opacity: 1 !important;
       pointer-events: all !important;
     }
     
+    .enlarge{
+      width: max-content !important;
+      left: unset !important;
+      object-fit: contain !important;
+    }
+
     @media (max-aspect-ratio: 1/1) {
       .viewer-frame {
         height: auto !important;
@@ -743,16 +749,10 @@ export default function DomeGallery({
       }
     }
     
-    // body.dg-scroll-lock {
-    //   position: fixed !important;
-    //   top: 0;
-    //   left: 0;
-    //   width: 100% !important;
-    //   height: 100% !important;
-    //   overflow: hidden !important;
-    //   touch-action: none !important;
-    //   overscroll-behavior: contain !important;
-    // }
+    body.dg-scroll-lock {
+      overflow: hidden !important;
+    }
+
     .item__image {
       position: absolute;
       inset: 10px;
@@ -794,7 +794,7 @@ export default function DomeGallery({
           ref={mainRef}
           className="absolute inset-0 grid place-items-center overflow-hidden select-none bg-transparent"
           style={{
-            touchAction: 'none',
+            touchAction: 'pan-y',
             WebkitUserSelect: 'none'
           }}
         >
@@ -873,7 +873,7 @@ export default function DomeGallery({
           />
 
           <div
-            className="absolute inset-0 m-auto z-[3] pointer-events-none"
+            className="dg-blur-overlay absolute inset-0 m-auto z-[3] pointer-events-none"
             style={{
               WebkitMaskImage: `radial-gradient(rgba(235, 235, 235, 0) 70%, var(--overlay-blur-color, ${overlayBlurColor}) 90%)`,
               maskImage: `radial-gradient(rgba(235, 235, 235, 0) 70%, var(--overlay-blur-color, ${overlayBlurColor}) 90%)`,

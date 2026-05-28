@@ -391,4 +391,103 @@ export const faqs: FAQItem[] = [
   }
 ];
 
+export const circularItems = [
+  {
+    image: "https://images.unsplash.com/photo-1501167786229-bb89016d6a09?w=600&q=80",
+    text: "Morning Class"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1519168066313-e0f641064e8a?w=600&q=80",
+    text: "Trading Masterclass"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1512295727288-f02b78929e4a?w=600&q=80",
+    text: "Community Event"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+    text: "Team Building"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1576269434978-e751891231a1?w=600&q=80",
+    text: "Weekend Workshop"
+  }
+];
+
+export const galleryImages = [
+  {
+    id: "h1",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
+    text: "Hội thảo Công nghệ Tài chính VINMOC",
+    height: 600
+  },
+  {
+    id: "h2",
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80",
+    text: "Tech Lab hiện đại & tiện nghi",
+    height: 800
+  },
+  {
+    id: "h3",
+    image: "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?w=800&q=80",
+    text: "Phiên họp Core Team & Đối tác",
+    height: 700
+  },
+  {
+    id: "h4",
+    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80",
+    text: "Hợp tác phát triển chiến lược toàn cầu",
+    height: 900
+  },
+  {
+    id: "h5",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+    text: "Môi trường làm việc trẻ trung năng động",
+    height: 600
+  },
+  {
+    id: "h6",
+    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80",
+    text: "Lễ ký kết phát triển ebila.net",
+    height: 750
+  }
+];
+
+
+// Custom Bento layout mapping for Ecosystem
+export const bentoProducts = [
+  {
+    title: "VINMOC Academy",
+    subtitle: "Structured learning paths from beginner to advanced.",
+    tag: "Academy",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
+    href: "/ecosystem",
+    colSpan: "lg:row-span-2"
+  },
+  {
+    title: "VINMOC Research",
+    subtitle: "Market insights and actionable reports.",
+    tag: "Research",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80",
+    href: "/ecosystem",
+    colSpan: "lg:col-span-1"
+  },
+  {
+    title: "VINMOC Connect",
+    subtitle: "Events, communities and networking opportunities.",
+    tag: "Connect",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    href: "/ecosystem",
+    colSpan: "lg:col-span-1"
+  },
+  {
+    title: "VINMOC Invest",
+    subtitle: "Smart investment solutions for long-term growth.",
+    tag: "Invest",
+    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&q=80",
+    href: "/ecosystem",
+    colSpan: "lg:row-span-2"
+  }
+];
+
 export const partners = ["CME Group", "HKEX", "SGX Group", "Refinitiv", "Nasdaq", "Morningstar"];

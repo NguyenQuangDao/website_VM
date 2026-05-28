@@ -7,48 +7,29 @@ import Hero from "@/components/Hero";
 import SectionHeading from "@/components/shared/SectionHeading";
 import TiltedCard from "@/components/shared/TiltedCard";
 import BorderGlow from "@/components/react-bits/BorderGlow";
-import { blogPosts, products, services, teamMembers, values } from "@/lib/site-data";
-import HomeGalleryHub from "@/components/HomeGalleryHub";
+import { blogPosts, products, services, teamMembers, values, galleryImages, bentoProducts } from "@/lib/site-data";
+// import HomeGalleryHub from "@/components/HomeGalleryHub";
+import CircularGallery from "@/components/react-bits/CircularGallery";
+import DomeGallery from "@/components/react-bits/DomeGallery";
+import Stack from "@/components/react-bits/Stack";
 
 export default function HomePage() {
+  // Map image formats for various components
+  const circularItems = galleryImages.map(img => ({ image: img.image, text: img.text }));
+  const domeImages = galleryImages.map(img => ({ src: img.image, alt: img.text }));
+
+  const stackCards = galleryImages.map(img => (
+    <div key={img.id} className="relative w-full h-full select-none rounded-2xl overflow-hidden border border-white/10 bg-black">
+      <Image src={img.image} alt={img.text} fill sizes="(min-width: 768px) 350px, 300px" className="object-cover" />
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/40 to-transparent p-5">
+        <p className="text-body-md font-light text-white leading-snug">{img.text}</p>
+      </div>
+    </div>
+  ));
+
   const featuredServices = services.slice(0, 4); // Show 4 main services
   const featuredPosts = blogPosts.slice(0, 3);
 
-  // Custom Bento layout mapping for Ecosystem
-  const bentoProducts = [
-    {
-      title: "VINMOC Academy",
-      subtitle: "Structured learning paths from beginner to advanced.",
-      tag: "Academy",
-      image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
-      href: "/ecosystem",
-      colSpan: "lg:row-span-2"
-    },
-    {
-      title: "VINMOC Research",
-      subtitle: "Market insights and actionable reports.",
-      tag: "Research",
-      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80",
-      href: "/ecosystem",
-      colSpan: "lg:col-span-1"
-    },
-    {
-      title: "VINMOC Connect",
-      subtitle: "Events, communities and networking opportunities.",
-      tag: "Connect",
-      image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
-      href: "/ecosystem",
-      colSpan: "lg:col-span-1"
-    },
-    {
-      title: "VINMOC Invest",
-      subtitle: "Smart investment solutions for long-term growth.",
-      tag: "Invest",
-      image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&q=80",
-      href: "/ecosystem",
-      colSpan: "lg:row-span-2"
-    }
-  ];
 
   return (
     <>
@@ -95,6 +76,33 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Corporate Gallery Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
+        <div className="section-shell">
+          <SectionHeading
+            align="center"
+            label="Life at VINMOC"
+            title={
+              <>
+                Không gian sáng tạo <span className="gradient-text">tại VINMOC Group</span>
+              </>
+            }
+            description="Môi trường làm việc hiện đại, các hoạt động văn hóa và khoảnh khắc đáng nhớ."
+          />
+          <div className="w-full h-[450px] md:h-[550px] relative rounded-[16px] overflow-hidden">
+            <DomeGallery images={domeImages} segments={30} fit={0.45} minRadius={450} />
+          </div>
+          {/* <div className="w-full h-[450px] md:h-[550px] relative rounded-[16px] overflow-hidden">
+            <CircularGallery items={circularItems} bend={3.5} scrollSpeed={2} />
+          </div>
+          <div className="flex justify-center items-center h-[450px] md:h-[550px] rounded-[16px] relative overflow-hidden">
+            <div className="w-[300px] h-[380px] md:w-[320px] md:h-[420px] relative">
+              <Stack cards={stackCards} randomRotation sensitivity={50} autoplay={true} />
+            </div>
+          </div> */}
+        </div>
+      </section>
+
       {/* Services Section */}
       <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10">
         <div className="section-shell">
@@ -136,7 +144,7 @@ export default function HomePage() {
             }
             description="Mỗi sản phẩm giữ một vai trò trong hành trình tri thức, công nghệ và cộng đồng đầu tư."
           />
-          
+
           {/* Custom 3-Column Bento Grid Layout matching mockups */}
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {bentoProducts.map((item, index) => (
@@ -181,22 +189,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Corporate Gallery Section */}
-      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
-        <div className="section-shell">
-          <SectionHeading
-            align="center"
-            label="Life at VINMOC"
-            title={
-              <>
-                Không gian sáng tạo <span className="gradient-text">tại VINMOC Group</span>
-              </>
-            }
-            description="Môi trường làm việc hiện đại, các hoạt động văn hóa và khoảnh khắc đáng nhớ."
-          />
-          <HomeGalleryHub />
-        </div>
-      </section>
+
 
       {/* Trust Hub Section */}
       <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
@@ -228,7 +221,7 @@ export default function HomePage() {
                 </article>
               ))}
             </div>
-            
+
             <BorderGlow className="rounded-[24px] border border-white/5 bg-white/[0.01] p-6 text-white shadow-card-lg flex flex-col justify-between">
               <div>
                 <p className="text-micro font-light uppercase tracking-[0.14em] text-gold">Team preview</p>

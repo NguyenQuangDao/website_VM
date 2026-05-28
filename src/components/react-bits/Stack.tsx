@@ -1,4 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
+'use client'
+
 import { motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
