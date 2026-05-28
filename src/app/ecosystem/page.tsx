@@ -74,7 +74,7 @@ export default function EcosystemPage() {
             }
             description="Các module dưới đây dùng cùng một hệ thống và phong cách để người dùng hiểu mối quan hệ giữa sản phẩm và dịch vụ."
           />
-          
+
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {bentoProducts.map((item, index) => (
               <Link aria-label={item.title} className={`${item.colSpan} block`} href={item.href} key={item.title}>
@@ -174,23 +174,7 @@ export default function EcosystemPage() {
             </Link>
           </div>
         </div>
-        
-        {/* Partner Logos Strip at bottom */}
-        <div className="section-shell mt-16 border-t border-white/5 pt-12">
-          <p className="text-center text-micro-cap font-light uppercase tracking-[0.16em] text-white/30 mb-6">
-            Trusted by partners worldwide
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
-            {partners.map((partner) => (
-              <span
-                key={partner}
-                className="font-heading text-body-lg font-light text-white/40 tracking-wider hover:text-white/80 transition-colors"
-              >
-                {partner}
-              </span>
-            ))}
-          </div>
-        </div>
+
       </section>
 
       <GlobalCTA />

@@ -2,21 +2,9 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import {
-  RiArrowRightLine,
-  RiAwardLine,
-  RiCalendarEventLine,
-  RiGlobalLine
-} from "react-icons/ri";
-import { partners } from "@/lib/site-data";
-import InfiniteMarquee from "@/components/shared/InfiniteMarquee";
+import { RiArrowRightLine } from "react-icons/ri";
 import { VantaBirds } from "./vanta";
-
-const trustStats = [
-  { value: "350+", label: "Events Delivered", icon: RiCalendarEventLine },
-  { value: "5+", label: "Countries", icon: RiGlobalLine },
-  { value: "50K+", label: "Investors Empowered", icon: RiAwardLine }
-];
+import Image from "next/image";
 
 const containerVariants = {
   hidden: {},
@@ -60,31 +48,36 @@ export default function Hero() {
           className="max-w-4xl mx-auto flex flex-col items-center"
         >
           <motion.div variants={itemVariants}>
-            {/* <span className="mb-6 inline-block border border-gold/15 bg-gold/5 px-4 py-1 rounded-full text-micro-cap font-normal uppercase tracking-[0.2em] text-gold backdrop-blur-sm select-none">
-              ✦ Global investment knowledge & fintech ecosystem
-            </span> */}
+            <Image
+              src="/logo/Logo_tren_nen_den.png"
+              alt="VINMOC Logo"
+              width={550}
+              height={200}
+            />
           </motion.div>
 
+          <motion.p
+            className="mt-6 max-w-xl text-display-sm font-light leading-7 text-white/50"
+            variants={itemVariants}
+          >
+            Trao quyền cho nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.
+          </motion.p>
+
           <motion.h1
-            className="text-display-xxl leading-[1.08] text-white tracking-tight"
+            className="mt-4 text-display-lg leading-[1.08] text-white tracking-tight"
             variants={itemVariants}
           >
             Empowering Global Investors
           </motion.h1>
 
+
           <motion.h1
-            className="mt-1 text-display-xxl leading-[1.08] tracking-tight text-white"
+            className="mt-1 text-display-lg leading-[1.08] tracking-tight text-white"
             variants={itemVariants}
           >
             Through <span className="gradient-text-hero">Knowledge & Technology</span>
           </motion.h1>
 
-          <motion.p
-            className="mt-6 max-w-xl text-body-lg font-light leading-7 text-white/50"
-            variants={itemVariants}
-          >
-            Trao quyền cho nhà đầu tư toàn cầu kiến tạo sự thịnh vượng bằng tri thức, hệ thống đào tạo và công nghệ tài chính hiện đại.
-          </motion.p>
 
           <motion.div
             className="mt-8 flex flex-wrap items-center justify-center gap-4"
@@ -104,50 +97,10 @@ export default function Hero() {
               Become a Partner
             </Link>
           </motion.div>
-
-          {/* Stat Badges arranged horizontally at the bottom of the main block */}
-          <motion.div
-            className="mt-16 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
-            variants={itemVariants}
-          >
-            {trustStats.map((stat) => {
-              const Icon = stat.icon;
-
-              return (
-                <div
-                  className="glass-dark flex items-center gap-3 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2.5 hover:border-gold/20 hover:bg-white/[0.04] transition-all duration-300 shadow-card"
-                  key={stat.label}
-                >
-                  <Icon aria-hidden className="text-gold" size={34} />
-                  <div className="text-left">
-                    <p className="font-mono text-heading-md font-light leading-none text-white">{stat.value}</p>
-                    <p className="text-micro font-light text-white/40 mt-0.5">{stat.label}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </motion.div>
         </motion.div>
       </div>
 
-      {/* Partner Logos loop strip at the bottom of the section */}
-      <div className="relative z-10 w-full border-t border-white/5 bg-black/40 py-6 backdrop-blur-sm">
-        <div className="section-shell">
-          <p className="text-center text-micro-cap font-light uppercase tracking-[0.16em] text-white/30 mb-4">
-            Trusted by partners worldwide
-          </p>
-          <InfiniteMarquee speed={25} className="py-2">
-            {partners.map((partner) => (
-              <span
-                key={partner}
-                className="mx-12 font-heading text-body-lg font-light text-white/40 tracking-wider hover:text-gold transition-colors select-none whitespace-nowrap"
-              >
-                {partner}
-              </span>
-            ))}
-          </InfiniteMarquee>
-        </div>
-      </div>
+
     </section>
   );
 }

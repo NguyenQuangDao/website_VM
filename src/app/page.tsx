@@ -1,6 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { RiArrowRightLine, RiLinkedinBoxLine } from "react-icons/ri";
+import { RiArrowRightLine, RiAwardLine, RiCalendarEventLine, RiGlobalLine, RiLinkedinBoxLine } from "react-icons/ri";
 import GlobalCTA from "@/components/GlobalCTA";
 import MagicBento from "@/components/react-bits/MagicBento";
 import Hero from "@/components/Hero";
@@ -12,6 +14,24 @@ import { blogPosts, products, services, teamMembers, values, galleryImages, bent
 import CircularGallery from "@/components/react-bits/CircularGallery";
 import DomeGallery from "@/components/react-bits/DomeGallery";
 import Stack from "@/components/react-bits/Stack";
+
+
+
+import { partners } from "@/lib/site-data";
+import InfiniteMarquee from "@/components/shared/InfiniteMarquee";
+import { motion } from "framer-motion";
+
+const trustStats = [
+  { value: "350+", label: "Events Delivered", icon: RiCalendarEventLine },
+  { value: "5+", label: "Countries", icon: RiGlobalLine },
+  { value: "50K+", label: "Investors Empowered", icon: RiAwardLine }
+];
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } }
+};
+
 
 export default function HomePage() {
   // Map image formats for various components
@@ -34,7 +54,52 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <section>
+        {/* Partner Logos loop strip at the bottom of the section */}
+        <div className="relative z-10 w-full border-t border-white/5 bg-black/40 py-6 backdrop-blur-sm">
 
+
+          <div className="section-shell">
+            <p className="text-center text-micro-cap font-light uppercase tracking-[0.16em] text-white/30 mb-4">
+              Trusted by partners worldwide
+            </p>
+            <InfiniteMarquee speed={25} className="py-2">
+              {partners.map((partner) => (
+                <span
+                  key={partner}
+                  className="mx-12 font-heading text-body-lg font-light text-white/40 tracking-wider hover:text-gold transition-colors select-none whitespace-nowrap"
+                >
+                  {partner}
+                </span>
+              ))}
+            </InfiniteMarquee>
+          </div>
+
+          {/* Stat Badges arranged horizontally at the bottom of the main block */}
+          <motion.div
+            className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
+            variants={itemVariants}
+          >
+            {trustStats.map((stat) => {
+              const Icon = stat.icon;
+
+              return (
+                <div
+                  className="glass-dark flex items-center gap-3 rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2.5 hover:border-gold/20 hover:bg-white/[0.04] transition-all duration-300 shadow-card"
+                  key={stat.label}
+                >
+                  <Icon aria-hidden className="text-gold" size={34} />
+                  <div className="text-left">
+                    <p className="font-mono text-heading-md font-light leading-none text-white">{stat.value}</p>
+                    <p className="text-micro font-light text-white/40 mt-0.5">{stat.label}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </motion.div>
+
+        </div>
+      </section>
       {/* About Section */}
       <section className="bg-black py-20 lg:py-28 relative z-10 border-t border-white/5">
         <div className="section-shell grid gap-12 lg:grid-cols-[0.92fr_1fr] lg:items-center">
