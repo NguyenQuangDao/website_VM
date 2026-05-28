@@ -129,14 +129,19 @@ export default function HomePage() {
           </div>
 
           <div className="relative">
-            <TiltedCard
+            {/* <TiltedCard
               imageSrc="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80"
               altText="VINMOC team collaboration"
               containerHeight="520px"
               rotateAmplitude={5}
               scaleOnHover={1.01}
               showTooltip={false}
-            />
+            /> */}
+            <div className="flex justify-center items-center h-[550px] md:h-[550px] rounded-[16px] relative overflow-hidden">
+              <div className="w-[400px] h-[480px] md:w-[320px] md:h-[420px] relative">
+                <Stack cards={stackCards} randomRotation sensitivity={50} autoplay={true} />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -155,7 +160,7 @@ export default function HomePage() {
             description="Môi trường làm việc hiện đại, các hoạt động văn hóa và khoảnh khắc đáng nhớ."
           />
           <div className="w-full h-[450px] md:h-[550px] relative rounded-[16px] overflow-hidden">
-            <DomeGallery images={domeImages} segments={30} fit={0.45} minRadius={450} />
+            <DomeGallery images={domeImages} segments={30} fit={0.45} minRadius={450} grayscale={false} />
           </div>
           {/* <div className="w-full h-[450px] md:h-[550px] relative rounded-[16px] overflow-hidden">
             <CircularGallery items={circularItems} bend={3.5} scrollSpeed={2} />

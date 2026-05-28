@@ -47,15 +47,12 @@ export default function Navbar() {
       >
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-6">
           <Link aria-label="VINMOC home" className="flex items-center gap-3" href="/">
-            <motion.span
-              aria-hidden
-              className="h-3 w-3 rounded-full bg-gold shadow-[0_0_24px_rgba(212,175,55,0.6)]"
-              animate={{ scale: [1, 1.22, 1] }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            <Image
+              src="/logo/Logo_tren_nen_den.png"
+              alt="VINMOC Logo"
+              width={150}
+              height={60}
             />
-            <span className="font-heading text-display-md font-light leading-none text-white tracking-wide">
-              VINMOC
-            </span>
           </Link>
 
           <PillNav isLightText={lightText} items={navItems} pathname={pathname} />
