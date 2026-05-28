@@ -40,9 +40,8 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        className={`fixed inset-x-0 top-0 z-50 h-20 transition-all duration-300 ${
-          isScrolled ? "border-b border-white/5 bg-black/80 shadow-md backdrop-blur-xl" : "bg-transparent"
-        }`}
+        className={`inset-0 bg-gradient-to-b from-black via-black/90 to-black fixed inset-x-0 top-0 z-50 h-20 transition-all duration-300 ${isScrolled ? "border-b border-white/5 bg-black/80 shadow-md backdrop-blur-xl" : "bg-transparent"
+          }`}
         animate={{ y: isVisible ? 0 : -84 }}
         transition={{ duration: 0.28, ease: "easeInOut" }}
       >
@@ -128,9 +127,8 @@ export default function Navbar() {
                             transition={{ delay: index * 0.035 }}
                           >
                             <Link
-                              className={`flex items-center justify-between px-2 py-1.5 text-heading-md font-light tracking-wide transition-colors ${
-                                active ? "text-gold" : "text-white/60 hover:text-white"
-                              }`}
+                              className={`flex items-center justify-between px-2 py-1.5 text-heading-md font-light tracking-wide transition-colors ${active ? "text-gold" : "text-white/60 hover:text-white"
+                                }`}
                               href={item.href}
                               onClick={() => setIsMenuOpen(false)}
                             >

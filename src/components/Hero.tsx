@@ -10,6 +10,7 @@ import {
 } from "react-icons/ri";
 import { partners } from "@/lib/site-data";
 import InfiniteMarquee from "@/components/shared/InfiniteMarquee";
+import { VantaBirds } from "./vanta";
 
 const trustStats = [
   { value: "350+", label: "Events Delivered", icon: RiCalendarEventLine },
@@ -35,17 +36,20 @@ export default function Hero() {
       className="relative min-h-screen overflow-hidden flex flex-col justify-between bg-black pt-28"
       id="home"
     >
+      {/* Vanta Birds Background */}
+      <VantaBirds />
+
       {/* Background Globe Illustration Overlay */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.22] pointer-events-none mix-blend-screen"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[1] pointer-events-none mix-blend-screen z-[1]"
         style={{
           backgroundImage: `url(https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80)`,
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-black/90 to-black pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black via-black/20 to-black pointer-events-none z-[1]" />
 
       {/* Decorative Spotlights */}
-      <div className="absolute left-1/2 top-1/4 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-gold/[0.04] blur-[120px] pointer-events-none" />
+      <div className="absolute left-1/2 top-1/4 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-gold/[0.04] blur-[120px] pointer-events-none z-[1]" />
 
       {/* Main Content Area */}
       <div className="section-shell relative z-10 flex flex-1 flex-col items-center justify-center text-center px-4">
@@ -56,9 +60,9 @@ export default function Hero() {
           className="max-w-4xl mx-auto flex flex-col items-center"
         >
           <motion.div variants={itemVariants}>
-            <span className="mb-6 inline-block border border-gold/15 bg-gold/5 px-4 py-1 rounded-full text-micro-cap font-normal uppercase tracking-[0.2em] text-gold backdrop-blur-sm select-none">
+            {/* <span className="mb-6 inline-block border border-gold/15 bg-gold/5 px-4 py-1 rounded-full text-micro-cap font-normal uppercase tracking-[0.2em] text-gold backdrop-blur-sm select-none">
               ✦ Global investment knowledge & fintech ecosystem
-            </span>
+            </span> */}
           </motion.div>
 
           <motion.h1
