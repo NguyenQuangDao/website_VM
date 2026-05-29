@@ -49,8 +49,8 @@ export default function ContactForm() {
 
   return (
     <div className="flex flex-col gap-6 w-full max-w-xl mx-auto">
-      <form 
-        className="rounded-[28px] border border-white/10 bg-black p-6 shadow-card-lg sm:p-8 flex flex-col gap-5" 
+      <form
+        className="rounded-[28px] border border-gold/30 bg-black p-6 shadow-card-lg sm:p-8 flex flex-col gap-5"
         onSubmit={handleSubmit}
       >
         <div>
@@ -100,9 +100,9 @@ export default function ContactForm() {
 
         <label className="field-label flex flex-col gap-2">
           {t("contact.service_type")}
-          <select 
+          <select
             className="field-input mt-0 bg-black pr-10 appearance-none cursor-pointer"
-            value={form.role} 
+            value={form.role}
             onChange={(event) => updateField("role", event.target.value)}
           >
             <option value="s1">{t("contact.s1")}</option>
@@ -142,8 +142,8 @@ export default function ContactForm() {
 
       <div className="flex flex-col items-center gap-3 mt-2">
         <p className="text-caption font-light text-white/40">{t("contact.career_question")}</p>
-        <Link 
-          className="btn-ghost flex h-12 w-full items-center justify-center gap-2 px-6 text-button-sm font-normal" 
+        <Link
+          className="btn-ghost flex h-12 w-full items-center justify-center gap-2 px-6 text-button-sm font-normal"
           href="/career"
         >
           {t("global_cta.btn_join")}

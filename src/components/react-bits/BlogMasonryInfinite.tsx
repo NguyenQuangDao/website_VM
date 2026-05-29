@@ -53,7 +53,7 @@ export default function BlogMasonryInfinite({
   ];
 
   return (
-    <div className={`relative h-[650px] w-full overflow-hidden bg-black/40 rounded-[24px] border border-white/5 p-4 ${className}`}>
+    <div className={`relative h-[850px] w-full overflow-hidden bg-black/40 rounded-[24px] border border-white/5 p-4 ${className}`}>
       {/* Dynamic gradient covers at top and bottom for smooth blending */}
       <div className="absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-black to-transparent pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-black to-transparent pointer-events-none" />

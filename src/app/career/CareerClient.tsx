@@ -43,7 +43,7 @@ export default function CareerPage() {
           />
           <div className="grid gap-4 sm:grid-cols-2">
             {culturePoints.slice(0, 4).map((point, idx) => (
-              <BorderGlow className="rounded-xl border border-white/5 bg-white/[0.01] p-5 shadow-card hover:border-gold/20 transition-all" key={point}>
+              <BorderGlow className="rounded-xl border border-gold/30 bg-white/[0.01] p-5 shadow-card hover:border-gold/20 transition-all" key={point}>
                 <RiCheckLine aria-hidden className="text-gold" size={22} />
                 <p className="mt-4 text-heading-sm font-normal text-white">
                   {t(`data.culturePoints.${idx}`, point)}
@@ -55,7 +55,7 @@ export default function CareerPage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/15 relative z-10">
         <div className="section-shell">
           <SectionHeading
             label={t("career.culture_label")}
@@ -68,8 +68,8 @@ export default function CareerPage() {
           />
           <div className="mt-12 grid gap-5 md:grid-cols-4">
             {benefits.map((benefit, idx) => (
-              <BorderGlow className="rounded-xl border border-white/5 bg-white/[0.01] p-6 shadow-card hover:border-gold/20 transition-all" key={benefit}>
-                <p className="text-heading-sm font-normal text-white">
+              <BorderGlow className="rounded-xl border border-white/15 bg-white/[0.01] p-6 shadow-card hover:border-gold/20 transition-all" key={benefit}>
+                <p className="text-heading-sm font-normal text-white text-center">
                   {t(`data.culturePoints.${idx}`, benefit)}
                 </p>
               </BorderGlow>
@@ -79,7 +79,7 @@ export default function CareerPage() {
       </section>
 
       {/* Open Positions Section */}
-      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10">
+      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/15 relative z-10">
         <div className="section-shell">
           <SectionHeading
             inverse
@@ -93,7 +93,7 @@ export default function CareerPage() {
           />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {jobs.map((job) => (
-              <BorderGlow className="border border-white/5 bg-white/[0.01] p-6 rounded-xl hover:border-gold/20 transition-all flex flex-col justify-between" key={job.id}>
+              <BorderGlow className="border border-gold/30 bg-white/[0.01] p-6 rounded-xl hover:border-gold/20 transition-all flex flex-col justify-between" key={job.id}>
                 <div>
                   <RiBriefcaseLine aria-hidden className="text-gold" size={28} />
                   <h3 className="mt-5 text-heading-lg font-normal text-white leading-tight">
@@ -111,7 +111,7 @@ export default function CareerPage() {
                   <p className="mt-5 text-body-md font-light leading-relaxed text-white/50">
                     {t(`data.jobs.${job.id}.description`, job.description)}
                   </p>
-                  <ul className="mt-5 space-y-3 border-t border-white/5 pt-4">
+                  <ul className="mt-5 space-y-3 border-t border-white/15 pt-4">
                     {job.requirements.map((item, idx) => (
                       <li className="flex gap-3 text-body-md font-light text-white/50" key={item}>
                         <RiCheckLine aria-hidden className="mt-0.5 shrink-0 text-gold" size={17} />

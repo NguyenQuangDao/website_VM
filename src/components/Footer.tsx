@@ -75,7 +75,7 @@ export default function Footer() {
       </div>
 
       <div className="section-shell py-12 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_2fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_2fr_1fr]">
           <div>
             <Link className="flex items-center gap-3" href="/">
               <Image

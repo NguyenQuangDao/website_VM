@@ -47,13 +47,13 @@ export default function ContactPage() {
               }
               description={t("contact.info_desc")}
             />
-            
+
             {/* Contact Channels Grid */}
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {channels.map((channel) => {
                 const Icon = channel.icon;
                 return (
-                  <BorderGlow className="rounded-xl border border-white/5 bg-white/[0.01] p-5 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all" key={channel.key}>
+                  <BorderGlow className="rounded-xl border border-white/15 bg-white/[0.01] p-5 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all" key={channel.key}>
                     <Icon aria-hidden className="text-gold" size={24} />
                     <h3 className="mt-4 text-heading-sm font-normal text-white">
                       {t(`contact.channels.${channel.key}.label`)}
@@ -65,7 +65,7 @@ export default function ContactPage() {
                 );
               })}
             </div>
-            
+
             <Link
               className="mt-8 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3"
               href="https://vinmoc.com/corporate/contact/"
@@ -76,7 +76,7 @@ export default function ContactPage() {
               <RiArrowRightLine aria-hidden size={18} />
             </Link>
           </div>
-          
+
           <ContactForm />
         </div>
       </section>

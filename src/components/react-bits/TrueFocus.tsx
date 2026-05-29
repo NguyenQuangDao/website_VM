@@ -32,6 +32,10 @@ const TrueFocus: React.FC<TrueFocusProps> = ({
   pauseBetweenAnimations = 1
 }) => {
   const words = sentence.split(separator);
+  // const words: string[] = [];
+  // for (let i = 0; i < originalWords.length; i += 3) {
+  //   words.push(originalWords.slice(i, i + 3).join(separator));
+  // }
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [lastActiveIndex, setLastActiveIndex] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);

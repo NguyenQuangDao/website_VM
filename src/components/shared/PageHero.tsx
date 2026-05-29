@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -32,6 +33,27 @@ type PageHeroProps = {
   };
   vantaBackground?: "clouds" | "clouds2" | "topology" | "waves" | "birds" | "particles" | "rings" | "net";
 };
+
+function PageHeroTitle({ title }: { title: string }) {
+  const [isHovered, setIsHovered] = useState(false);
+  return (
+    <h1
+      className="max-w-5xl break-words text-display-xl md:text-display-xxl font-light leading-tight text-white tracking-tight cursor-default"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <TrueFocus
+        sentence={title}
+        manualMode={isHovered}
+        blurAmount={4}
+        borderColor="#d4af37"
+        glowColor="rgba(212, 175, 55, 0.4)"
+        animationDuration={0.2}
+        pauseBetweenAnimations={0.5}
+      />
+    </h1>
+  );
+}
 
 export default function PageHero({
   title,
@@ -66,20 +88,20 @@ export default function PageHero({
         {vantaBackground === "clouds" && (
           <VantaClouds
             speed={1.2}
-            className="absolute inset-0 z-0 opacity-60"
+            className="absolute inset-0 z-0 opacity-80"
           />
         )}
         {vantaBackground === "clouds2" && (
           <VantaClouds2
             speed={1.2}
-            className="absolute inset-0 z-0 opacity-70"
+            className="absolute inset-0 z-0 opacity-80"
           />
         )}
         {vantaBackground === "topology" && (
           <VantaTopology
             backgroundColor={0x000000}
             color={0xd4af37}
-            className="absolute inset-0 z-0 opacity-60"
+            className="absolute inset-0 z-0 opacity-80"
           />
         )}
         {vantaBackground === "waves" && (
@@ -103,7 +125,7 @@ export default function PageHero({
             wingSpan={25.0}
             speedLimit={4.0}
             backgroundAlpha={1.0}
-            className="absolute inset-0 z-0 opacity-70"
+            className="absolute inset-0 z-0 opacity-80"
           />
         )}
         {vantaBackground === "rings" && (
@@ -133,17 +155,7 @@ export default function PageHero({
 
       <div className="section-shell relative z-10 grid min-h-[440px] items-center gap-12 pb-16 lg:min-h-[480px] lg:grid-cols-[1fr_0.82fr] lg:pb-24">
         <div>
-          <h1 className="max-w-5xl break-words text-display-xl md:text-display-xxl font-light leading-tight text-white tracking-tight">
-            <TrueFocus
-              sentence={title}
-              manualMode={false}
-              blurAmount={4}
-              borderColor="#d4af37"
-              glowColor="rgba(212, 175, 55, 0.4)"
-              animationDuration={0.2}
-              pauseBetweenAnimations={0.5}
-            />
-          </h1>
+          <PageHeroTitle title={title} />
           <div className="mt-6 max-w-xl text-body-lg font-light leading-relaxed text-white/50 min-h-[3em]">
             <TextType
               text={description}

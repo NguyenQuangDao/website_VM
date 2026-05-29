@@ -1,5 +1,6 @@
 {
   "nav": {
+    "company": "Company",
     "home": "Home",
     "about": "About",
     "services": "Services",
@@ -165,7 +166,7 @@
     "hero_desc": "The content hub for corporate updates, global events, community activities, and branding publications of VINMOC Group.",
     "hero_btn_contact": "Contact Us",
     "hero_btn_services": "Explore Services",
-    "hero_stat": "News, Events, Community, Education",
+    "hero_stat": "Other",
     "featured_label": "Featured article",
     "featured_title": "Featured article about ",
     "featured_title_span": "Ebila AI",

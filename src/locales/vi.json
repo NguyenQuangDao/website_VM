@@ -1,5 +1,6 @@
 {
   "nav": {
+    "company": "Công ty",
     "home": "Trang chủ",
     "about": "Giới thiệu",
     "services": "Dịch vụ",
@@ -165,7 +166,7 @@
     "hero_desc": "Không gian nội dung cho tin tức, sự kiện, hoạt động cộng đồng và bài viết thương hiệu của VINMOC Group.",
     "hero_btn_contact": "Liên hệ chúng tôi",
     "hero_btn_services": "Khám phá dịch vụ",
-    "hero_stat": "Tin tức, Sự kiện, Cộng đồng, Giáo dục",
+    "hero_stat": "Khác",
     "featured_label": "Bài viết nổi bật",
     "featured_title": "Bài viết nổi bật về ",
     "featured_title_span": "Ebila AI",
