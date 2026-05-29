@@ -39,15 +39,17 @@ export default function BlogMasonryInfinite({
     );
   }
 
-  // Distribute items into 3 columns
-  const col1 = posts.filter((_, idx) => idx % 3 === 0);
-  const col2 = posts.filter((_, idx) => idx % 3 === 1);
-  const col3 = posts.filter((_, idx) => idx % 3 === 2);
+  // Distribute items into 4 columns
+  const col1 = posts.filter((_, idx) => idx % 4 === 0);
+  const col2 = posts.filter((_, idx) => idx % 4 === 1);
+  const col3 = posts.filter((_, idx) => idx % 4 === 2);
+  const col4 = posts.filter((_, idx) => idx % 4 === 3);
 
   const columns = [
     { items: getLoopItems(col1), direction: "down", duration: speed },
     { items: getLoopItems(col2), direction: "up", duration: speed * 0.9 },
-    { items: getLoopItems(col3), direction: "down", duration: speed * 1.1 }
+    { items: getLoopItems(col3), direction: "down", duration: speed * 1.1 },
+    { items: getLoopItems(col4), direction: "up", duration: speed * 0.8 }
   ];
 
   return (
@@ -56,12 +58,13 @@ export default function BlogMasonryInfinite({
       <div className="absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-black to-transparent pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-black to-transparent pointer-events-none" />
 
-      <div className="grid h-full grid-cols-1 sm:grid-cols-2 gap-4 md:grid-cols-3 select-none">
+      <div className="grid h-full grid-cols-1 sm:grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 select-none">
         {columns.map((col, colIdx) => {
           // Hide columns on smaller screens to prevent cluttering
           let colClass = "flex";
-          if (colIdx === 1) colClass = "hidden sm:flex"; // Hide 2nd column on extra-small screens
-          if (colIdx === 2) colClass = "hidden md:flex"; // Hide 3rd column on small/mobile screens
+          if (colIdx === 1) colClass = "hidden sm:flex"; // Show from sm up
+          if (colIdx === 2) colClass = "hidden md:flex"; // Show from md up
+          if (colIdx === 3) colClass = "hidden lg:flex"; // Show from lg up
 
           return (
             <div
@@ -79,39 +82,52 @@ export default function BlogMasonryInfinite({
                 }}
               >
                 {/* Scrollable list */}
-                {col.items.map((post, itemIdx) => (
-                  <Link
-                    key={`col-${colIdx}-post-${post.id}-${itemIdx}`}
-                    href={`/blog/${post.slug}`}
-                    className="group relative block overflow-hidden rounded-[20px] border border-white/5 bg-white/[0.01] transition-all duration-300 hover:border-gold/30 hover:scale-[1.01] hover:shadow-lg"
-                  >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/5">
-                      <Image
-                        src={post.coverImage}
-                        alt={post.title}
-                        fill
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-                      <span className="absolute left-4 top-4 rounded-full bg-gold px-2.5 py-0.5 text-micro-cap font-normal uppercase tracking-[0.08em] text-black">
-                        {t(`blog.${post.category.toLowerCase()}`, post.category)}
-                      </span>
-                      <div className="absolute bottom-4 left-4 flex items-center gap-1.5 text-micro font-light text-white/70">
-                        <RiCalendarLine aria-hidden size={12} />
-                        {post.publishedAt}
+                {col.items.map((post, itemIdx) => {
+                  const isGalleryItem = !post.slug;
+                  const CardWrapper = isGalleryItem ? ("div" as any) : Link;
+                  const wrapperProps = isGalleryItem ? {} : { href: `/blog/${post.slug}` };
+
+                  return (
+                    <CardWrapper
+                      key={`col-${colIdx}-post-${post.id}-${itemIdx}`}
+                      {...wrapperProps}
+                      className={`group relative block overflow-hidden rounded-[20px] border border-white/5 bg-white/[0.01] transition-all duration-300 hover:border-gold/30 hover:scale-[1.01] hover:shadow-lg ${isGalleryItem ? "cursor-default" : "cursor-pointer"
+                        }`}
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/5">
+                        <Image
+                          src={post.coverImage}
+                          alt={post.title}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                        {!isGalleryItem && post.category && (
+                          <span className="absolute left-4 top-4 rounded-full bg-gold px-2.5 py-0.5 text-micro-cap font-normal uppercase tracking-[0.08em] text-black">
+                            {t(`blog.${post.category.toLowerCase()}`, post.category)}
+                          </span>
+                        )}
+                        {!isGalleryItem && post.publishedAt && (
+                          <div className="absolute bottom-4 left-4 flex items-center gap-1.5 text-micro font-light text-white/70">
+                            <RiCalendarLine aria-hidden size={12} />
+                            {post.publishedAt}
+                          </div>
+                        )}
                       </div>
-                    </div>
-                    <div className="p-5">
-                      <h4 className="text-heading-sm font-normal leading-snug text-white transition-colors group-hover:text-gold line-clamp-2">
-                        {post.title}
-                      </h4>
-                      <p className="mt-2 text-body-md font-light leading-relaxed text-white/40 line-clamp-2">
-                        {post.excerpt}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
+                      <div className="p-5">
+                        <h4 className={`text-heading-sm font-normal leading-snug text-white transition-colors line-clamp-2 ${isGalleryItem ? "" : "group-hover:text-gold"}`}>
+                          {post.title}
+                        </h4>
+                        {!isGalleryItem && post.excerpt && (
+                          <p className="mt-2 text-body-md font-light leading-relaxed text-white/40 line-clamp-2">
+                            {post.excerpt}
+                          </p>
+                        )}
+                      </div>
+                    </CardWrapper>
+                  );
+                })}
               </div>
             </div>
           );

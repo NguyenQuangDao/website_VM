@@ -736,12 +736,6 @@ export default function DomeGallery({
       pointer-events: all !important;
     }
     
-    .enlarge{
-      width: max-content !important;
-      left: unset !important;
-      object-fit: contain !important;
-    }
-
     @media (max-aspect-ratio: 1/1) {
       .viewer-frame {
         height: auto !important;

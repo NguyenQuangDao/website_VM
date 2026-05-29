@@ -165,7 +165,7 @@
     "hero_desc": "Không gian nội dung cho tin tức, sự kiện, hoạt động cộng đồng và bài viết thương hiệu của VINMOC Group.",
     "hero_btn_contact": "Liên hệ chúng tôi",
     "hero_btn_services": "Khám phá dịch vụ",
-    "hero_stat": "Nhóm nội dung: Tin tức, Sự kiện, Cộng đồng, Giáo dục",
+    "hero_stat": "Tin tức, Sự kiện, Cộng đồng, Giáo dục",
     "featured_label": "Bài viết nổi bật",
     "featured_title": "Bài viết nổi bật về ",
     "featured_title_span": "Ebila AI",
@@ -175,7 +175,9 @@
     "listing_title_span": "từ khóa",
     "listing_desc": "Các bộ lọc tìm kiếm hoạt động bằng trạng thái tại chỗ để mang lại trải nghiệm tra cứu mượt mà.",
     "all": "Tất cả",
-    "search_placeholder": "Tìm bài viết..."
+    "search_placeholder": "Tìm bài viết...",
+    "read_more": "Đọc tiếp",
+    "no_posts": "Không tìm thấy bài viết nào phù hợp với bộ lọc."
   },
   "career": {
     "hero_title": "Đồng hành Kiến tạo Tương lai Tài chính",
@@ -273,42 +275,66 @@
         "title": "Đào tạo Đầu tư",
         "shortDescription": "Kiến thức là sức mạnh",
         "description": "Hệ thống hóa kiến thức đầu tư thành lộ trình học rõ ràng, dễ theo dõi và có thể áp dụng theo từng giai đoạn phát triển.",
-        "benefits": ["Lộ trình từ nền tảng đến nâng cao", "Workshop và coaching thực hành", "Cộng đồng học tập liên tục"],
+        "benefits": [
+          "Lộ trình từ nền tảng đến nâng cao",
+          "Workshop và coaching thực hành",
+          "Cộng đồng học tập liên tục"
+        ],
         "ctaLabel": "Khám phá"
       },
       "investment-consulting": {
         "title": "Tư vấn Đầu tư",
         "shortDescription": "Tư vấn cá nhân hóa",
         "description": "Đồng hành cá nhân hóa để tối ưu chiến lược, quản trị rủi ro và duy trì kỷ luật trong hành trình đầu tư dài hạn.",
-        "benefits": ["Cá nhân hóa theo mục tiêu", "Tối ưu hiệu suất đầu tư", "Quản trị rủi ro dài hạn"],
+        "benefits": [
+          "Cá nhân hóa theo mục tiêu",
+          "Tối ưu hiệu suất đầu tư",
+          "Quản trị rủi ro dài hạn"
+        ],
         "ctaLabel": "Đặt lịch hẹn"
       },
       "investment-coaching": {
         "title": "Huấn luyện Đầu tư",
         "shortDescription": "Tư duy, kỹ năng, công cụ",
         "description": "Các chương trình huấn luyện giúp nhà đầu tư xây dựng tư duy, kỹ năng phân tích và hệ thống hành động nhất quán.",
-        "benefits": ["Mindset đầu tư bền vững", "Kỹ năng phân tích thị trường", "Coaching và sự kiện offline"],
+        "benefits": [
+          "Mindset đầu tư bền vững",
+          "Kỹ năng phân tích thị trường",
+          "Coaching và sự kiện offline"
+        ],
         "ctaLabel": "Tìm hiểu thêm"
       },
       "financial-technology": {
         "title": "Công nghệ Tài chính",
         "shortDescription": "Công cụ hỗ trợ bởi AI",
         "description": "Ứng dụng công nghệ tài chính, AI và dashboard dữ liệu để hỗ trợ nhà đầu tư cập nhật bối cảnh thị trường.",
-        "benefits": ["AI và bản tin tín hiệu", "Dashboard dữ liệu", "Công cụ hỗ trợ phân tích"],
+        "benefits": [
+          "AI và bản tin tín hiệu",
+          "Dashboard dữ liệu",
+          "Công cụ hỗ trợ phân tích"
+        ],
         "ctaLabel": "Khám phá"
       },
       "trading-technology": {
         "title": "Công nghệ Giao dịch",
         "shortDescription": "Công cụ đọc bối cảnh",
         "description": "Các công cụ hỗ trợ theo dõi, phân tích và ra quyết định trong bối cảnh thị trường thay đổi liên tục.",
-        "benefits": ["Cập nhật bối cảnh nhanh", "Hỗ trợ phân tích dữ liệu", "Kết nối với hệ sinh thái Ebila"],
+        "benefits": [
+          "Cập nhật bối cảnh nhanh",
+          "Hỗ trợ phân tích dữ liệu",
+          "Kết nối với hệ sinh thái Ebila"
+        ],
         "ctaLabel": "Tìm hiểu thêm"
       },
       "social-responsibility": {
         "title": "Trách nhiệm Xã hội",
         "shortDescription": "Tạo giá trị cộng đồng",
         "description": "Các hoạt động cộng đồng và trách nhiệm xã hội giúp VINMOC tạo thêm giá trị ngoài phạm vi đào tạo và công nghệ.",
-        "benefits": ["Hoạt động cộng đồng", "Giá trị dài hạn", "Kết nối nhà đầu tư"],
+        "benefits": [
+          "Hoạt động cộng đồng",
+          "Giá trị dài hạn",
+          "Kết nối nhà đầu tư"
+        ],
         "ctaLabel": "Tìm hiểu thêm"
       }
     },
@@ -353,9 +379,18 @@
       }
     ],
     "packages": [
-      { "name": "Basic", "note": "Nền tảng học tập và định hướng ban đầu" },
-      { "name": "Pro", "note": "Huấn luyện, tư vấn và công cụ hỗ trợ sâu hơn" },
-      { "name": "Enterprise / Đối tác", "note": "Giải pháp đồng hành dành cho đội ngũ và tổ chức liên kết" }
+      {
+        "name": "Basic",
+        "note": "Nền tảng học tập và định hướng ban đầu"
+      },
+      {
+        "name": "Pro",
+        "note": "Huấn luyện, tư vấn và công cụ hỗ trợ sâu hơn"
+      },
+      {
+        "name": "Enterprise / Đối tác",
+        "note": "Giải pháp đồng hành dành cho đội ngũ và tổ chức liên kết"
+      }
     ],
     "products": [
       {
@@ -406,17 +441,49 @@
       }
     ],
     "timelineItems": [
-      { "year": "2017", "title": "Thành lập VINMOC", "description": "VINMOC được thành lập với sứ mệnh phổ cập kiến thức và đồng hành cùng nhà đầu tư." },
-      { "year": "2019", "title": "Chương trình Quốc tế", "description": "Mở rộng sang các thị trường quốc tế và triển khai các chương trình toàn cầu." },
-      { "year": "2021", "title": "Ra mắt Công nghệ", "description": "Giới thiệu các sản phẩm công nghệ tài chính và giải pháp đầu tư ứng dụng dữ liệu." },
-      { "year": "2023", "title": "Bứt phá quy mô", "description": "Đạt mốc hỗ trợ hơn 50.000 nhà đầu tư và hoạt động tại hơn 5 quốc gia." },
-      { "year": "2024+", "title": "Tương lai Đầu tư", "description": "Mở rộng hệ sinh thái số và xây dựng hạ tầng tài chính bền vững tương lai." }
+      {
+        "year": "2017",
+        "title": "Thành lập VINMOC",
+        "description": "VINMOC được thành lập với sứ mệnh phổ cập kiến thức và đồng hành cùng nhà đầu tư."
+      },
+      {
+        "year": "2019",
+        "title": "Chương trình Quốc tế",
+        "description": "Mở rộng sang các thị trường quốc tế và triển khai các chương trình toàn cầu."
+      },
+      {
+        "year": "2021",
+        "title": "Ra mắt Công nghệ",
+        "description": "Giới thiệu các sản phẩm công nghệ tài chính và giải pháp đầu tư ứng dụng dữ liệu."
+      },
+      {
+        "year": "2023",
+        "title": "Bứt phá quy mô",
+        "description": "Đạt mốc hỗ trợ hơn 50.000 nhà đầu tư và hoạt động tại hơn 5 quốc gia."
+      },
+      {
+        "year": "2024+",
+        "title": "Tương lai Đầu tư",
+        "description": "Mở rộng hệ sinh thái số và xây dựng hạ tầng tài chính bền vững tương lai."
+      }
     ],
     "values": [
-      { "title": "Chính trực", "description": "Chúng tôi hoạt động minh bạch và duy trì các tiêu chuẩn đạo đức nghề nghiệp cao nhất." },
-      { "title": "Xuất sắc", "description": "Chúng tôi theo đuổi sự hoàn hảo trong mọi hoạt động phục vụ khách hàng và đối tác." },
-      { "title": "Đổi mới", "description": "Chúng tôi liên tục đón nhận công nghệ và ý tưởng mới để tạo ra các giải pháp đột phá." },
-      { "title": "Tác động", "description": "Chúng tôi cam kết tạo ra giá trị tích cực và bền vững lâu dài cho cộng đồng." }
+      {
+        "title": "Chính trực",
+        "description": "Chúng tôi hoạt động minh bạch và duy trì các tiêu chuẩn đạo đức nghề nghiệp cao nhất."
+      },
+      {
+        "title": "Xuất sắc",
+        "description": "Chúng tôi theo đuổi sự hoàn hảo trong mọi hoạt động phục vụ khách hàng và đối tác."
+      },
+      {
+        "title": "Đổi mới",
+        "description": "Chúng tôi liên tục đón nhận công nghệ và ý tưởng mới để tạo ra các giải pháp đột phá."
+      },
+      {
+        "title": "Tác động",
+        "description": "Chúng tôi cam kết tạo ra giá trị tích cực và bền vững lâu dài cho cộng đồng."
+      }
     ],
     "culturePoints": [
       "Tinh thần học tập liên tục",
@@ -471,24 +538,48 @@
         "location": "Việt Nam / Quốc tế",
         "level": "Có kinh nghiệm",
         "description": "Dành cho các chuyên gia có kinh nghiệm nghiên cứu thị trường, đào tạo hoặc đồng hành trực tiếp cùng nhà đầu tư.",
-        "requirements": ["Tư duy hệ thống tốt", "Nền tảng thị trường tài chính sâu sắc", "Khả năng diễn đạt và truyền cảm hứng rõ ràng"],
-        "benefits": ["Tham gia hệ sinh thái giáo dục đầu tư hàng đầu", "Làm việc cùng đội ngũ chuyên gia chất lượng", "Cơ hội phát triển sản phẩm tài chính toàn cầu"]
+        "requirements": [
+          "Tư duy hệ thống tốt",
+          "Nền tảng thị trường tài chính sâu sắc",
+          "Khả năng diễn đạt và truyền cảm hứng rõ ràng"
+        ],
+        "benefits": [
+          "Tham gia hệ sinh thái giáo dục đầu tư hàng đầu",
+          "Làm việc cùng đội ngũ chuyên gia chất lượng",
+          "Cơ hội phát triển sản phẩm tài chính toàn cầu"
+        ]
       },
       "education-program-pool": {
         "title": "Vận hành Chương trình Đào tạo (Talent Pool)",
         "location": "Việt Nam",
         "level": "Trung/Cao cấp",
         "description": "Dành cho nhân sự thiết kế và xây dựng chương trình đào tạo, tổ chức workshop và nâng cao trải nghiệm học viên.",
-        "requirements": ["Kinh nghiệm thực tiễn thiết kế nội dung hoặc vận hành lớp học", "Kỹ năng sắp xếp và biên tập bài viết tốt", "Tư duy lấy người học làm trung tâm"],
-        "benefits": ["Tham gia tổ chức các sự kiện đào tạo lớn", "Đóng góp trực tiếp cho sự phát triển của cộng đồng", "Lộ trình phát triển bền vững cùng VINMOC"]
+        "requirements": [
+          "Kinh nghiệm thực tiễn thiết kế nội dung hoặc vận hành lớp học",
+          "Kỹ năng sắp xếp và biên tập bài viết tốt",
+          "Tư duy lấy người học làm trung tâm"
+        ],
+        "benefits": [
+          "Tham gia tổ chức các sự kiện đào tạo lớn",
+          "Đóng góp trực tiếp cho sự phát triển của cộng đồng",
+          "Lộ trình phát triển bền vững cùng VINMOC"
+        ]
       },
       "fintech-product-pool": {
         "title": "Phát triển Sản phẩm Fintech (Talent Pool)",
         "location": "Từ xa (Remote) / Linh hoạt (Hybrid)",
         "level": "Trung/Cao cấp",
         "description": "Dành cho nhân sự quản trị sản phẩm, dữ liệu hoặc công nghệ yêu thích lĩnh vực tài chính và trí tuệ nhân tạo (AI).",
-        "requirements": ["Tư duy phát triển sản phẩm định hướng dữ liệu", "Quan tâm và am hiểu về AI/Machine Learning", "Khả năng phối hợp liên phòng ban với chuyên gia đầu tư"],
-        "benefits": ["Trực tiếp xây dựng sản phẩm Ebila AI tiên tiến", "Môi trường công nghệ tài chính năng động, đổi mới", "Cơ hội thử nghiệm các giải pháp công nghệ mới nhất"]
+        "requirements": [
+          "Tư duy phát triển sản phẩm định hướng dữ liệu",
+          "Quan tâm và am hiểu về AI/Machine Learning",
+          "Khả năng phối hợp liên phòng ban với chuyên gia đầu tư"
+        ],
+        "benefits": [
+          "Trực tiếp xây dựng sản phẩm Ebila AI tiên tiến",
+          "Môi trường công nghệ tài chính năng động, đổi mới",
+          "Cơ hội thử nghiệm các giải pháp công nghệ mới nhất"
+        ]
       }
     },
     "faqs": [

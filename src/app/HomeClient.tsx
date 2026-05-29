@@ -11,7 +11,7 @@ import TiltedCard from "@/components/shared/TiltedCard";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import { blogPosts, products, services, teamMembers, values, galleryImages, bentoProducts } from "@/lib/site-data";
 // import HomeGalleryHub from "@/components/HomeGalleryHub";
-import DomeGallery from "@/components/react-bits/DomeGallery";
+import BlogMasonryInfinite from "@/components/react-bits/BlogMasonryInfinite";
 import Stack from "@/components/react-bits/Stack";
 import { partners } from "@/lib/site-data";
 import InfiniteMarquee from "@/components/shared/InfiniteMarquee";
@@ -35,7 +35,18 @@ export default function HomePage() {
 
   // Map image formats for various components
   const circularItems = galleryImages.map((img, idx) => ({ image: img.image, text: t(`data.galleryImages.${idx}`, img.text) }));
-  const domeImages = galleryImages.map((img, idx) => ({ src: img.image, alt: t(`data.galleryImages.${idx}`, img.text) }));
+  const galleryPosts = galleryImages.map((img, idx) => ({
+    id: img.id,
+    title: t(`data.galleryImages.${idx}`, img.text),
+    slug: "",
+    excerpt: "",
+    coverImage: img.image,
+    category: "News" as const,
+    tags: [],
+    author: "",
+    publishedAt: "",
+    status: "published" as const
+  }));
 
   const stackCards = galleryImages.map((img, idx) => (
     <div key={img.id} className="relative w-full h-full select-none rounded-2xl overflow-hidden border border-white/10 bg-black">
@@ -150,8 +161,8 @@ export default function HomePage() {
             }
             description={t("home.gallery.description")}
           />
-          <div className="w-full h-[450px] md:h-[550px] relative rounded-[16px] overflow-hidden">
-            <DomeGallery images={domeImages} segments={30} fit={0.45} minRadius={450} grayscale={false} />
+          <div className="mt-12">
+            <BlogMasonryInfinite posts={galleryPosts} speed={35} />
           </div>
         </div>
       </section>

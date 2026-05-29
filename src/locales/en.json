@@ -165,7 +165,7 @@
     "hero_desc": "The content hub for corporate updates, global events, community activities, and branding publications of VINMOC Group.",
     "hero_btn_contact": "Contact Us",
     "hero_btn_services": "Explore Services",
-    "hero_stat": "Categories: News, Events, Community, Education",
+    "hero_stat": "News, Events, Community, Education",
     "featured_label": "Featured article",
     "featured_title": "Featured article about ",
     "featured_title_span": "Ebila AI",
@@ -175,7 +175,9 @@
     "listing_title_span": "keywords",
     "listing_desc": "Filter and search controls work with local state to simulate a dynamic content hub experience.",
     "all": "All",
-    "search_placeholder": "Search articles..."
+    "search_placeholder": "Search articles...",
+    "read_more": "Read More",
+    "no_posts": "No articles found matching search criteria."
   },
   "career": {
     "hero_title": "Co-Creating the Future of Finance",
@@ -273,42 +275,66 @@
         "title": "Investment Education",
         "shortDescription": "Knowledge is power",
         "description": "Systematizing investment knowledge into a clear, easy-to-follow learning path applicable to every stage of investor development.",
-        "benefits": ["Basic to advanced roadmaps", "Practical workshops and coaching", "Continuous learning community"],
+        "benefits": [
+          "Basic to advanced roadmaps",
+          "Practical workshops and coaching",
+          "Continuous learning community"
+        ],
         "ctaLabel": "Explore"
       },
       "investment-consulting": {
         "title": "Investment Consulting",
         "shortDescription": "Personalized advisory",
         "description": "Personalized support to optimize strategy, manage risks, and maintain discipline in the long-term investment journey.",
-        "benefits": ["Goal-tailored customization", "Optimize portfolio performance", "Long-term risk management"],
+        "benefits": [
+          "Goal-tailored customization",
+          "Optimize portfolio performance",
+          "Long-term risk management"
+        ],
         "ctaLabel": "Book a Meeting"
       },
       "investment-coaching": {
         "title": "Investment Coaching",
         "shortDescription": "Mindset, skill, tools",
         "description": "Coaching programs that help investors build the mindset, analytical skills, and consistent action plans.",
-        "benefits": ["Sustainable investing mindset", "Market analysis skills", "Coaching & offline networking"],
+        "benefits": [
+          "Sustainable investing mindset",
+          "Market analysis skills",
+          "Coaching & offline networking"
+        ],
         "ctaLabel": "Learn More"
       },
       "financial-technology": {
         "title": "Financial Technology",
         "shortDescription": "AI-powered tools",
         "description": "Applying financial technology, AI systems, and smart dashboards to support investors in updating market context.",
-        "benefits": ["AI alerts &信号 signals", "Contextual data dashboards", "Analytical support tools"],
+        "benefits": [
+          "AI alerts &信号 signals",
+          "Contextual data dashboards",
+          "Analytical support tools"
+        ],
         "ctaLabel": "Explore"
       },
       "trading-technology": {
         "title": "Trading Technology",
         "shortDescription": "Tools for market context",
         "description": "Tools designed for tracking, analyzing, and decision-making in a continuously shifting market environment.",
-        "benefits": ["Rapid context updates", "Data analysis support", "Integration with Ebila ecosystem"],
+        "benefits": [
+          "Rapid context updates",
+          "Data analysis support",
+          "Integration with Ebila ecosystem"
+        ],
         "ctaLabel": "Learn More"
       },
       "social-responsibility": {
         "title": "Social Responsibility",
         "shortDescription": "Creating community value",
         "description": "Community engagement and social responsibility programs that enable VINMOC to build positive impact beyond technology.",
-        "benefits": ["Community activities", "Long-term social value", "Investor connection networks"],
+        "benefits": [
+          "Community activities",
+          "Long-term social value",
+          "Investor connection networks"
+        ],
         "ctaLabel": "Learn More"
       }
     },
@@ -353,9 +379,18 @@
       }
     ],
     "packages": [
-      { "name": "Basic", "note": "Educational foundations and initial orientation" },
-      { "name": "Pro", "note": "Deep-dive coaching, advisory, and advanced analytics tools" },
-      { "name": "Enterprise / Partner", "note": "Accompanying solutions tailored for corporate groups or partners" }
+      {
+        "name": "Basic",
+        "note": "Educational foundations and initial orientation"
+      },
+      {
+        "name": "Pro",
+        "note": "Deep-dive coaching, advisory, and advanced analytics tools"
+      },
+      {
+        "name": "Enterprise / Partner",
+        "note": "Accompanying solutions tailored for corporate groups or partners"
+      }
     ],
     "products": [
       {
@@ -406,17 +441,49 @@
       }
     ],
     "timelineItems": [
-      { "year": "2017", "title": "VINMOC Founded", "description": "VINMOC was founded with a mission to educate and empower investors." },
-      { "year": "2019", "title": "Global Programs", "description": "Expanded to international markets and launched global programs." },
-      { "year": "2021", "title": "Fintech Launch", "description": "Launched fintech products and investment solutions." },
-      { "year": "2023", "title": "Scale", "description": "Reached 50K+ investors and 5+ countries." },
-      { "year": "2024+", "title": "Future of Investing", "description": "Scaling our ecosystem and building the future of investing." }
+      {
+        "year": "2017",
+        "title": "VINMOC Founded",
+        "description": "VINMOC was founded with a mission to educate and empower investors."
+      },
+      {
+        "year": "2019",
+        "title": "Global Programs",
+        "description": "Expanded to international markets and launched global programs."
+      },
+      {
+        "year": "2021",
+        "title": "Fintech Launch",
+        "description": "Launched fintech products and investment solutions."
+      },
+      {
+        "year": "2023",
+        "title": "Scale",
+        "description": "Reached 50K+ investors and 5+ countries."
+      },
+      {
+        "year": "2024+",
+        "title": "Future of Investing",
+        "description": "Scaling our ecosystem and building the future of investing."
+      }
     ],
     "values": [
-      { "title": "Integrity", "description": "We operate with transparency and uphold the highest standards." },
-      { "title": "Excellence", "description": "We pursue excellence in everything we do for our clients and partners." },
-      { "title": "Innovation", "description": "We embrace technology and new ideas to create better solutions." },
-      { "title": "Impact", "description": "We are committed to creating long-term positive impact." }
+      {
+        "title": "Integrity",
+        "description": "We operate with transparency and uphold the highest standards."
+      },
+      {
+        "title": "Excellence",
+        "description": "We pursue excellence in everything we do for our clients and partners."
+      },
+      {
+        "title": "Innovation",
+        "description": "We embrace technology and new ideas to create better solutions."
+      },
+      {
+        "title": "Impact",
+        "description": "We are committed to creating long-term positive impact."
+      }
     ],
     "culturePoints": [
       "Continuous learning spirit",
@@ -471,24 +538,48 @@
         "location": "Vietnam / International",
         "level": "Experienced",
         "description": "For experts with experience in market research, coaching, or directly accompanying investors.",
-        "requirements": ["Systematic thinking", "Deep financial market foundation", "Clear and inspiring communication skills"],
-        "benefits": ["Join a leading investment education ecosystem", "Work with high-quality specialist team", "Global financial product development opportunities"]
+        "requirements": [
+          "Systematic thinking",
+          "Deep financial market foundation",
+          "Clear and inspiring communication skills"
+        ],
+        "benefits": [
+          "Join a leading investment education ecosystem",
+          "Work with high-quality specialist team",
+          "Global financial product development opportunities"
+        ]
       },
       "education-program-pool": {
         "title": "Education Program Talent Pool",
         "location": "Vietnam",
         "level": "Mid/Senior",
         "description": "For members designing and building training programs, workshops, and student experience.",
-        "requirements": ["Practical content design or program operations experience", "Good editing and organizational skills", "Student-centric mindset"],
-        "benefits": ["Participate in organizing large-scale training events", "Directly contribute to community development", "Long-term growth roadmap with VINMOC"]
+        "requirements": [
+          "Practical content design or program operations experience",
+          "Good editing and organizational skills",
+          "Student-centric mindset"
+        ],
+        "benefits": [
+          "Participate in organizing large-scale training events",
+          "Directly contribute to community development",
+          "Long-term growth roadmap with VINMOC"
+        ]
       },
       "fintech-product-pool": {
         "title": "Fintech Product Talent Pool",
         "location": "Remote / Hybrid",
         "level": "Mid/Senior",
         "description": "For product, data, or engineering members passionate about finance and artificial intelligence (AI).",
-        "requirements": ["Data-driven product development mindset", "Understanding of and interest in AI/Machine Learning", "Cross-functional coordination with investment specialists"],
-        "benefits": ["Directly build the advanced Ebila AI product", "Dynamic, innovative financial technology environment", "Opportunities to test the latest technological solutions"]
+        "requirements": [
+          "Data-driven product development mindset",
+          "Understanding of and interest in AI/Machine Learning",
+          "Cross-functional coordination with investment specialists"
+        ],
+        "benefits": [
+          "Directly build the advanced Ebila AI product",
+          "Dynamic, innovative financial technology environment",
+          "Opportunities to test the latest technological solutions"
+        ]
       }
     },
     "faqs": [
