@@ -66,6 +66,8 @@ export default function Navbar() {
               width={150}
               height={60}
               priority
+              className="w-[150px] object-contain"
+              style={{ height: "auto" }}
             />
           </Link>
 
