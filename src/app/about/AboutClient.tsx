@@ -39,7 +39,7 @@ export default function AboutPage() {
                 {timelineItems.map((item, idx) => (
                   <div key={item.year} className="relative">
                     {/* Node Circle */}
-                    <span className="absolute -left-[30px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-gold bg-black shadow-[0_0_8px_rgba(212,175,55,0.5)]">
+                    <span className="absolute -left-[33px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-gold bg-black shadow-[0_0_8px_rgba(212,175,55,0.5)]">
                       <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                     </span>
                     {/* Year Badge */}
@@ -71,7 +71,7 @@ export default function AboutPage() {
 
                   return (
                     <BorderGlow key={val.title} className="border border-white/5 bg-white/[0.01] rounded-xl p-4 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all flex gap-4 items-start">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gold">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-gold mb-2">
                         <Icon size={20} />
                       </div>
                       <div>
