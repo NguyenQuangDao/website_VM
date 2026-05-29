@@ -94,7 +94,7 @@ export default function PageHero({
         {vantaBackground === "clouds2" && (
           <VantaClouds2
             speed={1.2}
-            className="absolute inset-0 z-0 opacity-80"
+            className="absolute inset-0 z-0 opacity-100"
           />
         )}
         {vantaBackground === "topology" && (

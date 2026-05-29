@@ -20,7 +20,7 @@ export default function VantaClouds2({
   cloudColor = 0x334455,
   lightColor = 0xffffff,
   speed = 1.0,
-  texturePath = "https://www.vantajs.com/gallery/noise.png",
+  texturePath = "/gallery/noise.png",
 }: VantaClouds2Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
