@@ -138,7 +138,7 @@ export default function HomePage() {
       </section>
 
       {/* Corporate Gallery Section */}
-      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/15 relative z-10">
         <div className="section-shell">
           <SectionHeading
             align="center"
@@ -177,7 +177,7 @@ export default function HomePage() {
           <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Scientific connection model (sticky on desktop) */}
             <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
-              <div className="rounded-[24px] border border-white/5 bg-white/[0.01] p-6 backdrop-blur-md shadow-card">
+              <div className="rounded-[24px] border border-white/15 bg-white/[0.01] p-6 backdrop-blur-md shadow-card">
                 <h3 className="text-heading-sm font-normal text-white mb-4">{t("home.services_eco.motto_title")}</h3>
                 <p className="text-body-md font-light text-white/50 leading-relaxed mb-6">
                   {t("home.services_eco.motto_desc")}
@@ -214,7 +214,7 @@ export default function HomePage() {
               </div>
 
               {/* Action Banner */}
-              <div className="rounded-[24px] border border-gold/10 bg-gradient-to-br from-gold/[0.03] to-transparent p-6 relative overflow-hidden group shadow-card">
+              <div className="rounded-[24px] border border-gold/30 bg-gradient-to-br from-gold/[0.03] to-transparent p-6 relative overflow-hidden group shadow-card">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-gold/5 rounded-full blur-xl group-hover:bg-gold/10 transition-colors duration-500" />
                 <h4 className="text-body-md font-normal text-white">{t("home.services_eco.cta_title")}</h4>
                 <p className="text-body-sm font-light text-white/40 mt-2">
@@ -244,7 +244,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {featuredServices.map((service, index) => (
                     <Link href="/services" key={service.id} className="block">
-                      <BorderGlow className="h-full border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
+                      <BorderGlow className="h-full border border-white/15 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
                         <div className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-[20px] p-5 justify-between">
                           {service.image ? (
                             <div className="absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-20">
@@ -290,7 +290,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {bentoProducts.map((item, index) => (
                     <Link aria-label={t(`data.bentoProducts.${index}.title`, item.title)} href={item.href} key={item.title} className="block">
-                      <BorderGlow className="h-full border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
+                      <BorderGlow className="h-full border border-white/15 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
                         <div className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-[20px] p-5 justify-between">
                           {item.image ? (
                             <div className="absolute inset-0 opacity-10 transition-opacity duration-500 group-hover:opacity-20">
@@ -330,7 +330,7 @@ export default function HomePage() {
       </section>
 
       {/* Trust Hub Section */}
-      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/15 relative z-10">
         <div className="section-shell">
           <SectionHeading
             label={t("home.trust_hub.label")}
