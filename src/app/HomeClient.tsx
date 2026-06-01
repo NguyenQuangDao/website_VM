@@ -402,7 +402,7 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
-              <Link className="mt-7 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3" href="/team">
+              <Link className="mt-7 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3" href="/about#team">
                 {t("home.trust_hub.team_btn")}
                 <RiArrowRightLine aria-hidden size={18} />
               </Link>

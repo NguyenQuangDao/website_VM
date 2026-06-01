@@ -28,7 +28,7 @@ export default function Footer() {
       title: t("nav.company", "Company"),
       links: [
         { label: t("nav.about"), href: "/about" },
-        { label: t("nav.team"), href: "/team" },
+        { label: t("nav.team", "Đội ngũ"), href: "/about#team" },
         { label: t("nav.career"), href: "/career" },
         { label: t("nav.contact"), href: "/contact" }
       ]
@@ -45,10 +45,10 @@ export default function Footer() {
     {
       title: t("nav.ecosystem"),
       links: [
-        { label: "Ebila E-learning", href: "/ecosystem" },
-        { label: "Ebila AI", href: "/ecosystem" },
-        { label: t("ecosystem.hero_btn_explore", "Offline Courses"), href: "/ecosystem" },
-        { label: "Signal Newsletter", href: "/ecosystem" }
+        { label: "Ebila E-learning", href: "/services#ecosystem" },
+        { label: "Ebila AI", href: "/services#ecosystem" },
+        { label: t("ecosystem.hero_btn_explore", "Offline Courses"), href: "/services#ecosystem" },
+        { label: "Signal Newsletter", href: "/services#ecosystem" }
       ]
     },
     {

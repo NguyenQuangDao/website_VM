@@ -3,9 +3,7 @@
     "company": "Công ty",
     "home": "Trang chủ",
     "about": "Giới thiệu",
-    "services": "Dịch vụ",
-    "ecosystem": "Hệ sinh thái",
-    "team": "Đội ngũ",
+    "services": "Dịch vụ & Hệ sinh thái",
     "blog": "Tin tức",
     "career": "Tuyển dụng",
     "contact": "Liên hệ",
@@ -461,47 +459,56 @@
     ],
     "timelineItems": [
       {
-        "year": "2017",
+        "year": "2015",
         "title": "Thành lập VINMOC",
-        "description": "VINMOC được thành lập với sứ mệnh phổ cập kiến thức và đồng hành cùng nhà đầu tư."
+        "description": "Thành lập từ năm 2015."
       },
       {
         "year": "2019",
-        "title": "Chương trình Quốc tế",
-        "description": "Mở rộng sang các thị trường quốc tế và triển khai các chương trình toàn cầu."
+        "title": "Ebila ra đời",
+        "description": "Ebila được khai sinh."
       },
       {
         "year": "2021",
-        "title": "Ra mắt Công nghệ",
-        "description": "Giới thiệu các sản phẩm công nghệ tài chính và giải pháp đầu tư ứng dụng dữ liệu."
+        "title": "Chương trình Online",
+        "description": "Tổ chức chương trình Online với 3000 người tham dự."
       },
       {
         "year": "2023",
-        "title": "Bứt phá quy mô",
-        "description": "Đạt mốc hỗ trợ hơn 50.000 nhà đầu tư và hoạt động tại hơn 5 quốc gia."
+        "title": "Nút Bạc Youtube",
+        "description": "Nhận nút Bạc Youtube."
       },
       {
-        "year": "2024+",
-        "title": "Tương lai Đầu tư",
-        "description": "Mở rộng hệ sinh thái số và xây dựng hạ tầng tài chính bền vững tương lai."
+        "year": "2025",
+        "title": "Ebila AI ra đời",
+        "description": "Ebila AI ra đời."
+      },
+      {
+        "year": "2026",
+        "title": "Toàn cầu hoá",
+        "description": "Toàn cầu hoá sản phẩm."
       }
     ],
     "values": [
       {
-        "title": "Chính trực",
-        "description": "Chúng tôi hoạt động minh bạch và duy trì các tiêu chuẩn đạo đức nghề nghiệp cao nhất."
+        "title": "Hợp lực thành công",
+        "description": "Chúng tôi kết nối và cộng hưởng sức mạnh để cùng nhau đạt được thành công bền vững."
       },
       {
-        "title": "Xuất sắc",
-        "description": "Chúng tôi theo đuổi sự hoàn hảo trong mọi hoạt động phục vụ khách hàng và đối tác."
+        "title": "Đối tác tin cậy",
+        "description": "Chúng tôi xây dựng niềm tin dài hạn và sự đồng hành chiến lược cùng đối tác và khách hàng."
       },
       {
-        "title": "Đổi mới",
-        "description": "Chúng tôi liên tục đón nhận công nghệ và ý tưởng mới để tạo ra các giải pháp đột phá."
+        "title": "Vì cộng đồng",
+        "description": "Chúng tôi cam kết tạo ra các giá trị tích cực và đóng góp thiết thực cho cộng đồng."
       },
       {
-        "title": "Tác động",
-        "description": "Chúng tôi cam kết tạo ra giá trị tích cực và bền vững lâu dài cho cộng đồng."
+        "title": "Bền vững",
+        "description": "Chúng tôi ưu tiên các giải pháp dài hạn hơn là lợi ích ngắn hạn."
+      },
+      {
+        "title": "Thịnh vượng",
+        "description": "Chúng tôi đồng hành cùng nhà đầu tư kiến tạo sự thịnh vượng tài chính bền vững."
       }
     ],
     "culturePoints": [
@@ -534,21 +541,37 @@
       }
     },
     "blogPosts": {
-      "ebila-ai-investor-assistant": {
-        "title": "Ebila AI - Trợ thủ đắc lực cho nhà đầu tư",
-        "excerpt": "Khám phá cách trí tuệ nhân tạo Ebila hỗ trợ nhà đầu tư phân tích thị trường và ra quyết định kỷ luật hơn."
+      "ebila-ai-thailand": {
+        "title": "Ebila AI Thái Lan",
+        "excerpt": "Ebila AI mở rộng hoạt động và phục vụ thị trường đầu tư tại Thái Lan."
       },
-      "sustainable-investing": {
-        "title": "Chiến lược đầu tư bền vững trong thời kỳ biến động",
-        "excerpt": "Những nguyên tắc giúp nhà đầu tư giữ vững tâm lý và tối ưu quyết định trong giai đoạn thị trường không ổn định."
+      "ebila-ai-dubai": {
+        "title": "Ebila AI Dubai",
+        "excerpt": "Đồng hành và kết nối các giải pháp công nghệ tài chính Ebila AI tại trung tâm tài chính Dubai."
       },
-      "vinmoc-workshop-hcm": {
-        "title": "VINMOC tổ chức hội thảo đầu tư tại TP.HCM",
-        "excerpt": "Sự kiện quy tụ nhà đầu tư với chủ đề Mindset - Skill - Tools cho hành trình phát triển bền vững."
+      "ironman-conquest": {
+        "title": "Chinh phục giải Ironman",
+        "excerpt": "Tinh thần bền bỉ và ý chí kiên định của đội ngũ VINMOC khi chinh phục thử thách Ironman."
       },
-      "cashching-kids-community": {
-        "title": "Cashching Kids và hoạt động cộng đồng",
-        "excerpt": "Góc nhìn về các hoạt động cộng đồng, giáo dục tài chính và trách nhiệm xã hội trong hệ sinh thái VINMOC."
+      "running-marathons": {
+        "title": "Các giải chạy bộ Tiền Phong, Long Biên",
+        "excerpt": "VINMOC đồng hành cùng các hoạt động rèn luyện thể chất thông qua các giải chạy Tiền Phong Marathon và Long Biên Marathon."
+      },
+      "maximize-profits-event": {
+        "title": "Sự kiện Tối đa hoá lợi nhuận",
+        "excerpt": "Hội thảo chuyên sâu giúp nhà đầu tư thiết lập chiến lược tối ưu và kỷ luật trong quản lý danh mục tài sản."
+      },
+      "cashching-kids": {
+        "title": "Cashching Kids",
+        "excerpt": "Chương trình giáo dục tư duy tài chính sớm dành cho thế hệ tương lai."
+      },
+      "charity-programs": {
+        "title": "Các chương trình từ thiện",
+        "excerpt": "Lan tỏa yêu thương và chia sẻ trách nhiệm xã hội cùng các hoạt động thiện nguyện thiết thực của VINMOC."
+      },
+      "mountain-climbing": {
+        "title": "Các chương trình leo núi: Fansipan, Nhìu Cồ San, Putaleng",
+        "excerpt": "Vượt qua giới hạn bản thân, rèn luyện bản lĩnh tại các đỉnh núi Fansipan, Nhìu Cồ San, Putaleng cùng đội ngũ."
       }
     },
     "jobs": {

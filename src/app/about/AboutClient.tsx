@@ -1,30 +1,73 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   RiShieldLine,
-  RiTrophyLine,
-  RiLightbulbLine,
-  RiGlobalLine,
-  RiLinkedinBoxFill
+  RiLinkedinBoxFill,
+  RiTeamLine,
+  RiShieldCheckLine,
+  RiCommunityLine,
+  RiSeedlingLine,
+  RiCoinsLine,
+  RiArrowRightLine
 } from "react-icons/ri";
 import GlobalCTA from "@/components/GlobalCTA";
 import BorderGlow from "@/components/react-bits/BorderGlow";
 import { teamMembers, timelineItems, values } from "@/lib/site-data";
 import SectionHeading from "@/components/shared/SectionHeading";
-import AboutGalleryHub from "@/components/AboutGalleryHub";
+import PageHero from "@/components/shared/PageHero";
+import TeamGrid from "@/components/shared/TeamGrid";
 import { useTranslation } from "react-i18next";
 
 export default function AboutPage() {
   const { t } = useTranslation();
 
+  const valueIcons = [
+    RiTeamLine,        // Together to success
+    RiShieldCheckLine, // Partnership
+    RiCommunityLine,   // Community
+    RiSeedlingLine,    // Sustainability
+    RiCoinsLine        // Prosperity
+  ];
+
   return (
     <>
-      <div className="min-h-screen bg-black pt-28 pb-12 text-white relative z-10">
-        <main className="section-shell">
+      <PageHero
+        title={t("about.journey_title1") + " " + t("about.journey_title2")}
+        description={t("hero.description")}
+        primaryLabel={t("team.hero_btn_contact")}
+        primaryHref="/contact"
+        secondaryLabel={t("team.hero_btn_join")}
+        secondaryHref="/career"
+        image="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80"
+        stat={{ value: "2015", label: t("about.stats.industry_val") }}
+        vantaBackground="clouds"
+      />
 
-          {/* Main 3-Column Layout matching Mockup #3 */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mt-4 items-start">
+      {/* Corporate Stats strip */}
+      <section className="bg-black py-12 border-b border-white/5 relative z-10">
+        <div className="section-shell">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {[
+              { label: t("about.stats.trusted_by"), value: t("about.stats.investors_val") },
+              { label: t("about.stats.operating_in"), value: t("about.stats.countries_val") },
+              { label: t("about.stats.delivered"), value: t("about.stats.events_val") },
+              { label: t("about.stats.industry"), value: t("about.stats.industry_val") }
+            ].map((stat) => (
+              <div key={stat.label} className="flex flex-col items-center">
+                <span className="text-micro font-light uppercase tracking-wider text-white/40">{stat.label}</span>
+                <span className="text-heading-lg font-normal text-gold mt-2 leading-none">{stat.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="bg-black py-20 lg:py-28 text-white relative z-10">
+        <main className="section-shell">
+          {/* Main 2-Column Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
             {/* Column 1: Our Journey */}
             <div className="flex flex-col">
@@ -64,14 +107,11 @@ export default function AboutPage() {
               {/* Values Card Stack */}
               <div className="space-y-4 mt-8">
                 {values.map((val, idx) => {
-                  let Icon = RiShieldLine;
-                  if (val.title === "Excellence") Icon = RiTrophyLine;
-                  if (val.title === "Innovation") Icon = RiLightbulbLine;
-                  if (val.title === "Impact") Icon = RiGlobalLine;
+                  const Icon = valueIcons[idx] || RiShieldLine;
 
                   return (
-                    <BorderGlow key={val.title} className="border border-white/5 bg-white/[0.01] rounded-xl p-4 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all flex gap-4 items-start">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-gold mb-2">
+                    <BorderGlow key={val.title} className="border border-white/5 bg-white/[0.01] rounded-xl p-5 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all flex gap-4 items-start">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-gold">
                         <Icon size={20} />
                       </div>
                       <div>
@@ -86,66 +126,50 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Column 3: Leadership Team */}
-            <div className="flex flex-col">
-              <div>
-                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{t("about.team_label")}</p>
-                <h2 className="mt-2 text-display-lg font-light text-white leading-tight">{t("about.team_title1")}</h2>
-                <h2 className="text-display-lg font-light text-white leading-tight">{t("about.team_title2")}</h2>
-              </div>
-
-              {/* Leadership Profiles Grid */}
-              <div className="grid grid-cols-2 gap-4 mt-8">
-                {teamMembers.map((member) => (
-                  <BorderGlow key={member.id} className="border border-white/5 bg-white/[0.01] rounded-xl p-3 shadow-card flex flex-col justify-between h-full hover:border-gold/20 transition-all">
-                    <div className="flex flex-col gap-3">
-                      <div className="relative aspect-square overflow-hidden rounded-lg bg-white/5">
-                        <Image
-                          src={member.avatar}
-                          alt={member.name}
-                          fill
-                          sizes="150px"
-                          className="object-cover hover:grayscale-0 transition-all duration-300"
-                        />
-                      </div>
-                      <div>
-                        <h3 className="text-body-md font-normal text-white leading-tight">{member.name}</h3>
-                        <p className="text-micro font-light text-white/40 mt-1">
-                          {t(`data.teamMembers.${member.id}.role`, member.role)}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mt-3 flex items-center justify-between border-t border-white/5 pt-2">
-                      <a href={member.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="text-white/30 hover:text-gold transition-colors">
-                        <RiLinkedinBoxFill size={18} color="#0C5EA2" />
-                      </a>
-                    </div>
-                  </BorderGlow>
-                ))}
-              </div>
-
-              {/* Corporate Stats strip */}
-              <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/5 pt-6">
-                {[
-                  { label: t("about.stats.trusted_by"), value: t("about.stats.investors_val") },
-                  { label: t("about.stats.operating_in"), value: t("about.stats.countries_val") },
-                  { label: t("about.stats.delivered"), value: t("about.stats.events_val") },
-                  { label: t("about.stats.industry"), value: t("about.stats.industry_val") }
-                ].map((stat) => (
-                  <div key={stat.label} className="flex flex-col">
-                    <span className="text-micro font-light uppercase tracking-wider text-white/40">{stat.label}</span>
-                    <span className="text-heading-sm font-normal text-gold mt-1 leading-none">{stat.value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
           </div>
         </main>
       </div>
+
+      {/* Leadership Section */}
+      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10" id="team">
+        <div className="section-shell">
+          <SectionHeading
+            label={t("team.members_label")}
+            title={
+              <>
+                {t("team.members_title")}<span className="gradient-text">{t("team.members_title_span")}</span>
+              </>
+            }
+            description={t("team.members_desc")}
+          />
+          <div className="mt-12">
+            <TeamGrid members={teamMembers} />
+          </div>
+        </div>
+      </section>
+
+      {/* Join Team Section */}
+      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10">
+        <div className="section-shell grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <SectionHeading
+            align="left"
+            inverse
+            label={t("team.culture_label")}
+            title={
+              <>
+                {t("team.culture_title")}<span className="gradient-text">{t("team.culture_title_span")}</span>
+              </>
+            }
+            description={t("team.culture_desc")}
+          />
+          <Link className="btn-gold inline-flex h-12 items-center justify-center gap-2 px-7 text-button-sm font-normal" href="/career">
+            {t("team.hero_btn_join")}
+            <RiArrowRightLine aria-hidden size={18} />
+          </Link>
+        </div>
+      </section>
 
       <GlobalCTA />
     </>
   );
 }
-

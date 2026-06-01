@@ -90,8 +90,6 @@ export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Ecosystem", href: "/ecosystem" },
-  { label: "Team", href: "/team" },
   { label: "Blog", href: "/blog" },
   { label: "Career", href: "/career" },
   { label: "Contact", href: "/contact" }
@@ -121,7 +119,7 @@ export const services: Service[] = [
     title: "Investment Consulting",
     slug: "investment-consulting",
     shortDescription: "Personalized advisory",
-    description: "Đồng hành cá nhân hóa để tối ưu chiến lược, quản trị rủi ro và duy trì kỷ luật trong hành trình đầu tư dài hạn.",
+    description: "Tối đa hoá hiệu suất đầu tư cá nhân hoá cho từng khách hàng.",
     benefits: ["Cá nhân hóa theo mục tiêu", "Tối ưu hiệu suất đầu tư", "Quản trị rủi ro dài hạn"],
     image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=1200&q=80",
     ctaLabel: "Book a Meeting",
@@ -132,7 +130,7 @@ export const services: Service[] = [
     title: "Investment Coaching",
     slug: "investment-coaching",
     shortDescription: "Mindset, skill, tools",
-    description: "Các chương trình huấn luyện giúp nhà đầu tư xây dựng tư duy, kỹ năng phân tích và hệ thống hành động nhất quán.",
+    description: "Các chương trình chia sẻ, huấn luyện nhằm nâng cao kỹ năng phân tích cho nhà đầu tư.",
     benefits: ["Mindset đầu tư bền vững", "Kỹ năng phân tích thị trường", "Coaching và sự kiện offline"],
     image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80",
     ctaLabel: "Learn more",
@@ -143,11 +141,11 @@ export const services: Service[] = [
     title: "Financial Technology",
     slug: "financial-technology",
     shortDescription: "AI-powered tools",
-    description: "Ứng dụng công nghệ tài chính, AI và dashboard dữ liệu để hỗ trợ nhà đầu tư cập nhật bối cảnh thị trường.",
+    description: "Công cụ hỗ trợ đắc lực cho nhà đầu tư cá nhân và doanh nghiệp.",
     benefits: ["AI và bản tin tín hiệu", "Dashboard dữ liệu", "Công cụ hỗ trợ phân tích"],
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
     ctaLabel: "Explore",
-    ctaHref: "/ecosystem"
+    ctaHref: "/services"
   },
   {
     id: "trading-technology",
@@ -209,11 +207,12 @@ export const products: Product[] = [
 ];
 
 export const timelineItems: TimelineItem[] = [
-  { year: "2017", title: "VINMOC Founded", description: "VINMOC was founded with a mission to educate and empower investors." },
-  { year: "2019", title: "Global Programs", description: "Expanded to international markets and launched global programs." },
-  { year: "2021", title: "Fintech Launch", description: "Launched fintech products and investment solutions." },
-  { year: "2023", title: "Scale", description: "Reached 50K+ investors and 5+ countries." },
-  { year: "2024+", title: "Future of Investing", description: "Scaling our ecosystem and building the future of investing." }
+  { year: "2015", title: "VINMOC Founded", description: "Thành lập từ năm 2015" },
+  { year: "2019", title: "Ebila Born", description: "Ebila được khai sinh" },
+  { year: "2021", title: "Online Programs", description: "Tổ chức chương trình Online với 3000 người tham dự" },
+  { year: "2023", title: "Youtube Silver", description: "nhận nút Bạc Youtube" },
+  { year: "2025", title: "Ebila AI", description: "Ebila AI ra đời" },
+  { year: "2026", title: "Globalizing", description: "Toàn cầu hoá sản phẩm" }
 ];
 
 export type ValueItem = {
@@ -222,10 +221,11 @@ export type ValueItem = {
 };
 
 export const values: ValueItem[] = [
-  { title: "Integrity", description: "We operate with transparency and uphold the highest standards." },
-  { title: "Excellence", description: "We pursue excellence in everything we do for our clients and partners." },
-  { title: "Innovation", description: "We embrace technology and new ideas to create better solutions." },
-  { title: "Impact", description: "We are committed to creating long-term positive impact." }
+  { title: "Together to success", description: "We collaborate and unite our strengths to achieve sustainable success together." },
+  { title: "Partnership", description: "We build long-term trust and synergy with our partners and clients." },
+  { title: "Community", description: "We are committed to creating positive value and giving back to the community." },
+  { title: "Sustainability", description: "We prioritize long-term, sustainable solutions over short-term gains." },
+  { title: "Prosperity", description: "We empower investors to achieve lasting wealth and financial prosperity." }
 ];
 
 
@@ -282,51 +282,99 @@ export const teamMembers: TeamMember[] = [
 
 export const blogPosts: BlogPost[] = [
   {
-    id: "ebila-ai-investor-assistant",
-    title: "Ebila AI - Trợ thủ đắc lực cho nhà đầu tư",
-    slug: "ebila-ai-tro-thu-dau-tu",
-    excerpt: "Khám phá cách trí tuệ nhân tạo Ebila hỗ trợ nhà đầu tư phân tích thị trường và ra quyết định kỷ luật hơn.",
-    coverImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80",
-    category: "Education",
-    tags: ["Ebila AI", "Technology"],
-    author: "VINMOC Group",
-    publishedAt: "2024-03-15",
-    status: "published"
-  },
-  {
-    id: "sustainable-investing",
-    title: "Chiến lược đầu tư bền vững trong thời kỳ biến động",
-    slug: "chien-luoc-dau-tu-ben-vung",
-    excerpt: "Những nguyên tắc giúp nhà đầu tư giữ vững tâm lý và tối ưu quyết định trong giai đoạn thị trường không ổn định.",
-    coverImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",
-    category: "News",
-    tags: ["Investment", "Mindset"],
-    author: "VINMOC Group",
-    publishedAt: "2024-03-10",
-    status: "published"
-  },
-  {
-    id: "vinmoc-workshop-hcm",
-    title: "VINMOC tổ chức hội thảo đầu tư tại TP.HCM",
-    slug: "vinmoc-hoi-thao-dau-tu-tphcm",
-    excerpt: "Sự kiện quy tụ nhà đầu tư với chủ đề Mindset - Skill - Tools cho hành trình phát triển bền vững.",
+    id: "ebila-ai-thailand",
+    title: "Ebila AI Thái Lan",
+    slug: "ebila-ai-thai-lan",
+    excerpt: "Ebila AI mở rộng hoạt động và phục vụ thị trường đầu tư tại Thái Lan.",
     coverImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80",
     category: "Events",
-    tags: ["Workshop", "Community"],
+    tags: ["Ebila AI", "Thái Lan"],
     author: "VINMOC Group",
-    publishedAt: "2024-03-05",
+    publishedAt: "2025-05-10",
     status: "published"
   },
   {
-    id: "cashching-kids-community",
-    title: "Cashching Kids và hoạt động cộng đồng",
-    slug: "cashching-kids-community",
-    excerpt: "Góc nhìn về các hoạt động cộng đồng, giáo dục tài chính và trách nhiệm xã hội trong hệ sinh thái VINMOC.",
-    coverImage: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&q=80",
+    id: "ebila-ai-dubai",
+    title: "Ebila AI Dubai",
+    slug: "ebila-ai-dubai",
+    excerpt: "Đồng hành và kết nối các giải pháp công nghệ tài chính Ebila AI tại trung tâm tài chính Dubai.",
+    coverImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80",
+    category: "Events",
+    tags: ["Ebila AI", "Dubai"],
+    author: "VINMOC Group",
+    publishedAt: "2025-04-12",
+    status: "published"
+  },
+  {
+    id: "ironman-conquest",
+    title: "Chinh phục giải Ironman",
+    slug: "chinh-phuc-giai-ironman",
+    excerpt: "Tinh thần bền bỉ và ý chí kiên định của đội ngũ VINMOC khi chinh phục thử thách Ironman.",
+    coverImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80",
     category: "Community",
-    tags: ["Community", "Education"],
+    tags: ["Ironman", "Thể thao"],
+    author: "VINMOC Group",
+    publishedAt: "2024-09-15",
+    status: "published"
+  },
+  {
+    id: "running-marathons",
+    title: "Các giải chạy bộ Tiền Phong, Long Biên",
+    slug: "cac-giai-chay-bo-tien-phong-long-bien",
+    excerpt: "VINMOC đồng hành cùng các hoạt động rèn luyện thể chất thông qua các giải chạy Tiền Phong Marathon và Long Biên Marathon.",
+    coverImage: "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?w=800&q=80",
+    category: "Community",
+    tags: ["Chạy bộ", "Cộng đồng"],
+    author: "VINMOC Group",
+    publishedAt: "2024-10-20",
+    status: "published"
+  },
+  {
+    id: "maximize-profits-event",
+    title: "Sự kiện Tối đa hoá lợi nhuận",
+    slug: "su-kien-toi-da-hoa-loi-nhuan",
+    excerpt: "Hội thảo chuyên sâu giúp nhà đầu tư thiết lập chiến lược tối ưu và kỷ luật trong quản lý danh mục tài sản.",
+    coverImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",
+    category: "Education",
+    tags: ["Hội thảo", "Tài chính"],
+    author: "VINMOC Group",
+    publishedAt: "2024-11-05",
+    status: "published"
+  },
+  {
+    id: "cashching-kids",
+    title: "Cashching Kids",
+    slug: "cashching-kids",
+    excerpt: "Chương trình giáo dục tư duy tài chính sớm dành cho thế hệ tương lai.",
+    coverImage: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&q=80",
+    category: "Education",
+    tags: ["Giáo dục", "Trẻ em"],
     author: "VINMOC Group",
     publishedAt: "2024-02-22",
+    status: "published"
+  },
+  {
+    id: "charity-programs",
+    title: "Các chương trình từ thiện",
+    slug: "cac-chuong-trinh-tu-thien",
+    excerpt: "Lan tỏa yêu thương và chia sẻ trách nhiệm xã hội cùng các hoạt động thiện nguyện thiết thực của VINMOC.",
+    coverImage: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80",
+    category: "Community",
+    tags: ["Từ thiện", "Cộng đồng"],
+    author: "VINMOC Group",
+    publishedAt: "2024-12-25",
+    status: "published"
+  },
+  {
+    id: "mountain-climbing",
+    title: "Các chương trình leo núi: Fansipan, Nhìu Cồ San, Putaleng",
+    slug: "cac-chuong-trinh-leo-nui",
+    excerpt: "Vượt qua giới hạn bản thân, rèn luyện bản lĩnh tại các đỉnh núi Fansipan, Nhìu Cồ San, Putaleng cùng đội ngũ.",
+    coverImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+    category: "Community",
+    tags: ["Leo núi", "Team Building"],
+    author: "VINMOC Group",
+    publishedAt: "2025-01-10",
     status: "published"
   }
 ];
@@ -492,4 +540,4 @@ export const bentoProducts = [
   }
 ];
 
-export const partners = ["CME Group", "HKEX", "SGX Group", "Refinitiv", "Nasdaq", "Morningstar"];
+export const partners = ["Fxpro", "Keap", "Amazone", "Ebila", "Cashching"];

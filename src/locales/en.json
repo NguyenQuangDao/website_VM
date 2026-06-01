@@ -3,9 +3,7 @@
     "company": "Company",
     "home": "Home",
     "about": "About",
-    "services": "Services",
-    "ecosystem": "Ecosystem",
-    "team": "Team",
+    "services": "Services & Ecosystem",
     "blog": "Blog",
     "career": "Career",
     "contact": "Contact",
@@ -461,47 +459,56 @@
     ],
     "timelineItems": [
       {
-        "year": "2017",
+        "year": "2015",
         "title": "VINMOC Founded",
-        "description": "VINMOC was founded with a mission to educate and empower investors."
+        "description": "Founded in 2015."
       },
       {
         "year": "2019",
-        "title": "Global Programs",
-        "description": "Expanded to international markets and launched global programs."
+        "title": "Ebila Born",
+        "description": "Ebila was born."
       },
       {
         "year": "2021",
-        "title": "Fintech Launch",
-        "description": "Launched fintech products and investment solutions."
+        "title": "Online Programs",
+        "description": "Organized Online programs with 3000 participants."
       },
       {
         "year": "2023",
-        "title": "Scale",
-        "description": "Reached 50K+ investors and 5+ countries."
+        "title": "Youtube Silver Button",
+        "description": "Received Youtube Silver Button."
       },
       {
-        "year": "2024+",
-        "title": "Future of Investing",
-        "description": "Scaling our ecosystem and building the future of investing."
+        "year": "2025",
+        "title": "Ebila AI Launch",
+        "description": "Ebila AI was born."
+      },
+      {
+        "year": "2026",
+        "title": "Globalizing",
+        "description": "Globalizing products."
       }
     ],
     "values": [
       {
-        "title": "Integrity",
-        "description": "We operate with transparency and uphold the highest standards."
+        "title": "Together to success",
+        "description": "We collaborate and unite our strengths to achieve sustainable success together."
       },
       {
-        "title": "Excellence",
-        "description": "We pursue excellence in everything we do for our clients and partners."
+        "title": "Partnership",
+        "description": "We build long-term trust and synergy with our partners and clients."
       },
       {
-        "title": "Innovation",
-        "description": "We embrace technology and new ideas to create better solutions."
+        "title": "Community",
+        "description": "We are committed to creating positive value and giving back to the community."
       },
       {
-        "title": "Impact",
-        "description": "We are committed to creating long-term positive impact."
+        "title": "Sustainability",
+        "description": "We prioritize long-term, sustainable solutions over short-term gains."
+      },
+      {
+        "title": "Prosperity",
+        "description": "We empower investors to achieve lasting wealth and financial prosperity."
       }
     ],
     "culturePoints": [
@@ -534,21 +541,37 @@
       }
     },
     "blogPosts": {
-      "ebila-ai-investor-assistant": {
-        "title": "Ebila AI - Power Assistant for Investors",
-        "excerpt": "Discover how Ebila AI assists investors in analyzing the market and making disciplined decisions."
+      "ebila-ai-thailand": {
+        "title": "Ebila AI Thailand",
+        "excerpt": "Ebila AI expands its presence and serves the investment market in Thailand."
       },
-      "sustainable-investing": {
-        "title": "Sustainable Investing Strategy in Volatile Times",
-        "excerpt": "Principles to help investors maintain psychology and optimize decisions during market uncertainty."
+      "ebila-ai-dubai": {
+        "title": "Ebila AI Dubai",
+        "excerpt": "Accompanying and connecting Ebila AI financial technology solutions in the Dubai financial hub."
       },
-      "vinmoc-workshop-hcm": {
-        "title": "VINMOC Organized Investment Workshop in HCMC",
-        "excerpt": "Event gathered investors with Mindset - Skill - Tools theme for sustainable development journey."
+      "ironman-conquest": {
+        "title": "Ironman Conquest",
+        "excerpt": "The relentless spirit and steadfast determination of the VINMOC team when conquering the Ironman challenge."
       },
-      "cashching-kids-community": {
-        "title": "Cashching Kids and Community Operations",
-        "excerpt": "Perspectives on community activities, financial education, and social responsibility in VINMOC ecosystem."
+      "running-marathons": {
+        "title": "Tien Phong and Long Bien Marathons",
+        "excerpt": "VINMOC accompanies physical training activities through the Tien Phong Marathon and Long Bien Marathon."
+      },
+      "maximize-profits-event": {
+        "title": "Maximizing Profits Event",
+        "excerpt": "In-depth workshop helping investors set optimal strategies and discipline in asset portfolio management."
+      },
+      "cashching-kids": {
+        "title": "Cashching Kids",
+        "excerpt": "Early financial mindset education program designed for the future generation."
+      },
+      "charity-programs": {
+        "title": "Charity Programs",
+        "excerpt": "Spreading love and sharing social responsibility with practical volunteer activities of VINMOC."
+      },
+      "mountain-climbing": {
+        "title": "Mountain Climbing: Fansipan, Nhiu Co San, Putaleng",
+        "excerpt": "Overcoming personal limits, training courage at the peaks of Fansipan, Nhiu Co San, and Putaleng with the team."
       }
     },
     "jobs": {
