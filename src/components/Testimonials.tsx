@@ -25,7 +25,7 @@ export default function Testimonials() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-fixed bg-no-repeat"
         style={{
-          backgroundImage: `url(https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1920&q=80)`,
+          backgroundImage: `url(/images/media/image77.png)`,
           filter: "brightness(0.25)"
         }}
       />

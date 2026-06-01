@@ -20,7 +20,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 21.0285,
     lng: 105.8542,
-    src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image89.png",
     label: "Vietnam",
     size: 2.2,
     key: "vietnam",
@@ -32,7 +32,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 1.3521,
     lng: 103.8198,
-    src: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image90.png",
     label: "Singapore",
     size: 1.8,
     key: "singapore",
@@ -44,7 +44,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 37.5665,
     lng: 126.978,
-    src: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image91.png",
     label: "South Korea",
     size: 1.5,
     key: "korea",
@@ -56,7 +56,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 35.6762,
     lng: 139.6503,
-    src: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image92.png",
     label: "Japan",
     size: 1.5,
     key: "japan",
@@ -68,7 +68,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 52.52,
     lng: 13.405,
-    src: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image93.png",
     label: "Germany",
     size: 1.5,
     key: "germany",
@@ -80,7 +80,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 40.7128,
     lng: -74.006,
-    src: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image94.png",
     label: "USA",
     size: 1.6,
     key: "usa",
@@ -92,7 +92,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: -33.8688,
     lng: 151.2093,
-    src: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image95.png",
     label: "Australia",
     size: 1.5,
     key: "australia",
@@ -104,7 +104,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 16.5,
     lng: 112.0,
-    src: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image96.png",
     label: "Hoàng Sa (Vietnam)",
     size: 1.0,
     key: "hoang_sa",
@@ -116,7 +116,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 9.25,
     lng: 114.41,
-    src: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=100&auto=format&fit=crop&q=60",
+    src: "/images/media/image97.png",
     label: "Trường Sa (Vietnam)",
     size: 1.0,
     key: "truong_sa",

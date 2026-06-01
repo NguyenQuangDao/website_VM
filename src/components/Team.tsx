@@ -6,10 +6,10 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { RiFacebookLine, RiGlobalLine, RiLinkedinLine } from "react-icons/ri";
 
 const teamMembers = [
-  { name: "Leadership Team", role: "Chiến lược & định hướng", skills: ["Vision", "Growth"], color: "#ffb606", image: "https://images.unsplash.com/photo-1556157382-97eda2d62296?w=300&q=80" },
-  { name: "Investment Experts", role: "Chuyên gia đầu tư", skills: ["Research", "Risk"], color: "#00C9A7", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" },
-  { name: "Education Team", role: "Đào tạo & coaching", skills: ["Workshop", "Mentoring"], color: "#847AFF", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" },
-  { name: "Technology Team", role: "Fintech & AI", skills: ["Ebila AI", "Data"], color: "#FF6B6B", image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=300&q=80" }
+  { name: "Leadership Team", role: "Chiến lược & định hướng", skills: ["Vision", "Growth"], color: "#ffb606", image: "/images/media/image98.png" },
+  { name: "Investment Experts", role: "Chuyên gia đầu tư", skills: ["Research", "Risk"], color: "#00C9A7", image: "/images/media/image99.png" },
+  { name: "Education Team", role: "Đào tạo & coaching", skills: ["Workshop", "Mentoring"], color: "#847AFF", image: "/images/media/image100.png" },
+  { name: "Technology Team", role: "Fintech & AI", skills: ["Ebila AI", "Data"], color: "#FF6B6B", image: "/images/media/image101.png" }
 ];
 
 const socialLinks = [

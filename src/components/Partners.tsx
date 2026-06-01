@@ -4,11 +4,11 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 const partners = [
-  { name: "FxPro", image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=200&q=80" },
-  { name: "Keap", image: "https://images.unsplash.com/photo-1553729459-afe8f2e9b10b?w=200&q=80" },
-  { name: "Amazon", image: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=200&q=80" },
-  { name: "Ebila", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=200&q=80" },
-  { name: "Cashching", image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=200&q=80" }
+  { name: "FxPro", image: "/images/media/image78.png" },
+  { name: "Keap", image: "/images/media/image79.png" },
+  { name: "Amazon", image: "/images/media/image80.png" },
+  { name: "Ebila", image: "/images/media/image81.png" },
+  { name: "Cashching", image: "/images/media/image82.png" }
 ];
 
 const containerVariants = {

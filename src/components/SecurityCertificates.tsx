@@ -10,28 +10,28 @@ const trustBadges = [
     desc: "Ưu tiên kết nối an toàn, bảo vệ dữ liệu form và trải nghiệm truy cập ổn định.",
     icon: RiLockPasswordLine,
     color: "#6C63FF",
-    image: "https://images.unsplash.com/photo-1563986768609-322da13575f2?w=400&q=80"
+    image: "/images/media/image63.png"
   },
   {
     title: "Minh bạch dữ liệu",
     desc: "Cam kết xử lý thông tin liên hệ, ứng tuyển và hợp tác theo mục đích rõ ràng.",
     icon: RiFileShield2Line,
     color: "#00C9A7",
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&q=80"
+    image: "/images/media/image64.png"
   },
   {
     title: "Chứng nhận đối tác",
     desc: "Khu vực dành cho logo, chứng chỉ và các xác nhận hợp tác khi có dữ liệu thật.",
     icon: RiVerifiedBadgeLine,
     color: "#FFB800",
-    image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&q=80"
+    image: "/images/media/image65.png"
   },
   {
     title: "Trust hub",
     desc: "Tổng hợp thành tựu, đối tác, testimonial, báo chí và giải thưởng của VINMOC.",
     icon: RiShieldCheckLine,
     color: "#FF6B6B",
-    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=400&q=80"
+    image: "/images/media/image66.png"
   }
 ];
 

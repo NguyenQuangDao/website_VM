@@ -54,7 +54,7 @@ export default function Hero() {
         >
           <motion.div variants={itemVariants}>
             <Image
-              src="/logo/Logo_tren_nen_den.png"
+              src="/images/logo/Logo_tren_nen_den.png"
               alt="VINMOC Logo"
               width={550}
               height={200}

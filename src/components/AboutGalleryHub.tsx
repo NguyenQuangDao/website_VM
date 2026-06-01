@@ -14,56 +14,56 @@ const ScrollStackItem = dynamic(() => import("@/components/react-bits/ScrollStac
 const galleryImages = [
   {
     id: "g1",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
+    image: "/images/media/image39.png",
     text: "Hội thảo Công nghệ Tài chính VINMOC Toàn cầu",
     height: 600,
     url: "#"
   },
   {
     id: "g2",
-    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80",
+    image: "/images/media/image40.png",
     text: "Không gian làm việc sáng tạo VINMOC Lab",
     height: 800,
     url: "#"
   },
   {
     id: "g3",
-    image: "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?w=800&q=80",
+    image: "/images/media/image41.png",
     text: "Phiên thảo luận nhóm Phân tích dữ liệu & AI",
     height: 700,
     url: "#"
   },
   {
     id: "g4",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80",
+    image: "/images/media/image42.png",
     text: "Lễ ký kết Hợp tác chiến lược quốc tế",
     height: 900,
     url: "#"
   },
   {
     id: "g5",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+    image: "/images/media/image43.png",
     text: "Core Team VINMOC đồng hành phát triển",
     height: 600,
     url: "#"
   },
   {
     id: "g6",
-    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80",
+    image: "/images/media/image44.png",
     text: "Hợp tác phát triển ứng dụng Ebila AI",
     height: 750,
     url: "#"
   },
   {
     id: "g7",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80",
+    image: "/images/media/image45.png",
     text: "Lớp đào tạo thực chiến VINMOC Academy",
     height: 650,
     url: "#"
   },
   {
     id: "g8",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+    image: "/images/media/image46.png",
     text: "Hội thảo chia sẻ tư duy đầu tư thực chiến",
     height: 850,
     url: "#"

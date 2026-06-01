@@ -15,7 +15,7 @@ const bentoProducts = [
     title: "VINMOC Academy",
     subtitle: "Structured learning paths from beginner to advanced.",
     tag: "Academy",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
+    image: "/images/media/image112.png",
     href: "/contact",
     colSpan: "lg:row-span-2"
   },
@@ -23,7 +23,7 @@ const bentoProducts = [
     title: "VINMOC Research",
     subtitle: "Market insights and actionable reports.",
     tag: "Research",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80",
+    image: "/images/media/image113.png",
     href: "/contact",
     colSpan: "lg:col-span-1"
   },
@@ -31,7 +31,7 @@ const bentoProducts = [
     title: "VINMOC Connect",
     subtitle: "Events, communities and networking opportunities.",
     tag: "Connect",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    image: "/images/media/image114.png",
     href: "/contact",
     colSpan: "lg:col-span-1"
   },
@@ -39,7 +39,7 @@ const bentoProducts = [
     title: "VINMOC Invest",
     subtitle: "Smart investment solutions for long-term growth.",
     tag: "Invest",
-    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&q=80",
+    image: "/images/media/image115.png",
     href: "/contact",
     colSpan: "lg:row-span-2"
   }
@@ -160,7 +160,7 @@ export default function EcosystemPage() {
       <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell grid gap-12 lg:grid-cols-[1fr_0.76fr] lg:items-center">
           <div className="relative aspect-[16/11] overflow-hidden rounded-[28px] border border-white/5 shadow-card-lg">
-            <Image src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&q=80" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover opacity-60" />
+            <Image src="/images/media/image116.png" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover opacity-60" />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 rounded-[20px] border border-white/5 bg-black/80 p-5 text-white backdrop-blur-md">
               <p className="text-micro font-light uppercase tracking-[0.14em] text-gold">{t("ecosystem.use_case")}</p>

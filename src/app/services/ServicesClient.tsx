@@ -18,7 +18,7 @@ const mockupServices = [
     subtitle: "Professional programs & certifications",
     description: "Professional programs, workshops and certifications to build knowledge and long-term investing mindset.",
     href: "/contact",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&q=80",
+    image: "/images/media/image104.png",
     meta: "Investor Education"
   },
   {
@@ -26,7 +26,7 @@ const mockupServices = [
     subtitle: "Research-driven advisory",
     description: "Research-driven strategies, portfolio solutions and advisory for global markets.",
     href: "/contact",
-    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=1200&q=80",
+    image: "/images/media/image105.png",
     meta: "Investment Solutions"
   },
   {
@@ -34,7 +34,7 @@ const mockupServices = [
     subtitle: "AI analysis and tools",
     description: "Technology platforms and tools designed for smarter analysis and better decisions.",
     href: "#ecosystem",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
+    image: "/images/media/image106.png",
     meta: "Fintech Products"
   },
   {
@@ -42,7 +42,7 @@ const mockupServices = [
     subtitle: "Capital & relations support",
     description: "Capital introduction, investor relations and strategic partnership support.",
     href: "/contact",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&q=80",
+    image: "/images/media/image107.png",
     meta: "Corporate Services"
   }
 ];
@@ -73,7 +73,7 @@ const bentoProducts = [
     title: "VINMOC Academy",
     subtitle: "Structured learning paths from beginner to advanced.",
     tag: "Academy",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
+    image: "/images/media/image108.png",
     href: "/contact",
     colSpan: "lg:row-span-2"
   },
@@ -81,7 +81,7 @@ const bentoProducts = [
     title: "VINMOC Research",
     subtitle: "Market insights and actionable reports.",
     tag: "Research",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80",
+    image: "/images/media/image109.png",
     href: "/contact",
     colSpan: "lg:col-span-1"
   },
@@ -89,7 +89,7 @@ const bentoProducts = [
     title: "VINMOC Connect",
     subtitle: "Events, communities and networking opportunities.",
     tag: "Connect",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    image: "/images/media/image110.png",
     href: "/contact",
     colSpan: "lg:col-span-1"
   },
@@ -97,7 +97,7 @@ const bentoProducts = [
     title: "VINMOC Invest",
     subtitle: "Smart investment solutions for long-term growth.",
     tag: "Invest",
-    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&q=80",
+    image: "/images/media/image111.png",
     href: "/contact",
     colSpan: "lg:row-span-2"
   }

@@ -79,7 +79,7 @@ export default function Footer() {
           <div>
             <Link className="flex items-center gap-3" href="/">
               <Image
-                src="/logo/Logo_tren_nen_den.png"
+                src="/images/logo/Logo_tren_nen_den.png"
                 alt="VINMOC Logo"
                 width={200}
                 height={100}

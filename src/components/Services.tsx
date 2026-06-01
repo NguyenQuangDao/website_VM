@@ -16,12 +16,12 @@ import {
 import { useRef } from "react";
 
 const services = [
-  { title: "Investment Education", subtitle: "Knowledge is power", icon: RiBookOpenLine, color: "#ffb606", image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=80" },
-  { title: "Trading Technology", subtitle: "AI-powered tools", icon: RiRobot2Line, color: "#00C9A7", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80" },
-  { title: "Social Responsibility", subtitle: "Creating community value", icon: RiHeartPulseLine, color: "#FF6B6B", image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&q=80" },
-  { title: "Moving Forward", subtitle: "Creating lasting value", icon: RiRocketLine, color: "#ffd45c", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80" },
-  { title: "Continuous Growth", subtitle: "Always enhancing", icon: RiLineChartLine, color: "#847AFF", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&q=80" },
-  { title: "Empathy", subtitle: "Understanding people", icon: RiTeamLine, color: "#00C9A7", image: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=400&q=80" }
+  { title: "Investment Education", subtitle: "Knowledge is power", icon: RiBookOpenLine, color: "#ffb606", image: "/images/media/image83.png" },
+  { title: "Trading Technology", subtitle: "AI-powered tools", icon: RiRobot2Line, color: "#00C9A7", image: "/images/media/image84.png" },
+  { title: "Social Responsibility", subtitle: "Creating community value", icon: RiHeartPulseLine, color: "#FF6B6B", image: "/images/media/image85.png" },
+  { title: "Moving Forward", subtitle: "Creating lasting value", icon: RiRocketLine, color: "#ffd45c", image: "/images/media/image86.png" },
+  { title: "Continuous Growth", subtitle: "Always enhancing", icon: RiLineChartLine, color: "#847AFF", image: "/images/media/image87.png" },
+  { title: "Empathy", subtitle: "Understanding people", icon: RiTeamLine, color: "#00C9A7", image: "/images/media/image88.png" }
 ];
 
 const containerVariants = {

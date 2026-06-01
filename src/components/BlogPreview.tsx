@@ -10,21 +10,21 @@ const articles = [
     category: "Business",
     date: "March 15, 2024",
     excerpt: "Khám phá cách trí tuệ nhân tạo Ebila hỗ trợ nhà đầu tư phân tích thị trường và đưa ra quyết định chính xác hơn.",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80"
+    image: "/images/media/image47.png"
   },
   {
     title: "Chiến lược đầu tư bền vững trong thời kỳ biến động",
     category: "Investment",
     date: "March 10, 2024",
     excerpt: "Những nguyên tắc vàng giúp nhà đầu tư giữ vững tâm lý và tối ưu lợi nhuận trong giai đoạn thị trường không ổn định.",
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80"
+    image: "/images/media/image48.png"
   },
   {
     title: "VINMOC tổ chức hội thảo đầu tư tại TP.HCM",
     category: "Events",
     date: "March 5, 2024",
     excerpt: "Sự kiện quy tụ hơn 500 nhà đầu tư với chủ đề Mindset - Skill - Tools cho năm tài chính mới.",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80"
+    image: "/images/media/image49.png"
   }
 ];
 

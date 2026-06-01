@@ -11,7 +11,7 @@ const products = [
     desc: "Nền tảng học đầu tư với khóa học, video, bài học và lộ trình phát triển kỹ năng.",
     icon: RiBookOpenLine,
     color: "#6C63FF",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80"
+    image: "/images/media/image53.png"
   },
   {
     name: "ebila.ai",
@@ -19,7 +19,7 @@ const products = [
     desc: "Bản tin tín hiệu và công nghệ AI hỗ trợ phân tích, cập nhật bối cảnh thị trường.",
     icon: RiRobot2Line,
     color: "#00C9A7",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&q=80"
+    image: "/images/media/image54.png"
   },
   {
     name: "Khóa học offline",
@@ -27,7 +27,7 @@ const products = [
     desc: "Các chương trình huấn luyện, coaching, sự kiện đào tạo và kết nối cộng đồng.",
     icon: RiGraduationCapLine,
     color: "#FFB800",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=80"
+    image: "/images/media/image55.png"
   },
   {
     name: "Tư vấn & huấn luyện",
@@ -35,7 +35,7 @@ const products = [
     desc: "Đồng hành cá nhân hóa, tối ưu hiệu suất đầu tư và quản trị rủi ro dài hạn.",
     icon: RiLineChartLine,
     color: "#FF6B6B",
-    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=400&q=80"
+    image: "/images/media/image56.png"
   }
 ];
 

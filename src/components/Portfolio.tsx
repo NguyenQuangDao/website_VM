@@ -7,12 +7,12 @@ import TiltedCard from "@/components/shared/TiltedCard";
 import InfiniteMarquee from "@/components/shared/InfiniteMarquee";
 
 const projects = [
-  { name: "Ebila E-learning Platform", category: "Fintech Education", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" },
-  { name: "Ebila AI Trading Signals", category: "AI Technology", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80" },
-  { name: "VINMOC Investor Conference 2024", category: "Events", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" },
-  { name: "Global Investment Workshop", category: "Education", image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80" },
-  { name: "VINMOC Community Meetup", category: "Community", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80" },
-  { name: "Financial Technology Summit", category: "Technology", image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80" }
+  { name: "Ebila E-learning Platform", category: "Fintech Education", image: "/images/media/image57.png" },
+  { name: "Ebila AI Trading Signals", category: "AI Technology", image: "/images/media/image58.png" },
+  { name: "VINMOC Investor Conference 2024", category: "Events", image: "/images/media/image59.jpg" },
+  { name: "Global Investment Workshop", category: "Education", image: "/images/media/image60.png" },
+  { name: "VINMOC Community Meetup", category: "Community", image: "/images/media/image61.png" },
+  { name: "Financial Technology Summit", category: "Technology", image: "/images/media/image62.png" }
 ];
 
 const brands = ["VINMOC", "Ebila", "Cashching", "Richlife", "TCHTM", "Ebila AI", "Global Investors"];

@@ -110,7 +110,7 @@ export const services: Service[] = [
     shortDescription: "Knowledge is power",
     description: "Hệ thống hóa kiến thức đầu tư thành lộ trình học rõ ràng, dễ theo dõi và có thể áp dụng theo từng giai đoạn phát triển.",
     benefits: ["Lộ trình từ nền tảng đến nâng cao", "Workshop và coaching thực hành", "Cộng đồng học tập liên tục"],
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&q=80",
+    image: "/images/media/image1.png",
     ctaLabel: "Explore",
     ctaHref: "/contact"
   },
@@ -121,7 +121,7 @@ export const services: Service[] = [
     shortDescription: "Personalized advisory",
     description: "Tối đa hoá hiệu suất đầu tư cá nhân hoá cho từng khách hàng.",
     benefits: ["Cá nhân hóa theo mục tiêu", "Tối ưu hiệu suất đầu tư", "Quản trị rủi ro dài hạn"],
-    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=1200&q=80",
+    image: "/images/media/image2.png",
     ctaLabel: "Book a Meeting",
     ctaHref: "/contact"
   },
@@ -132,7 +132,7 @@ export const services: Service[] = [
     shortDescription: "Mindset, skill, tools",
     description: "Các chương trình chia sẻ, huấn luyện nhằm nâng cao kỹ năng phân tích cho nhà đầu tư.",
     benefits: ["Mindset đầu tư bền vững", "Kỹ năng phân tích thị trường", "Coaching và sự kiện offline"],
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80",
+    image: "/images/media/image3.png",
     ctaLabel: "Learn more",
     ctaHref: "/contact"
   },
@@ -143,7 +143,7 @@ export const services: Service[] = [
     shortDescription: "AI-powered tools",
     description: "Công cụ hỗ trợ đắc lực cho nhà đầu tư cá nhân và doanh nghiệp.",
     benefits: ["AI và bản tin tín hiệu", "Dashboard dữ liệu", "Công cụ hỗ trợ phân tích"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80",
+    image: "/images/media/image4.png",
     ctaLabel: "Explore",
     ctaHref: "/services"
   },
@@ -154,7 +154,7 @@ export const services: Service[] = [
     shortDescription: "Tools for market context",
     description: "Các công cụ hỗ trợ theo dõi, phân tích và ra quyết định trong bối cảnh thị trường thay đổi liên tục.",
     benefits: ["Cập nhật bối cảnh nhanh", "Hỗ trợ phân tích dữ liệu", "Kết nối với hệ sinh thái Ebila"],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
+    image: "/images/media/image5.png",
     ctaLabel: "Learn more",
     ctaHref: "/ecosystem"
   },
@@ -165,7 +165,7 @@ export const services: Service[] = [
     shortDescription: "Creating community value",
     description: "Các hoạt động cộng đồng và trách nhiệm xã hội giúp VINMOC tạo thêm giá trị ngoài phạm vi đào tạo và công nghệ.",
     benefits: ["Hoạt động cộng đồng", "Giá trị dài hạn", "Kết nối nhà đầu tư"],
-    image: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&q=80",
+    image: "/images/media/image6.png",
     ctaLabel: "Learn more",
     ctaHref: "/blog"
   }
@@ -177,7 +177,7 @@ export const products: Product[] = [
     name: "ebila.net",
     tag: "E-learning",
     description: "Nền tảng học đầu tư với khóa học, video, bài học và lộ trình phát triển kỹ năng.",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&q=80",
+    image: "/images/media/image7.png",
     ctaHref: "/contact"
   },
   {
@@ -185,7 +185,7 @@ export const products: Product[] = [
     name: "ebila.ai",
     tag: "AI Signals",
     description: "Bản tin tín hiệu và công nghệ AI hỗ trợ phân tích, cập nhật bối cảnh thị trường.",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80",
+    image: "/images/media/image8.png",
     ctaHref: "/contact"
   },
   {
@@ -193,7 +193,7 @@ export const products: Product[] = [
     name: "Khóa học offline",
     tag: "Workshop",
     description: "Các chương trình huấn luyện, coaching, sự kiện đào tạo và kết nối cộng đồng.",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&q=80",
+    image: "/images/media/image9.png",
     ctaHref: "/contact"
   },
   {
@@ -201,7 +201,7 @@ export const products: Product[] = [
     name: "Tư vấn & huấn luyện",
     tag: "Advisory",
     description: "Đồng hành cá nhân hóa, tối ưu hiệu suất đầu tư và quản trị rủi ro dài hạn.",
-    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=1200&q=80",
+    image: "/images/media/image10.png",
     ctaHref: "/contact"
   }
 ];
@@ -243,7 +243,7 @@ export const teamMembers: TeamMember[] = [
     name: "Michael Nguyen",
     role: "Founder & CEO",
     position: "Founder & CEO",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
+    avatar: "/images/media/image11.png",
     bio: "Co-founded and directs strategy for the VINMOC ecosystem.",
     experience: ["Founder", "CEO", "Strategy"],
     socialLinks: { linkedin: "https://linkedin.com" }
@@ -253,7 +253,7 @@ export const teamMembers: TeamMember[] = [
     name: "Linh Tran",
     role: "Chief Investment Officer",
     position: "Chief Investment Officer",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80",
+    avatar: "/images/media/image12.png",
     bio: "Manages investment portfolios and asset management strategies.",
     experience: ["Portfolio", "Advisory", "CIO"],
     socialLinks: { linkedin: "https://linkedin.com" }
@@ -263,7 +263,7 @@ export const teamMembers: TeamMember[] = [
     name: "David Le",
     role: "Head of Research",
     position: "Head of Research",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80",
+    avatar: "/images/media/image13.png",
     bio: "Leads research and market analysis divisions.",
     experience: ["Research", "Analysis", "Data"],
     socialLinks: { linkedin: "https://linkedin.com" }
@@ -273,7 +273,7 @@ export const teamMembers: TeamMember[] = [
     name: "Anna Pham",
     role: "Head of Operations",
     position: "Head of Operations",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80",
+    avatar: "/images/media/image14.png",
     bio: "Coordinates operations, partnerships and business developments.",
     experience: ["Operations", "Partnerships", "COO"],
     socialLinks: { linkedin: "https://linkedin.com" }
@@ -286,7 +286,7 @@ export const blogPosts: BlogPost[] = [
     title: "Ebila AI Thái Lan",
     slug: "ebila-ai-thai-lan",
     excerpt: "Ebila AI mở rộng hoạt động và phục vụ thị trường đầu tư tại Thái Lan.",
-    coverImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80",
+    coverImage: "/images/media/image15.png",
     category: "Events",
     tags: ["Ebila AI", "Thái Lan"],
     author: "VINMOC Group",
@@ -298,7 +298,7 @@ export const blogPosts: BlogPost[] = [
     title: "Ebila AI Dubai",
     slug: "ebila-ai-dubai",
     excerpt: "Đồng hành và kết nối các giải pháp công nghệ tài chính Ebila AI tại trung tâm tài chính Dubai.",
-    coverImage: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80",
+    coverImage: "/images/media/image16.png",
     category: "Events",
     tags: ["Ebila AI", "Dubai"],
     author: "VINMOC Group",
@@ -310,7 +310,7 @@ export const blogPosts: BlogPost[] = [
     title: "Chinh phục giải Ironman",
     slug: "chinh-phuc-giai-ironman",
     excerpt: "Tinh thần bền bỉ và ý chí kiên định của đội ngũ VINMOC khi chinh phục thử thách Ironman.",
-    coverImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80",
+    coverImage: "/images/media/image17.png",
     category: "Community",
     tags: ["Ironman", "Thể thao"],
     author: "VINMOC Group",
@@ -322,7 +322,7 @@ export const blogPosts: BlogPost[] = [
     title: "Các giải chạy bộ Tiền Phong, Long Biên",
     slug: "cac-giai-chay-bo-tien-phong-long-bien",
     excerpt: "VINMOC đồng hành cùng các hoạt động rèn luyện thể chất thông qua các giải chạy Tiền Phong Marathon và Long Biên Marathon.",
-    coverImage: "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?w=800&q=80",
+    coverImage: "/images/media/image18.png",
     category: "Community",
     tags: ["Chạy bộ", "Cộng đồng"],
     author: "VINMOC Group",
@@ -334,7 +334,7 @@ export const blogPosts: BlogPost[] = [
     title: "Sự kiện Tối đa hoá lợi nhuận",
     slug: "su-kien-toi-da-hoa-loi-nhuan",
     excerpt: "Hội thảo chuyên sâu giúp nhà đầu tư thiết lập chiến lược tối ưu và kỷ luật trong quản lý danh mục tài sản.",
-    coverImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80",
+    coverImage: "/images/media/image19.png",
     category: "Education",
     tags: ["Hội thảo", "Tài chính"],
     author: "VINMOC Group",
@@ -346,7 +346,7 @@ export const blogPosts: BlogPost[] = [
     title: "Cashching Kids",
     slug: "cashching-kids",
     excerpt: "Chương trình giáo dục tư duy tài chính sớm dành cho thế hệ tương lai.",
-    coverImage: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1200&q=80",
+    coverImage: "/images/media/image20.png",
     category: "Education",
     tags: ["Giáo dục", "Trẻ em"],
     author: "VINMOC Group",
@@ -358,7 +358,7 @@ export const blogPosts: BlogPost[] = [
     title: "Các chương trình từ thiện",
     slug: "cac-chuong-trinh-tu-thien",
     excerpt: "Lan tỏa yêu thương và chia sẻ trách nhiệm xã hội cùng các hoạt động thiện nguyện thiết thực của VINMOC.",
-    coverImage: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80",
+    coverImage: "/images/media/image21.png",
     category: "Community",
     tags: ["Từ thiện", "Cộng đồng"],
     author: "VINMOC Group",
@@ -370,7 +370,7 @@ export const blogPosts: BlogPost[] = [
     title: "Các chương trình leo núi: Fansipan, Nhìu Cồ San, Putaleng",
     slug: "cac-chuong-trinh-leo-nui",
     excerpt: "Vượt qua giới hạn bản thân, rèn luyện bản lĩnh tại các đỉnh núi Fansipan, Nhìu Cồ San, Putaleng cùng đội ngũ.",
-    coverImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+    coverImage: "/images/media/image22.png",
     category: "Community",
     tags: ["Leo núi", "Team Building"],
     author: "VINMOC Group",
@@ -443,23 +443,23 @@ export const faqs: FAQItem[] = [
 
 export const circularItems = [
   {
-    image: "https://images.unsplash.com/photo-1501167786229-bb89016d6a09?w=600&q=80",
+    image: "/images/media/image23.png",
     text: "Morning Class"
   },
   {
-    image: "https://images.unsplash.com/photo-1519168066313-e0f641064e8a?w=600&q=80",
+    image: "/images/media/image24.png",
     text: "Trading Masterclass"
   },
   {
-    image: "https://images.unsplash.com/photo-1512295727288-f02b78929e4a?w=600&q=80",
+    image: "/images/media/image25.png",
     text: "Community Event"
   },
   {
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+    image: "/images/media/image26.png",
     text: "Team Building"
   },
   {
-    image: "https://images.unsplash.com/photo-1576269434978-e751891231a1?w=600&q=80",
+    image: "/images/media/image27.png",
     text: "Weekend Workshop"
   }
 ];
@@ -467,38 +467,302 @@ export const circularItems = [
 export const galleryImages = [
   {
     id: "h1",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
+    image: "/images/media/image123.png",
     text: "Hội thảo Công nghệ Tài chính VINMOC",
     height: 600
   },
   {
     id: "h2",
-    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80",
+    image: "/images/media/image124.png",
     text: "Tech Lab hiện đại & tiện nghi",
     height: 800
   },
   {
     id: "h3",
-    image: "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?w=800&q=80",
+    image: "/images/media/image125.png",
     text: "Phiên họp Core Team & Đối tác",
     height: 700
   },
   {
     id: "h4",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&q=80",
+    image: "/images/media/image126.png",
     text: "Hợp tác phát triển chiến lược toàn cầu",
     height: 900
   },
   {
     id: "h5",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+    image: "/images/media/image127.png",
     text: "Môi trường làm việc trẻ trung năng động",
     height: 600
   },
   {
     id: "h6",
-    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80",
+    image: "/images/media/image128.png",
     text: "Lễ ký kết phát triển ebila.net",
+    height: 750
+  },
+  {
+    id: "h7",
+    image: "/images/media/image129.png",
+    text: "Đội ngũ chuyên gia nghiên cứu thị trường",
+    height: 650
+  },
+  {
+    id: "h8",
+    image: "/images/media/image130.png",
+    text: "Hệ thống máy chủ vận hành Ebila AI",
+    height: 850
+  },
+  {
+    id: "h9",
+    image: "/images/media/image131.png",
+    text: "Lớp đào tạo thực chiến hàng tuần",
+    height: 700
+  },
+  {
+    id: "h10",
+    image: "/images/media/image132.png",
+    text: "Hoạt động Team Building ngoài trời",
+    height: 900
+  },
+  {
+    id: "h11",
+    image: "/images/media/image133.png",
+    text: "Hội thảo chuyên sâu về quản trị rủi ro",
+    height: 600
+  },
+  {
+    id: "h12",
+    image: "/images/media/image134.png",
+    text: "Gặp gỡ và chia sẻ cùng cộng đồng nhà đầu tư",
+    height: 800
+  },
+  {
+    id: "h13",
+    image: "/images/media/image135.png",
+    text: "Không gian làm việc chung sáng tạo",
+    height: 750
+  },
+  {
+    id: "h14",
+    image: "/images/media/image136.png",
+    text: "Thảo luận chiến lược Ebila Trading",
+    height: 600
+  },
+  {
+    id: "h15",
+    image: "/images/media/image137.png",
+    text: "Buổi Coaching 1-1 cùng chuyên gia",
+    height: 850
+  },
+  {
+    id: "h16",
+    image: "/images/media/image138.png",
+    text: "Lễ vinh danh thành viên xuất sắc",
+    height: 700
+  },
+  {
+    id: "h17",
+    image: "/images/media/image139.png",
+    text: "Hội nghị khách hàng thường niên",
+    height: 900
+  },
+  {
+    id: "h18",
+    image: "/images/media/image140.png",
+    text: "Nghiên cứu ứng dụng Fintech toàn cầu",
+    height: 800
+  },
+  {
+    id: "h19",
+    image: "/images/media/image41.png",
+    text: "Phân tích xu hướng thị trường tài chính",
+    height: 750
+  },
+  {
+    id: "h20",
+    image: "/images/media/image42.png",
+    text: "Giao lưu văn hóa doanh nghiệp",
+    height: 600
+  },
+  {
+    id: "h21",
+    image: "/images/media/image43.png",
+    text: "Hội thảo chuyển đổi số quốc gia",
+    height: 850
+  },
+  {
+    id: "h22",
+    image: "/images/media/image44.png",
+    text: "Đào tạo nhân sự chất lượng cao",
+    height: 700
+  },
+  {
+    id: "h23",
+    image: "/images/media/image45.png",
+    text: "Gặp gỡ đối tác chiến lược Châu Âu",
+    height: 900
+  },
+  {
+    id: "h24",
+    image: "/images/media/image46.png",
+    text: "Ứng dụng blockchain trong quản trị",
+    height: 650
+  },
+  {
+    id: "h25",
+    image: "/images/media/image47.png",
+    text: "Kỷ niệm ngày thành lập công ty",
+    height: 800
+  },
+  {
+    id: "h26",
+    image: "/images/media/image48.png",
+    text: "Hội nghị thượng đỉnh Fintech",
+    height: 700
+  },
+  {
+    id: "h27",
+    image: "/images/media/image49.png",
+    text: "Góc làm việc sáng tạo đầy cảm hứng",
+    height: 600
+  },
+  {
+    id: "h28",
+    image: "/images/media/image50.png",
+    text: "Khóa học phân tích kỹ thuật chuyên sâu",
+    height: 850
+  },
+  {
+    id: "h29",
+    image: "/images/media/image51.png",
+    text: "Chia sẻ kinh nghiệm giao dịch thực tế",
+    height: 750
+  },
+  {
+    id: "h30",
+    image: "/images/media/image52.png",
+    text: "Lễ ra mắt sản phẩm công nghệ mới",
+    height: 900
+  },
+  {
+    id: "h31",
+    image: "/images/media/image53.png",
+    text: "Họp báo công bố hợp tác quốc tế",
+    height: 650
+  },
+  {
+    id: "h32",
+    image: "/images/media/image54.png",
+    text: "Giải thưởng Thương hiệu Uy tín",
+    height: 800
+  },
+  {
+    id: "h33",
+    image: "/images/media/image55.png",
+    text: "Trải nghiệm văn phòng xanh VINMOC",
+    height: 700
+  },
+  {
+    id: "h34",
+    image: "/images/media/image56.png",
+    text: "Phiên thảo luận bàn tròn công nghệ",
+    height: 600
+  },
+  {
+    id: "h35",
+    image: "/images/media/image57.png",
+    text: "Buổi thuyết trình dự án khởi nghiệp",
+    height: 850
+  },
+  {
+    id: "h36",
+    image: "/images/media/image58.png",
+    text: "Chào đón thành viên mới gia nhập",
+    height: 750
+  },
+  {
+    id: "h37",
+    image: "/images/media/image60.png",
+    text: "Lễ ký kết biên bản ghi nhớ hợp tác",
+    height: 900
+  },
+  {
+    id: "h38",
+    image: "/images/media/image61.png",
+    text: "Hoạt động thiện nguyện vì cộng đồng",
+    height: 650
+  },
+  {
+    id: "h39",
+    image: "/images/media/image62.png",
+    text: "Hội thảo trực tuyến webinar toàn cầu",
+    height: 800
+  },
+  {
+    id: "h40",
+    image: "/images/media/image63.png",
+    text: "Không gian thư giãn của nhân viên",
+    height: 700
+  },
+  {
+    id: "h41",
+    image: "/images/media/image64.png",
+    text: "Lớp học tư duy tài chính cho trẻ em",
+    height: 600
+  },
+  {
+    id: "h42",
+    image: "/images/media/image65.png",
+    text: "Workshop thiết kế giao diện UX/UI",
+    height: 850
+  },
+  {
+    id: "h43",
+    image: "/images/media/image66.png",
+    text: "Đêm tiệc tri ân khách hàng thân thiết",
+    height: 750
+  },
+  {
+    id: "h44",
+    image: "/images/media/image67.png",
+    text: "Học tập và chia sẻ kiến thức mỗi ngày",
+    height: 900
+  },
+  {
+    id: "h45",
+    image: "/images/media/image68.png",
+    text: "Nghiên cứu mô hình định giá tài sản",
+    height: 650
+  },
+  {
+    id: "h46",
+    image: "/images/media/image69.png",
+    text: "Giao dịch mô phỏng trên sàn Ebila",
+    height: 800
+  },
+  {
+    id: "h47",
+    image: "/images/media/image70.png",
+    text: "Lễ trao chứng chỉ tốt nghiệp khóa học",
+    height: 700
+  },
+  {
+    id: "h48",
+    image: "/images/media/image71.png",
+    text: "Họp chiến lược phát triển 5 năm tới",
+    height: 600
+  },
+  {
+    id: "h49",
+    image: "/images/media/image72.png",
+    text: "Kiểm thử hệ thống an ninh mạng",
+    height: 850
+  },
+  {
+    id: "h50",
+    image: "/images/media/image73.png",
+    text: "Giao lưu thể thao nâng cao sức khỏe",
     height: 750
   }
 ];
@@ -510,7 +774,7 @@ export const bentoProducts = [
     title: "VINMOC Academy",
     subtitle: "Structured learning paths from beginner to advanced.",
     tag: "Academy",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
+    image: "/images/media/image34.png",
     href: "/ecosystem",
     colSpan: "lg:row-span-2"
   },
@@ -518,7 +782,7 @@ export const bentoProducts = [
     title: "VINMOC Research",
     subtitle: "Market insights and actionable reports.",
     tag: "Research",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80",
+    image: "/images/media/image35.png",
     href: "/ecosystem",
     colSpan: "lg:col-span-1"
   },
@@ -526,7 +790,7 @@ export const bentoProducts = [
     title: "VINMOC Connect",
     subtitle: "Events, communities and networking opportunities.",
     tag: "Connect",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    image: "/images/media/image36.png",
     href: "/ecosystem",
     colSpan: "lg:col-span-1"
   },
@@ -534,7 +798,7 @@ export const bentoProducts = [
     title: "VINMOC Invest",
     subtitle: "Smart investment solutions for long-term growth.",
     tag: "Invest",
-    image: "https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&q=80",
+    image: "/images/media/image37.png",
     href: "/ecosystem",
     colSpan: "lg:row-span-2"
   }

@@ -61,7 +61,7 @@ export default function Navbar() {
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-6">
           <Link aria-label="VINMOC home" className="flex items-center gap-3" href="/">
             <Image
-              src="/logo/Logo_tren_nen_den.png"
+              src="/images/logo/Logo_tren_nen_den.png"
               alt="VINMOC Logo"
               width={150}
               height={60}
@@ -176,7 +176,7 @@ export default function Navbar() {
                 {/* Decorative image side (visible on md viewports and wider) */}
                 <div className="relative hidden w-2/5 md:block border-l border-white/5">
                   <Image
-                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80"
+                    src="/images/media/image102.png"
                     alt="VINMOC Team"
                     fill
                     sizes="220px"

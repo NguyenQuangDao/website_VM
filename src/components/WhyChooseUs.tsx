@@ -10,21 +10,21 @@ const reasons = [
     desc: "Hệ thống hóa kiến thức thành lộ trình bài bản, giúp nhà đầu tư định hình con đường phát triển rõ ràng.",
     icon: RiFlowChart,
     color: "#6C63FF",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&q=80"
+    image: "/images/media/image50.png"
   },
   {
     title: "Bền vững",
     desc: "Tập trung vào tư duy nền tảng cốt lõi, ưu tiên giá trị dài hạn hơn lợi ích ngắn hạn.",
     icon: RiPlantLine,
     color: "#00C9A7",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=80"
+    image: "/images/media/image51.png"
   },
   {
     title: "Công nghệ",
     desc: "Hỗ trợ nhà đầu tư bằng công nghệ hiện đại, dữ liệu cập nhật và công cụ theo xu hướng thị trường.",
     icon: RiRobot2Line,
     color: "#FF6B6B",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&q=80"
+    image: "/images/media/image52.png"
   }
 ];
 
