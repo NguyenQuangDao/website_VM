@@ -261,6 +261,13 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
   const setupLenis = useCallback(() => {
     if (useWindowScroll) {
+      if (typeof window !== 'undefined' && (window as any).__lenis) {
+        const lenis = (window as any).__lenis;
+        lenis.on('scroll', handleScroll);
+        lenisRef.current = lenis;
+        return lenis;
+      }
+
       const lenis = new Lenis({
         duration: 1.2,
         easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -364,7 +371,11 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         cancelAnimationFrame(animationFrameRef.current);
       }
       if (lenisRef.current) {
-        lenisRef.current.destroy();
+        if (typeof window !== 'undefined' && lenisRef.current === (window as any).__lenis) {
+          lenisRef.current.off('scroll', handleScroll);
+        } else {
+          lenisRef.current.destroy();
+        }
       }
       stackCompletedRef.current = false;
       cardsRef.current = [];

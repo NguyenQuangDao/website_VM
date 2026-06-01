@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import I18nProvider from "@/components/I18nProvider";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,12 +37,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html className="light" lang="vi" suppressHydrationWarning>
       <body className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} font-sans antialiased`}>
         <I18nProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
+          <SmoothScroll>
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+          </SmoothScroll>
         </I18nProvider>
       </body>
     </html>
   );
 }
+
 
