@@ -76,6 +76,24 @@
       "team_label": "Team preview",
       "team_title": "Core team leading the VINMOC ecosystem",
       "team_btn": "Explore team"
+    },
+    "world_connection": {
+      "title": "Multinational Connection &",
+      "title_span": "Global Vision of VINMOC",
+      "desc": "VINMOC expands its presence through a technology ecosystem, investment education, and strategic alliances in major financial hubs.",
+      "network_status": "Operational Network",
+      "network_info": "Click on any interactive node on the 3D globe to view details of our regional hub or alliance node.",
+      "nodes": {
+        "vietnam_desc": "Headquarters managing the global VINMOC ecosystem, focusing on technology development, education, and investment.",
+        "singapore_desc": "Regional financial and investment connection hub for Southeast Asian markets and partners.",
+        "korea_desc": "Strategic alliance office focusing on AI development, blockchain research, and media partnerships.",
+        "japan_desc": "Strategic partner for technology transfer, education, and high-tech human resource training.",
+        "germany_desc": "European representative office bridging trade, green technology transfer, and sustainable development.",
+        "usa_desc": "North American representative office promoting investment, venture capital connection, and tech transfers.",
+        "australia_desc": "Representative office focusing on international education, university partnerships, and student scholarships.",
+        "hoang_sa_desc": "Paracel Islands are an sacred, indivisible territory of Vietnam.",
+        "truong_sa_desc": "Spratly Islands are an sacred, indivisible territory of Vietnam."
+      }
     }
   },
   "about": {

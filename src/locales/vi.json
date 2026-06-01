@@ -76,6 +76,24 @@
       "team_label": "Xem trước đội ngũ",
       "team_title": "Core team dẫn dắt hệ sinh thái VINMOC",
       "team_btn": "Tìm hiểu đội ngũ"
+    },
+    "world_connection": {
+      "title": "Kết nối đa quốc gia &",
+      "title_span": "Tầm nhìn Toàn cầu của VINMOC",
+      "desc": "VINMOC mở rộng sự hiện diện thông qua hệ sinh thái công nghệ, giáo dục đầu tư và liên minh đối tác tại các trung tâm tài chính lớn.",
+      "network_status": "Hệ thống liên kết",
+      "network_info": "Nhấp vào bất kỳ điểm nào trên mô hình quả cầu 3D để cập nhật thông tin về khu vực hoạt động hoặc trung tâm liên kết của chúng tôi.",
+      "nodes": {
+        "vietnam_desc": "Trụ sở chính điều hành toàn bộ hệ sinh thái VINMOC toàn cầu, tập trung phát triển công nghệ, giáo dục và đầu tư.",
+        "singapore_desc": "Trung tâm kết nối tài chính, đầu tư quốc tế và đối tác phát triển khu vực Đông Nam Á.",
+        "korea_desc": "Văn phòng liên minh chiến lược về nghiên cứu phát triển công nghệ AI, blockchain và đối tác truyền thông.",
+        "japan_desc": "Đối tác chiến lược và chuyển giao công nghệ giáo dục, đào tạo nhân lực công nghệ cao toàn cầu.",
+        "germany_desc": "Cầu nối thương mại, chuyển giao công nghệ xanh và phát triển bền vững tại thị trường châu Âu.",
+        "usa_desc": "Văn phòng xúc tiến đầu tư, kết nối các quỹ đầu tư tài chính và phát triển thị trường Bắc Mỹ.",
+        "australia_desc": "Văn phòng đại diện phát triển giáo dục quốc tế, liên kết đào tạo đại học và học bổng du học.",
+        "hoang_sa_desc": "Quần đảo Hoàng Sa thuộc chủ quyền lãnh thổ thiêng liêng và không thể tách rời của Việt Nam.",
+        "truong_sa_desc": "Quần đảo Trường Sa thuộc chủ quyền lãnh thổ thiêng liêng và không thể tách rời của Việt Nam."
+      }
     }
   },
   "about": {

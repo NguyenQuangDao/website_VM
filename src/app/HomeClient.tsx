@@ -9,6 +9,7 @@ import Hero from "@/components/Hero";
 import SectionHeading from "@/components/shared/SectionHeading";
 import TiltedCard from "@/components/shared/TiltedCard";
 import BorderGlow from "@/components/react-bits/BorderGlow";
+import WorldConnectionGlobe from "@/components/WorldConnectionGlobe";
 import { blogPosts, products, services, teamMembers, values, galleryImages, bentoProducts } from "@/lib/site-data";
 // import HomeGalleryHub from "@/components/HomeGalleryHub";
 import BlogMasonryInfinite from "@/components/react-bits/BlogMasonryInfinite";
@@ -66,7 +67,7 @@ export default function HomePage() {
       <Hero />
       <section>
         {/* Partner Logos loop strip at the bottom of the section */}
-        <div className="relative z-10 w-full border-t border-white/5 bg-black/40 py-6 backdrop-blur-sm">
+        <div className="relative z-10 w-full border-t border-white/5 bg-black py-6 backdrop-blur-sm">
 
 
           <div className="section-shell">
@@ -119,7 +120,9 @@ export default function HomePage() {
               label={t("home.about.label")}
               title={
                 <>
-                  {t("home.about.title")} <span className="gradient-text">{t("home.about.title_span")}</span>
+                  {t("home.about.title")}
+                  <br />
+                  <span className="gradient-text">{t("home.about.title_span")}</span>
                 </>
               }
               description={t("home.about.description")}
@@ -148,6 +151,10 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* World Connection Globe */}
+      <section>
+        <WorldConnectionGlobe />
+      </section>
       {/* Corporate Gallery Section */}
       <section className="bg-black py-20 lg:py-28 text-white border-t border-white/15 relative z-10">
         <div className="section-shell">
