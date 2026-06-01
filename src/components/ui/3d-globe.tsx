@@ -60,6 +60,8 @@ export interface Globe3DConfig {
   pointLightIntensity?: number;
   /** Background color (null for transparent) */
   backgroundColor?: string | null;
+  /** Current camera distance (zoom level controlled externally) */
+  zoomDistance?: number;
 }
 
 interface Globe3DProps {
@@ -409,6 +411,13 @@ function Scene({ markers, config, onMarkerClick, onMarkerHover }: SceneProps) {
     camera.lookAt(0, 0, 0);
   }, [camera, config.radius]);
 
+  // Adjust camera distance dynamically when zoomDistance changes externally
+  React.useEffect(() => {
+    if (config.zoomDistance) {
+      camera.position.setLength(config.zoomDistance);
+    }
+  }, [config.zoomDistance, camera]);
+
   return (
     <>
       {/* Lighting */}
@@ -501,6 +510,7 @@ const defaultConfig: Required<Globe3DConfig> = {
   ambientIntensity: 0.6,
   pointLightIntensity: 1.5,
   backgroundColor: null,
+  zoomDistance: 5.4,
 };
 
 export function Globe3D({

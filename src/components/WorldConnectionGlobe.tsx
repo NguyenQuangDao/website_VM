@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Globe3D, GlobeMarker } from "@/components/ui/3d-globe";
 import { useTranslation } from "react-i18next";
 import SectionHeading from "./shared/SectionHeading";
-import { RiGlobalLine, RiMapPinLine, RiCloseLine } from "react-icons/ri";
+import { RiGlobalLine, RiMapPinLine, RiCloseLine, RiZoomOutLine, RiZoomInLine } from "react-icons/ri";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, Avatar, Button, Chip } from "@heroui/react";
 
@@ -130,23 +130,8 @@ const networkNodes: NetworkNode[] = [
 export default function WorldConnectionGlobe() {
   const { t } = useTranslation();
   const [selectedNode, setSelectedNode] = useState<NetworkNode | null>(networkNodes[0]);
+  const [zoomDistance, setZoomDistance] = useState(5.4);
   const globeContainerRef = React.useRef<HTMLDivElement>(null);
-
-  React.useEffect(() => {
-    const container = globeContainerRef.current;
-    if (!container) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      // Prevent default page scroll and stop propagation to smooth-scroll libraries like Lenis
-      e.preventDefault();
-      e.stopPropagation();
-    };
-
-    container.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      container.removeEventListener("wheel", handleWheel);
-    };
-  }, []);
 
   return (
     <section className="bg-black py-20 text-white lg:py-28 border-t border-white/5 relative z-10 overflow-hidden">
@@ -181,13 +166,48 @@ export default function WorldConnectionGlobe() {
                 globeColor: "#0a0a18", // Slightly lighter default tint matching dark mode space
                 ambientIntensity: 1.3, // Brighter ambient light
                 pointLightIntensity: 2.5, // Brighter directional light
-                enableZoom: true, // Enable scroll and pinch-to-zoom
-                minDistance: 4, // Allow closer zoom-in
+                enableZoom: false, // Disable default mouse scroll zooming to prevent scroll hijack
+                minDistance: 3.5, // Allow closer zoom-in
+                maxDistance: 10,
+                zoomDistance: zoomDistance, // Bind external zoom distance state
               }}
               onMarkerClick={(marker) => {
                 setSelectedNode(marker as NetworkNode);
               }}
             />
+          </div>
+
+          {/* Floating Zoom Slider Control Widget */}
+          <div className="absolute bottom-6 right-6 z-20 flex items-center gap-2 bg-black/75 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-xl shadow-xl">
+            <Button
+              isIconOnly
+              size="sm"
+              variant="ghost"
+              className="text-neutral-400 hover:text-black min-w-6 w-6 h-6 rounded-full border-none"
+              onPress={() => setZoomDistance(prev => Math.max(3.5, prev - 0.5))}
+              aria-label="Zoom in"
+            >
+              <RiZoomInLine size={14} />
+            </Button>
+            <input
+              type="range"
+              min="3.5"
+              max="10"
+              step="0.1"
+              value={zoomDistance}
+              onChange={(e) => setZoomDistance(parseFloat(e.target.value))}
+              className="w-20 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-gold"
+            />
+            <Button
+              isIconOnly
+              size="sm"
+              variant="ghost"
+              className="text-neutral-400 hover:text-black min-w-6 w-6 h-6 rounded-full border-none"
+              onPress={() => setZoomDistance(prev => Math.min(10, prev + 0.5))}
+              aria-label="Zoom out"
+            >
+              <RiZoomOutLine size={14} />
+            </Button>
           </div>
 
           {/* Node details Popup using HeroUI components */}
