@@ -54,9 +54,9 @@ export default function HomePage() {
   const stackCards = galleryImages.slice(0, 6).map((img, idx) => (
     <div key={img.id} className="relative w-full h-full select-none rounded-2xl overflow-hidden border border-white/10 bg-black">
       <Image src={`/images/media/image${117 + idx}.png`} alt={t(`data.galleryImages.${idx}`, img.text)} fill sizes="(min-width: 768px) 350px, 300px" className="object-cover" />
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/40 to-transparent p-5">
+      {/* <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/40 to-transparent p-5">
         <p className="text-body-md font-light text-white leading-snug">{t(`data.galleryImages.${idx}`, img.text)}</p>
-      </div>
+      </div> */}
     </div>
   ));
 
