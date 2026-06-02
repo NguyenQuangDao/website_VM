@@ -7,7 +7,10 @@
     "blog": "Blog",
     "career": "Career",
     "contact": "Contact",
-    "book_meeting": "Book a Meeting"
+    "book_meeting": "Book a Meeting",
+    "services_overview": "Overview",
+    "services_finance": "Finance",
+    "services_tech": "Technology"
   },
   "global_cta": {
     "heading": "Connect with VINMOC to explore customized investment, education, and financial technology solutions.",
@@ -23,20 +26,33 @@
     "title2_prefix": "Through ",
     "title2_span": "Knowledge & Technology",
     "book_meeting": "Book a Meeting",
-    "become_partner": "Become a Partner"
+    "become_partner": "Become a Partner",
+    "slide1_title": "Designing a ",
+    "slide1_subtitle": "Build balance between health, wealth, and happiness.",
+    "slide2_title": "Awaken the Power ",
+    "slide2_subtitle": "From mindset to habits to actions, everything can be redesigned to lead you toward prosperity.",
+    "slide3_title": "It Starts with You ",
+    "slide3_subtitle": "We are a fully dedicated corporate service agency collaborating with brands all over the world.",
+    "slide1_gradient": "Prosperous Life",
+    "slide2_gradient": "Within You",
+    "slide3_gradient": "Today"
   },
   "home": {
     "partners_label": "Trusted by partners worldwide",
     "stats": {
       "events": "Events Delivered",
       "countries": "Countries Available",
-      "investors": "Investors Empowered"
+      "investors": "Investors Empowered",
+      "participants": "Participants who changed their lives",
+      "reviews": "Satisfied review rating",
+      "repeated": "Repeated happy customers",
+      "experience": "Years working experience"
     },
     "about": {
       "label": "About VINMOC",
-      "title": "Creating prosperity ",
-      "title_span": "through knowledge and technology",
-      "description": "VINMOC Group equips investors with the right knowledge, tools, and systems to achieve sustainable growth in financial markets.",
+      "title": "Accompany and Support",
+      "title_span": "Creating effective and sustainable investment strategies",
+      "description": "We strive to develop practical financial, technological, and media solutions tailored for both individual investors and businesses with unique needs. We provide training programs, consulting services, and modern AI applications that empower our clients to achieve sustainable growth and deliver an optimal investment and business experience.",
       "learn_more": "Learn more"
     },
     "gallery": {
@@ -92,6 +108,28 @@
         "hoang_sa_desc": "Paracel Islands are an sacred, indivisible territory of Vietnam.",
         "truong_sa_desc": "Spratly Islands are an sacred, indivisible territory of Vietnam."
       }
+    },
+    "culture": {
+      "label": "Corporate Culture",
+      "title": "Spirit and values that ",
+      "title_span": "drive VINMOC",
+      "description": "We encourage individuals to think differently, act swiftly, embrace advanced technologies, and collaborate to create lasting value.",
+      "c1_title": "Creativity",
+      "c1_desc": "Think differently, act swiftly, and embrace innovation to create new value.",
+      "c2_title": "Modernity & Innovation",
+      "c2_desc": "Constantly innovating and applying leading technologies.",
+      "c3_title": "Flexibility",
+      "c3_desc": "Adapting quickly to market changes.",
+      "c4_title": "Collaboration",
+      "c4_desc": "Growing together and building long-term synergy.",
+      "c5_title": "Integrity",
+      "c5_desc": "Clear, honest, and transparent in every transaction.",
+      "c6_title": "Social Responsibility",
+      "c6_desc": "Creating positive and lasting value for the community.",
+      "c7_title": "Continuous Growth",
+      "c7_desc": "Always learning and enhancing capabilities.",
+      "c8_title": "Empathy",
+      "c8_desc": "Understanding, respecting, and valuing people."
     }
   },
   "about": {
@@ -113,7 +151,13 @@
       "countries_val": "5+ Countries",
       "events_val": "350+ Events",
       "industry_val": "Awards & Recognition"
-    }
+    },
+    "mission_label": "Our Mission",
+    "mission_title": "From knowledge to technology, we turn goals into reality",
+    "mission_desc": "We deliver consulting, training, and AI-powered solutions for investors and businesses, accompanying them from knowledge to technology, and helping turn financial goals into reality while creating lasting prosperity.",
+    "vision_label": "Our Vision",
+    "vision_title": "The trusted ecosystem for sustainable wealth",
+    "vision_desc": "To become a leading ecosystem of consulting and technology, empowering millions of investors and businesses worldwide to build sustainable wealth, and to be the trusted destination for every investor."
   },
   "services": {
     "hero_title": "Investment Knowledge, Coaching & Financial Technology Solutions",
@@ -506,24 +550,24 @@
     ],
     "values": [
       {
-        "title": "Together to success",
-        "description": "We collaborate and unite our strengths to achieve sustainable success together."
-      },
-      {
-        "title": "Partnership",
-        "description": "We build long-term trust and synergy with our partners and clients."
-      },
-      {
-        "title": "Community",
-        "description": "We are committed to creating positive value and giving back to the community."
+        "title": "Partnership & Support",
+        "description": "Always walking side by side with clients and partners on the road to prosperity."
       },
       {
         "title": "Sustainability",
-        "description": "We prioritize long-term, sustainable solutions over short-term gains."
+        "description": "Prioritizing long-term solutions that deliver sustainable value over short-term gains."
       },
       {
-        "title": "Prosperity",
-        "description": "We empower investors to achieve lasting wealth and financial prosperity."
+        "title": "Innovation & Creativity",
+        "description": "Continuously applying new technologies, AI, and modern approaches to optimize efficiency."
+      },
+      {
+        "title": "Transparency",
+        "description": "Clear, honest, and consistent in every consultation and investment activity."
+      },
+      {
+        "title": "People-Centered",
+        "description": "We believe sustainable growth begins with empowering and developing people."
       }
     ],
     "culturePoints": [
@@ -534,59 +578,39 @@
       "Respecting long-term values"
     ],
     "teamMembers": {
-      "michael-nguyen": {
-        "role": "Founder & CEO",
-        "position": "Founder & CEO",
-        "bio": "Co-founded and directs strategy for the VINMOC ecosystem."
+      "pham-thanh-bien": {
+        "role": "Founder",
+        "position": "Founder",
+        "bio": "Founder of the VINMOC ecosystem, strategic consultant and financial planner."
       },
-      "linh-tran": {
-        "role": "Chief Investment Officer",
-        "position": "Chief Investment Officer",
-        "bio": "Manages investment portfolios and asset management strategies."
+      "nguyen-lan": {
+        "role": "Chief Operating Officer",
+        "position": "Director",
+        "bio": "Managing business operations, developing strategies and partnerships, optimizing operations, improving service quality, and providing customer support."
       },
-      "david-le": {
-        "role": "Head of Research",
-        "position": "Head of Research",
-        "bio": "Leads research and market analysis divisions."
+      "the-hoa": {
+        "role": "Operations Manager",
+        "position": "Manager",
+        "bio": "Managing business operations, developing strategies and partnerships, optimizing operations, improving service quality, and providing customer support."
       },
-      "anna-pham": {
-        "role": "Head of Operations",
-        "position": "Head of Operations",
-        "bio": "Coordinates operations, partnerships and business developments."
+      "thanh-tran": {
+        "role": "Operations Manager",
+        "position": "Manager",
+        "bio": "Managing business operations, developing strategies and partnerships, optimizing operations, improving service quality, and providing customer support."
       }
     },
     "blogPosts": {
-      "ebila-ai-thailand": {
-        "title": "Ebila AI Thailand",
-        "excerpt": "Ebila AI expands its presence and serves the investment market in Thailand."
+      "ebila-ai-pioneer": {
+        "title": "Ebila AI – Pioneering AI Assistant Designed For The New Generation of Investors",
+        "excerpt": "The convergence of big data, AI power and financial management methods..."
       },
-      "ebila-ai-dubai": {
-        "title": "Ebila AI Dubai",
-        "excerpt": "Accompanying and connecting Ebila AI financial technology solutions in the Dubai financial hub."
+      "long-bien-marathon-2024": {
+        "title": "Long Bien Marathon 2024",
+        "excerpt": "Vinmoc participates in the Long Bien Marathon 2024 to conquer challenges and personal limits..."
       },
-      "ironman-conquest": {
-        "title": "Ironman Conquest",
-        "excerpt": "The relentless spirit and steadfast determination of the VINMOC team when conquering the Ironman challenge."
-      },
-      "running-marathons": {
-        "title": "Tien Phong and Long Bien Marathons",
-        "excerpt": "VINMOC accompanies physical training activities through the Tien Phong Marathon and Long Bien Marathon."
-      },
-      "maximize-profits-event": {
-        "title": "Maximizing Profits Event",
-        "excerpt": "In-depth workshop helping investors set optimal strategies and discipline in asset portfolio management."
-      },
-      "cashching-kids": {
-        "title": "Cashching Kids",
-        "excerpt": "Early financial mindset education program designed for the future generation."
-      },
-      "charity-programs": {
-        "title": "Charity Programs",
-        "excerpt": "Spreading love and sharing social responsibility with practical volunteer activities of VINMOC."
-      },
-      "mountain-climbing": {
-        "title": "Mountain Climbing: Fansipan, Nhiu Co San, Putaleng",
-        "excerpt": "Overcoming personal limits, training courage at the peaks of Fansipan, Nhiu Co San, and Putaleng with the team."
+      "million-journey-k21": {
+        "title": "Million Dollar Journey K21 – Overcoming limits and self-upgrade",
+        "excerpt": "This is a special event combining the journey to conquer Fansipan peak - the roof of Indochina..."
       }
     },
     "jobs": {
@@ -676,5 +700,59 @@
       "Dynamic & youthful work environment",
       "MOU signing ceremony for ebila.net development"
     ]
+  },
+  "finance_page": {
+    "hero_title": "Financial Services & Capital Management",
+    "hero_desc": "A comprehensive synthesis of financial consulting, professional training, fintech solutions, and human capital development.",
+    "section_title": "Financial Service Pillars",
+    "section_desc": "VINMOC combines modern management methods and advanced technologies to support investors.",
+    "consulting_title": "Professional Financial Consulting",
+    "consulting_desc": "We provide professional financial advisory services, helping individuals and businesses build sustainable investment strategies, manage risks, and optimize capital.",
+    "consulting_p1": "Analyze financial needs and set specific objectives.",
+    "consulting_p2": "Assess current financial status and restructure portfolios.",
+    "consulting_p3": "Design investment plans balancing risk and return expectations.",
+    "training_title": "Advanced Financial Training",
+    "training_desc": "Our financial training and development programs equip investors and businesses with practical knowledge, capital management skills, and advanced investment strategies.",
+    "training_p1": "Training roadmaps from basic to advanced for all levels.",
+    "training_p2": "Combine fundamental theory with practical case studies.",
+    "training_p3": "Provide effective 1:1 and group coaching programs.",
+    "fintech_title": "FinTech Solutions & Innovation",
+    "fintech_desc": "Develop financial technology and AI solutions to optimize processes, enabling faster and more accurate decisions.",
+    "fintech_p1": "Apply AI to market data analysis and trend forecasting.",
+    "fintech_p2": "Build tools, applications, and big data systems for investment.",
+    "fintech_p3": "Continuously update and optimize technology for the best user experience.",
+    "human_title": "Human Capital Development",
+    "human_desc": "We believe people are the root of every success. Our human capital development programs empower organizations to strengthen capabilities and build sustainable cultures.",
+    "human_p1": "Design personalized training and coaching roadmaps.",
+    "human_p2": "Develop leadership, teamwork, and change management skills.",
+    "human_p3": "Unlock individual potential to contribute to organizational growth.",
+    "benefits_title": "Benefits of working with us",
+    "benefit_1_title": "Experienced Experts",
+    "benefit_1_desc": "Our team includes specialists with over 20 years of market experience, ready to accompany you.",
+    "benefit_2_title": "Clear & Structured Roadmap",
+    "benefit_2_desc": "We design practical roadmaps and strategies to help you achieve your goals feasibly.",
+    "benefit_3_title": "Continuous Partnership & Support",
+    "benefit_3_desc": "VINMOC stands by you throughout the journey, ready to assist immediately when challenges arise."
+  },
+  "tech_page": {
+    "hero_title": "Next Generation AI - Optimize Profits",
+    "hero_desc": "Master the Future of Investing – Unlock reliable signals driven by experts and smart AI technology with Ebila AI.",
+    "features_title": "Ebila AI Core Features",
+    "features_desc": "Real-time analysis systems to keep you in sync with the market and optimize trading performance.",
+    "signals_title": "AI Signals",
+    "signals_desc": "A multi-layered analysis engine combining technical convergence, indicators, and probability algorithms to deliver high-confidence trading zones.",
+    "assistant_title": "24/7 Financial Assistant",
+    "assistant_desc": "Instant, trustworthy guidance on investment tactics and emotional control driven by professionally trained AI.",
+    "performance_title": "Transparent Performance",
+    "performance_desc": "Track historical accuracy, win rate, and verified live returns through a transparent dashboard.",
+    "analysis_title": "Real-Time Market Analysis",
+    "analysis_desc": "Continuous market monitoring identifying technical convergence zones and breakout points for optimal entries.",
+    "save_time_title": "Save Time on Analysis",
+    "save_time_desc": "No more hours spent reading charts. Receive ready-to-use investment strategies in just minutes a day.",
+    "emotion_title": "Minimize Emotional Trading",
+    "emotion_desc": "Make disciplined, data-driven decisions using smart risk alerts, avoiding emotional trading biases.",
+    "pricing_title": "Experience Ebila AI Free Now",
+    "pricing_desc": "Try AI-supported trading strategies for free and start maximizing your investment returns today.",
+    "pricing_btn": "Register & Start Free Trial"
   }
 }

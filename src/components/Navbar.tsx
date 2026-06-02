@@ -143,6 +143,7 @@ export default function Navbar() {
                     <nav className="space-y-4">
                       {translatedNavItems.map((item, index) => {
                         const active = isActiveRoute(pathname, item.href);
+                        const isServices = item.href === "/services";
 
                         return (
                           <motion.div
@@ -150,6 +151,7 @@ export default function Navbar() {
                             initial={{ opacity: 0, x: 12 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.035 }}
+                            className="flex flex-col gap-1"
                           >
                             <Link
                               className={`flex items-center justify-between px-2 py-1.5 text-heading-md font-light tracking-wide transition-colors ${active ? "text-gold" : "text-white/60 hover:text-white"
@@ -160,6 +162,30 @@ export default function Navbar() {
                               <span>{item.label}</span>
                               {active && <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]" />}
                             </Link>
+
+                            {isServices && (
+                              <div className="pl-4 flex flex-col gap-2 border-l border-white/5 ml-2 mt-1">
+                                {[
+                                  { label: t("nav.services_overview"), href: "/services" },
+                                  { label: t("nav.services_finance"), href: "/services/finance" },
+                                  { label: t("nav.services_tech"), href: "/services/tech" },
+                                ].map((subItem) => {
+                                  const subActive = pathname === subItem.href;
+                                  return (
+                                    <Link
+                                      key={subItem.href}
+                                      href={subItem.href}
+                                      onClick={() => setIsMenuOpen(false)}
+                                      className={`text-body-md font-light py-1 transition-colors ${
+                                        subActive ? "text-gold" : "text-white/40 hover:text-white"
+                                      }`}
+                                    >
+                                      {subItem.label}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            )}
                           </motion.div>
                         );
                       })}

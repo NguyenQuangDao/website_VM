@@ -7,7 +7,10 @@
     "blog": "Tin tức",
     "career": "Tuyển dụng",
     "contact": "Liên hệ",
-    "book_meeting": "Đặt lịch hẹn"
+    "book_meeting": "Đặt lịch hẹn",
+    "services_overview": "Tổng quan",
+    "services_finance": "Tài chính",
+    "services_tech": "Công nghệ"
   },
   "global_cta": {
     "heading": "Kết nối với VINMOC để khám phá giải pháp đầu tư, đào tạo và công nghệ tài chính phù hợp.",
@@ -23,20 +26,33 @@
     "title2_prefix": "Bằng ",
     "title2_span": "Tri thức & Công nghệ",
     "book_meeting": "Đặt lịch hẹn",
-    "become_partner": "Trở thành đối tác"
+    "become_partner": "Trở thành đối tác",
+    "slide1_title": "Thiết kế cuộc đời ",
+    "slide1_subtitle": "Kiến tạo sự cân bằng giữa sức khỏe, tài sản và hạnh phúc.",
+    "slide2_title": "Đánh thức sức mạnh ",
+    "slide2_subtitle": "Từ tư duy, thói quen đến hành động, mọi thứ đều có thể tái thiết kế để đưa bạn đến sự thịnh vượng.",
+    "slide3_title": "Bắt đầu từ chính bạn ",
+    "slide3_subtitle": "Chúng tôi là đơn vị dịch vụ doanh nghiệp tận tâm, hợp tác cùng các thương hiệu trên toàn thế giới.",
+    "slide1_gradient": "thịnh vượng",
+    "slide2_gradient": "bên trong bạn",
+    "slide3_gradient": "hôm nay"
   },
   "home": {
     "partners_label": "Được tin cậy bởi các đối tác toàn cầu",
     "stats": {
       "events": "Sự kiện",
       "countries": "Quốc gia",
-      "investors": "Nhà đầu tư được trao quyền"
+      "investors": "Nhà đầu tư được trao quyền",
+      "participants": "Nhà đầu tư thay đổi cuộc sống",
+      "reviews": "Đánh giá hài lòng",
+      "repeated": "Khách hàng quay lại tin cậy",
+      "experience": "Năm kinh nghiệm phát triển"
     },
     "about": {
       "label": "Về VINMOC",
-      "title": "Kiến tạo thịnh vượng ",
-      "title_span": "bằng tri thức và công nghệ",
-      "description": "VINMOC Group trang bị cho nhà đầu tư kiến thức, công cụ và hệ thống đúng để đạt được tăng trưởng bền vững trên thị trường tài chính.",
+      "title": "Đồng hành và Hỗ trợ",
+      "title_span": "Kiến tạo chiến lược đầu tư hiệu quả và bền vững",
+      "description": "Chúng tôi nỗ lực phát triển các giải pháp tài chính, công nghệ và truyền thông thực tiễn phù hợp với nhu cầu riêng biệt của từng nhà đầu tư cá nhân và doanh nghiệp. Chúng tôi cung cấp các chương trình đào tạo, dịch vụ tư vấn và ứng dụng công nghệ trí tuệ nhân tạo (AI) hiện đại, giúp khách hàng đạt được sự tăng trưởng bền vững.",
       "learn_more": "Tìm hiểu thêm"
     },
     "gallery": {
@@ -92,6 +108,28 @@
         "hoang_sa_desc": "Quần đảo Hoàng Sa thuộc chủ quyền lãnh thổ thiêng liêng và không thể tách rời của Việt Nam.",
         "truong_sa_desc": "Quần đảo Trường Sa thuộc chủ quyền lãnh thổ thiêng liêng và không thể tách rời của Việt Nam."
       }
+    },
+    "culture": {
+      "label": "Văn hóa doanh nghiệp",
+      "title": "Tinh thần và giá trị ",
+      "title_span": "dẫn dắt tại VINMOC",
+      "description": "Chúng tôi khuyến khích cá nhân tư duy đột phá, hành động linh hoạt, ứng dụng công nghệ hiện đại và đồng hành tạo dựng giá trị bền vững.",
+      "c1_title": "Sáng tạo (Creativity)",
+      "c1_desc": "Dám nghĩ khác, hành động nhanh để tạo ra giá trị mới.",
+      "c2_title": "Hiện đại & Đổi mới (Modernity)",
+      "c2_desc": "Không ngừng đổi mới và ứng dụng công nghệ hàng đầu.",
+      "c3_title": "Linh hoạt (Flexibility)",
+      "c3_desc": "Thích ứng nhanh chóng với sự thay đổi của thị trường.",
+      "c4_title": "Hợp tác (Collaboration)",
+      "c4_desc": "Đồng hành và cùng nhau phát triển bền vững.",
+      "c5_title": "Chính trực (Integrity)",
+      "c5_desc": "Minh bạch và trung thực trong mọi dịch vụ.",
+      "c6_title": "Trách nhiệm xã hội (Social Responsibility)",
+      "c6_desc": "Kiến tạo giá trị thực cho cộng đồng.",
+      "c7_title": "Phát triển liên tục (Continuous Growth)",
+      "c7_desc": "Không ngừng học hỏi và nâng cao năng lực.",
+      "c8_title": "Thấu cảm (Empathy)",
+      "c8_desc": "Thấu hiểu và trân trọng giá trị con người."
     }
   },
   "about": {
@@ -113,7 +151,13 @@
       "countries_val": "5+ Quốc gia",
       "events_val": "350+ Sự kiện",
       "industry_val": "Giải thưởng & Công nhận"
-    }
+    },
+    "mission_label": "Sứ mệnh của chúng tôi",
+    "mission_title": "Từ tri thức đến công nghệ, biến mục tiêu thành hiện thực",
+    "mission_desc": "Chúng tôi cung cấp các giải pháp tư vấn, đào tạo và công nghệ hỗ trợ bởi AI cho nhà đầu tư và doanh nghiệp, đồng hành cùng họ từ tri thức đến công nghệ, biến mục tiêu tài chính thành hiện thực và kiến tạo sự thịnh vượng bền vững.",
+    "vision_label": "Tầm nhìn của chúng tôi",
+    "vision_title": "Hệ sinh thái tin cậy cho sự thịnh vượng bền vững",
+    "vision_desc": "Trở thành hệ sinh thái hàng đầu về tư vấn và công nghệ, trao quyền cho hàng triệu nhà đầu tư và doanh nghiệp trên toàn thế giới xây dựng sự thịnh vượng bền vững, và là điểm đến tin cậy của mọi nhà đầu tư."
   },
   "services": {
     "hero_title": "Kiến thức đầu tư, Huấn luyện & Giải pháp Công nghệ Tài chính",
@@ -506,24 +550,24 @@
     ],
     "values": [
       {
-        "title": "Hợp lực thành công",
-        "description": "Chúng tôi kết nối và cộng hưởng sức mạnh để cùng nhau đạt được thành công bền vững."
-      },
-      {
-        "title": "Đối tác tin cậy",
-        "description": "Chúng tôi xây dựng niềm tin dài hạn và sự đồng hành chiến lược cùng đối tác và khách hàng."
-      },
-      {
-        "title": "Vì cộng đồng",
-        "description": "Chúng tôi cam kết tạo ra các giá trị tích cực và đóng góp thiết thực cho cộng đồng."
+        "title": "Đồng hành & Đối tác",
+        "description": "Luôn đồng hành và sát cánh cùng khách hàng và đối tác trên con đường thịnh vượng."
       },
       {
         "title": "Bền vững",
-        "description": "Chúng tôi ưu tiên các giải pháp dài hạn hơn là lợi ích ngắn hạn."
+        "description": "Ưu tiên các giải pháp dài hạn đem lại giá trị bền vững hơn là lợi ích ngắn hạn."
       },
       {
-        "title": "Thịnh vượng",
-        "description": "Chúng tôi đồng hành cùng nhà đầu tư kiến tạo sự thịnh vượng tài chính bền vững."
+        "title": "Đổi mới & Sáng tạo",
+        "description": "Không ngừng ứng dụng công nghệ mới, AI và các tiếp cận hiện đại để tối ưu hiệu quả."
+      },
+      {
+        "title": "Minh bạch",
+        "description": "Rõ ràng, trung thực và nhất quán trong mọi phiên tư vấn và hoạt động đầu tư."
+      },
+      {
+        "title": "Đặt con người làm trung tâm",
+        "description": "Chúng tôi tin rằng sự tăng trưởng bền vững bắt đầu từ việc trao quyền và phát triển con người."
       }
     ],
     "culturePoints": [
@@ -534,59 +578,39 @@
       "Tôn trọng giá trị dài hạn"
     ],
     "teamMembers": {
-      "michael-nguyen": {
-        "role": "Nhà sáng lập & CEO",
-        "position": "Founder & CEO",
-        "bio": "Đồng sáng lập và định hướng chiến lược phát triển hệ sinh thái VINMOC toàn cầu."
+      "pham-thanh-bien": {
+        "role": "Nhà sáng lập",
+        "position": "Founder",
+        "bio": "Người sáng lập hệ sinh thái VINMOC, chuyên gia tư vấn chiến lược và hoạch định tài chính."
       },
-      "linh-tran": {
-        "role": "Giám đốc Đầu tư",
-        "position": "Chief Investment Officer",
-        "bio": "Quản lý danh mục đầu tư và chịu trách nhiệm xây dựng chiến lược phân bổ tài sản dài hạn."
+      "nguyen-lan": {
+        "role": "Giám đốc",
+        "position": "Director",
+        "bio": "Điều hành hoạt động kinh doanh, phát triển chiến lược và đối tác, tối ưu vận hành, nâng cao chất lượng dịch vụ và hỗ trợ khách hàng."
       },
-      "david-le": {
-        "role": "Trưởng bộ phận Nghiên cứu",
-        "position": "Head of Research",
-        "bio": "Dẫn dắt đội ngũ nghiên cứu thị trường, phân tích vĩ mô và bối cảnh dữ liệu tài chính."
+      "the-hoa": {
+        "role": "Giám đốc",
+        "position": "Director",
+        "bio": "Điều hành hoạt động kinh doanh, phát triển chiến lược và đối tác, tối ưu vận hành, nâng cao chất lượng dịch vụ và hỗ trợ khách hàng."
       },
-      "anna-pham": {
-        "role": "Giám đốc Vận hành",
-        "position": "Head of Operations",
-        "bio": "Điều phối hoạt động doanh nghiệp, thiết lập quan hệ đối tác chiến lược và mở rộng kinh doanh."
+      "thanh-tran": {
+        "role": "Giám đốc",
+        "position": "Director",
+        "bio": "Điều hành hoạt động kinh doanh, phát triển chiến lược và đối tác, tối ưu vận hành, nâng cao chất lượng dịch vụ và hỗ trợ khách hàng."
       }
     },
     "blogPosts": {
-      "ebila-ai-thailand": {
-        "title": "Ebila AI Thái Lan",
-        "excerpt": "Ebila AI mở rộng hoạt động và phục vụ thị trường đầu tư tại Thái Lan."
+      "ebila-ai-pioneer": {
+        "title": "Ebila AI – Trợ Thủ Trí Tuệ Nhân Tạo Tiên Phong Dành Cho Nhà Đầu Tư Thế Hệ Mới",
+        "excerpt": "Sự hội tụ giữa dữ liệu lớn, sức mạnh AI và các phương pháp quản trị tài chính..."
       },
-      "ebila-ai-dubai": {
-        "title": "Ebila AI Dubai",
-        "excerpt": "Đồng hành và kết nối các giải pháp công nghệ tài chính Ebila AI tại trung tâm tài chính Dubai."
+      "long-bien-marathon-2024": {
+        "title": "Long Biên marathon 2024",
+        "excerpt": "Vinmoc tham dự giải Long Biên Marathon 2024 để chinh phục những thử thách và giới hạn của bản thân..."
       },
-      "ironman-conquest": {
-        "title": "Chinh phục giải Ironman",
-        "excerpt": "Tinh thần bền bỉ và ý chí kiên định của đội ngũ VINMOC khi chinh phục thử thách Ironman."
-      },
-      "running-marathons": {
-        "title": "Các giải chạy bộ Tiền Phong, Long Biên",
-        "excerpt": "VINMOC đồng hành cùng các hoạt động rèn luyện thể chất thông qua các giải chạy Tiền Phong Marathon và Long Biên Marathon."
-      },
-      "maximize-profits-event": {
-        "title": "Sự kiện Tối đa hoá lợi nhuận",
-        "excerpt": "Hội thảo chuyên sâu giúp nhà đầu tư thiết lập chiến lược tối ưu và kỷ luật trong quản lý danh mục tài sản."
-      },
-      "cashching-kids": {
-        "title": "Cashching Kids",
-        "excerpt": "Chương trình giáo dục tư duy tài chính sớm dành cho thế hệ tương lai."
-      },
-      "charity-programs": {
-        "title": "Các chương trình từ thiện",
-        "excerpt": "Lan tỏa yêu thương và chia sẻ trách nhiệm xã hội cùng các hoạt động thiện nguyện thiết thực của VINMOC."
-      },
-      "mountain-climbing": {
-        "title": "Các chương trình leo núi: Fansipan, Nhìu Cồ San, Putaleng",
-        "excerpt": "Vượt qua giới hạn bản thân, rèn luyện bản lĩnh tại các đỉnh núi Fansipan, Nhìu Cồ San, Putaleng cùng đội ngũ."
+      "million-journey-k21": {
+        "title": "Hành trình triệu đô K21 – Hành trình vượt ngưỡng và nâng cấp bản thân",
+        "excerpt": "Đây là một sự kiện đặc biệt kết hợp giữa hành trình chinh phục đỉnh Fansipan – nóc nhà Đông Dương..."
       }
     },
     "jobs": {
@@ -676,5 +700,59 @@
       "Môi trường làm việc trẻ trung năng động",
       "Lễ ký kết hợp tác phát triển ebila.net"
     ]
+  },
+  "finance_page": {
+    "hero_title": "Dịch vụ Tài chính & Quản trị Capital",
+    "hero_desc": "Tổng hợp các giải pháp chuyên sâu từ tư vấn tài chính, chương trình đào tạo, ứng dụng công nghệ tài chính đến phát triển nhân lực cốt lõi.",
+    "section_title": "Các Trụ Cột Dịch Vụ Tài Chính",
+    "section_desc": "VINMOC kết hợp các phương pháp quản trị hiện đại và công nghệ tiên tiến để hỗ trợ nhà đầu tư.",
+    "consulting_title": "Tư vấn Tài chính chuyên nghiệp",
+    "consulting_desc": "Chúng tôi cung cấp dịch vụ tư vấn tài chính chuyên nghiệp, giúp cá nhân và doanh nghiệp xây dựng chiến lược đầu tư bền vững, quản trị rủi ro và tối ưu hóa nguồn vốn.",
+    "consulting_p1": "Phân tích nhu cầu và thiết lập mục tiêu tài chính cụ thể.",
+    "consulting_p2": "Đánh giá hiện trạng tài chính và cơ cấu lại danh mục tài sản.",
+    "consulting_p3": "Thiết kế kế hoạch đầu tư cân bằng giữa mức độ rủi ro và lợi nhuận kỳ vọng.",
+    "training_title": "Đào tạo Tài chính chuyên sâu",
+    "training_desc": "Chương trình huấn luyện và đào tạo tài chính của chúng tôi trang bị cho nhà đầu tư kiến thức thực tiễn, kỹ năng quản trị vốn và các chiến lược đầu tư tiên tiến.",
+    "training_p1": "Lộ trình đào tạo từ cơ bản đến nâng cao cho mọi cấp độ.",
+    "training_p2": "Kết hợp lý thuyết nền tảng với các nghiên cứu tình huống thực chiến.",
+    "training_p3": "Cung cấp các chương trình huấn luyện 1:1 và làm việc nhóm hiệu quả.",
+    "fintech_title": "Giải pháp Công nghệ Tài chính (Fintech)",
+    "fintech_desc": "Ứng dụng công nghệ tài chính và AI để tối ưu hóa quy trình đầu tư, hỗ trợ khách hàng ra quyết định nhanh chóng và chính xác hơn.",
+    "fintech_p1": "Áp dụng trí tuệ nhân tạo để phân tích dữ liệu thị trường và dự báo xu hướng.",
+    "fintech_p2": "Xây dựng các công cụ, ứng dụng và hệ thống dữ liệu lớn phục vụ đầu tư.",
+    "fintech_p3": "Liên tục cập nhật và nâng cấp trải nghiệm người dùng với công nghệ mới nhất.",
+    "human_title": "Phát triển Nguồn nhân lực (Human Capital)",
+    "human_desc": "Chúng tôi tin rằng con người là gốc rễ của mọi thành công. Chương trình phát triển nguồn nhân lực giúp các tổ chức củng cố năng lực và xây dựng văn hóa bền vững.",
+    "human_p1": "Thiết kế lộ trình đào tạo và huấn luyện cá nhân hóa theo nhu cầu.",
+    "human_p2": "Phát triển kỹ năng lãnh đạo, làm việc nhóm và năng lực quản trị sự thay đổi.",
+    "human_p3": "Giải phóng tiềm năng cá nhân đóng góp vào sự phát triển chung của tổ chức.",
+    "benefits_title": "Lợi ích khi đồng hành cùng VINMOC",
+    "benefit_1_title": "Chuyên gia giàu kinh nghiệm",
+    "benefit_1_desc": "Đội ngũ chuyên gia với hơn 20 năm kinh nghiệm thực chiến trên thị trường luôn sẵn sàng đồng hành cùng bạn.",
+    "benefit_2_title": "Lộ trình rõ ràng & cấu trúc",
+    "benefit_2_desc": "Chúng tôi thiết kế các chiến lược cụ thể, thực tế giúp bạn đạt được mục tiêu tài chính một cách khả thi nhất.",
+    "benefit_3_title": "Hỗ trợ & Đồng hành liên tục",
+    "benefit_3_desc": "VINMOC luôn sát cánh bên bạn trong suốt hành trình đầu tư, sẵn sàng hỗ trợ giải quyết khó khăn lập tức."
+  },
+  "tech_page": {
+    "hero_title": "Thế hệ AI tiếp theo - Tối ưu lợi nhuận",
+    "hero_desc": "Làm chủ tương lai đầu tư - Mở khóa các tín hiệu giao dịch đáng tin cậy được hỗ trợ bởi chuyên gia và trí tuệ nhân tạo thông minh Ebila AI.",
+    "features_title": "Các Tính Năng Cốt Lõi Của Ebila AI",
+    "features_desc": "Hệ thống phân tích thời gian thực giúp bạn đón đầu xu hướng và tối ưu hóa hiệu suất giao dịch.",
+    "signals_title": "Tín hiệu AI (AI Signals)",
+    "signals_desc": "Hệ thống phân tích đa tầng kết hợp mô hình hội tụ kỹ thuật, chỉ báo chuyên sâu và thuật toán xác suất để đưa ra các vùng giá có độ tin cậy cao.",
+    "assistant_title": "Trợ lý Tài chính 24/7",
+    "assistant_desc": "Cung cấp hướng dẫn tức thì về chiến thuật đầu tư, quản trị rủi ro và kiểm soát tâm lý giao dịch dựa trên AI được đào tạo chuyên sâu.",
+    "performance_title": "Hiệu suất minh bạch",
+    "performance_desc": "Theo dõi lịch sử giao dịch, tỷ lệ thắng (win rate) và lợi nhuận thực tế một cách trực quan, được xác thực rõ ràng.",
+    "analysis_title": "Phân tích thị trường thời gian thực",
+    "analysis_desc": "Tự động quét thị trường 24/7, phát hiện các vùng hội tụ kỹ thuật và điểm đột phá (breakout) để vào lệnh tối ưu.",
+    "save_time_title": "Tiết kiệm thời gian phân tích",
+    "save_time_desc": "Không còn mất hàng giờ nhìn biểu đồ. Nhận chiến lược giao dịch hoàn chỉnh chỉ trong vài phút mỗi ngày.",
+    "emotion_title": "Kiểm soát tâm lý giao dịch",
+    "emotion_desc": "Đưa ra quyết định dựa trên dữ liệu và kỷ luật hệ thống, loại bỏ yếu tố cảm xúc giúp đầu tư nhất quán hơn.",
+    "pricing_title": "Bắt đầu trải nghiệm Ebila AI miễn phí",
+    "pricing_desc": "Trải nghiệm ngay các chiến lược được hỗ trợ bởi AI và bắt đầu tối ưu hóa lợi nhuận đầu tư của bạn hôm nay.",
+    "pricing_btn": "Đăng ký trải nghiệm ngay"
   }
 }

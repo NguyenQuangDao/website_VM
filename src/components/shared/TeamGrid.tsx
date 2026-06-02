@@ -20,7 +20,7 @@ export default function TeamGrid({ members }: TeamGridProps) {
     <>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {members.map((member) => (
-          <BorderGlow className="h-full border border-white/5 bg-white/[0.01] rounded-[24px] shadow-card hover:border-gold/20 transition-all duration-300" key={member.id}>
+          <BorderGlow className="h-full border border-white/5 bg-white/[0.01] rounded-[24px] shadow-card hover:border-gold/20 transition-all duration-300 cursor-pointer" key={member.id}>
             <button
               className="group overflow-hidden rounded-[24px] text-left flex flex-col h-full justify-between w-full"
               onClick={() => setSelected(member)}
@@ -78,8 +78,8 @@ export default function TeamGrid({ members }: TeamGridProps) {
               >
                 <RiCloseLine aria-hidden size={22} />
               </button>
-              <div className="relative h-56 w-full">
-                <Image src={selected.avatar} alt="" fill sizes="100vw" className="object-cover" />
+              <div className="relative h-72 w-full">
+                <Image src={selected.avatar} alt="" fill sizes="100vw" className="object-contain" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-6 right-6">
                   <h3 className="text-display-md font-light text-white">{selected.name}</h3>

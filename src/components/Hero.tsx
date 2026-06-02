@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { RiArrowRightLine } from "react-icons/ri";
 import Image from "next/image";
@@ -23,6 +24,32 @@ const itemVariants = {
 
 export default function Hero() {
   const { t } = useTranslation();
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % 3);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const slides = [
+    {
+      title: t("hero.slide1_title"),
+      gradient: t("hero.slide1_gradient"),
+      subtitle: t("hero.slide1_subtitle")
+    },
+    {
+      title: t("hero.slide2_title"),
+      gradient: t("hero.slide2_gradient"),
+      subtitle: t("hero.slide2_subtitle")
+    },
+    {
+      title: t("hero.slide3_title"),
+      gradient: t("hero.slide3_gradient"),
+      subtitle: t("hero.slide3_subtitle")
+    }
+  ];
 
   return (
     <section
@@ -50,7 +77,7 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           variants={containerVariants}
-          className="max-w-4xl mx-auto flex flex-col items-center"
+          className="max-w-4xl mx-auto flex flex-col items-center w-full"
         >
           <motion.div variants={itemVariants}>
             <Image
@@ -64,40 +91,40 @@ export default function Hero() {
             />
           </motion.div>
 
-          <motion.p
-            className="mt-6 max-w-xl text-display-sm font-light leading-7 text-white/50"
-            variants={itemVariants}
-          >
-            {t("hero.description")}
-          </motion.p>
-
-          <motion.h1
-            className="mt-4 text-display-lg leading-[1.08] text-white tracking-tight"
-            variants={itemVariants}
-          >
-            {t("hero.title1")}
-          </motion.h1>
-
-          <motion.h1
-            className="mt-1 text-display-lg leading-[1.08] tracking-tight text-white"
-            variants={itemVariants}
-          >
-            {t("hero.title2_prefix")}<span className="gradient-text-hero">{t("hero.title2_span")}</span>
-          </motion.h1>
+          <div className="mt-8 min-h-[220px] sm:min-h-[260px] w-full relative flex items-center justify-center overflow-hidden py-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={slideIndex}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+                className="absolute inset-x-0 text-center flex flex-col items-center justify-center px-4"
+              >
+                <h2 className="text-display-lg font-light leading-[1.12] text-white tracking-tight">
+                  {slides[slideIndex].title}
+                  <span className="gradient-text-hero block sm:inline">{slides[slideIndex].gradient}</span>
+                </h2>
+                <p className="mt-6 max-w-xl text-body-lg font-light leading-7 text-white/50">
+                  {slides[slideIndex].subtitle}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           <motion.div
-            className="mt-8 flex flex-wrap items-center justify-center gap-4"
+            className="mt-8 flex flex-wrap items-center justify-center gap-4 relative z-20"
             variants={itemVariants}
           >
             <Link
-              className="btn-gold h-12 px-8 text-button-sm font-normal inline-flex items-center justify-center gap-2 select-none"
+              className="btn-gold h-12 px-8 text-button-sm font-normal inline-flex items-center justify-center gap-2 select-none cursor-pointer"
               href="/contact"
             >
               {t("hero.book_meeting")}
               <RiArrowRightLine aria-hidden size={16} />
             </Link>
             <Link
-              className="btn-ghost h-12 px-8 text-button-sm font-normal inline-flex items-center justify-center gap-2 select-none"
+              className="btn-ghost h-12 px-8 text-button-sm font-normal inline-flex items-center justify-center gap-2 select-none cursor-pointer"
               href="/contact"
             >
               {t("hero.become_partner")}
@@ -105,7 +132,6 @@ export default function Hero() {
           </motion.div>
         </motion.div>
       </div>
-
 
     </section>
   );

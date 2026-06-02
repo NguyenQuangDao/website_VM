@@ -66,6 +66,28 @@ export default function AboutPage() {
 
       <div className="bg-black py-20 lg:py-28 text-white relative z-10">
         <main className="section-shell">
+          {/* Mission & Vision Section */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 lg:mb-24">
+            <BorderGlow className="border border-white/5 bg-white/[0.01] rounded-2xl p-8 hover:border-gold/20 transition-all flex flex-col justify-between">
+              <div>
+                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{t("about.mission_label")}</p>
+                <h3 className="mt-3 text-heading-md font-light text-white leading-snug">{t("about.mission_title")}</h3>
+                <p className="text-body-md font-light text-white/50 mt-4 leading-relaxed">
+                  {t("about.mission_desc")}
+                </p>
+              </div>
+            </BorderGlow>
+            <BorderGlow className="border border-white/5 bg-white/[0.01] rounded-2xl p-8 hover:border-gold/20 transition-all flex flex-col justify-between">
+              <div>
+                <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{t("about.vision_label")}</p>
+                <h3 className="mt-3 text-heading-md font-light text-white leading-snug">{t("about.vision_title")}</h3>
+                <p className="text-body-md font-light text-white/50 mt-4 leading-relaxed">
+                  {t("about.vision_desc")}
+                </p>
+              </div>
+            </BorderGlow>
+          </div>
+
           {/* Main 2-Column Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 

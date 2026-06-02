@@ -82,17 +82,17 @@ function MemberCard({ member }: { member: typeof teamMembers[0] }) {
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white" />
-          
+
           {/* Avatar frame */}
           <div
             className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full border-4 shadow-lg overflow-hidden bg-white flex items-center justify-center"
-            style={{ 
+            style={{
               borderColor: member.color,
               width: "76px",
               height: "76px"
             }}
           >
-            <div 
+            <div
               className="w-full h-full flex items-center justify-center text-white font-heading text-lg font-bold"
               style={{ backgroundColor: member.color }}
             >
@@ -108,10 +108,10 @@ function MemberCard({ member }: { member: typeof teamMembers[0] }) {
           <p className="mt-1 text-xs font-bold uppercase tracking-wider" style={{ color: member.color }}>
             {member.role}
           </p>
-          
+
           {/* Custom Divider */}
           <div className="mx-auto my-4 h-[1px] w-12 bg-black/5" />
-          
+
           {/* Custom Chips/Tags */}
           <div className="flex flex-wrap justify-center gap-2">
             {member.skills.map((skill) => (
@@ -177,8 +177,9 @@ export default function Team() {
         whileInView="visible"
       >
         {teamMembers.map((member) => (
-          <motion.div 
-            key={member.name} 
+          <motion.div
+            key={member.name}
+            className="cursor-pointer"
             variants={{
               hidden: { opacity: 0, y: 24 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }

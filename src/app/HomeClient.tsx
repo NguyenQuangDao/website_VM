@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { RiArrowRightLine, RiAwardLine, RiCalendarEventLine, RiGlobalLine, RiLinkedinBoxLine } from "react-icons/ri";
+import { RiArrowRightLine, RiAwardLine, RiCalendarEventLine, RiGlobalLine, RiLinkedinBoxLine, RiStarLine, RiCheckDoubleLine, RiTimerLine } from "react-icons/ri";
 import GlobalCTA from "@/components/GlobalCTA";
 import MagicBento from "@/components/react-bits/MagicBento";
 import Hero from "@/components/Hero";
@@ -26,12 +26,14 @@ const itemVariants = {
 
 
 export default function HomePage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language || "vi";
 
   const trustStats = [
-    { value: "350+", label: t("home.stats.events"), icon: RiCalendarEventLine },
-    { value: "5+", label: t("home.stats.countries"), icon: RiGlobalLine },
-    { value: "50K+", label: t("home.stats.investors"), icon: RiAwardLine }
+    { value: currentLang.startsWith("vi") ? "50.000+" : "50K+", label: t("home.stats.participants"), icon: RiAwardLine },
+    { value: "4.95", label: t("home.stats.reviews"), icon: RiStarLine },
+    { value: "98%", label: t("home.stats.repeated"), icon: RiCheckDoubleLine },
+    { value: "10+", label: t("home.stats.experience"), icon: RiTimerLine }
   ];
 
   // Map image formats for various components
@@ -147,6 +149,39 @@ export default function HomePage() {
                 <Stack cards={stackCards} randomRotation sensitivity={50} autoplay={true} />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Corporate Culture Section */}
+      <section className="bg-black py-20 lg:py-28 relative z-10 border-t border-white/5">
+        <div className="section-shell">
+          <SectionHeading
+            label={t("home.culture.label")}
+            title={
+              <>
+                {t("home.culture.title")}<span className="gradient-text">{t("home.culture.title_span")}</span>
+              </>
+            }
+            description={t("home.culture.description")}
+          />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+              <BorderGlow
+                className="border border-white/5 bg-white/[0.01] p-5 shadow-card hover:border-gold/20 transition-all flex flex-col justify-between rounded-xl"
+                key={num}
+              >
+                <div>
+                  <span className="font-mono text-micro font-light text-gold">0{num}</span>
+                  <h4 className="mt-3 text-heading-sm font-normal text-white">
+                    {t(`home.culture.c${num}_title`)}
+                  </h4>
+                  <p className="mt-2 text-body-md font-light text-white/50 leading-relaxed">
+                    {t(`home.culture.c${num}_desc`)}
+                  </p>
+                </div>
+              </BorderGlow>
+            ))}
           </div>
         </div>
       </section>
