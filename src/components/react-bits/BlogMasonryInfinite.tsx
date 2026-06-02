@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { RiCalendarLine } from "react-icons/ri";
+import { RiCalendarLine, RiCloseLine } from "react-icons/ri";
 import type { BlogPost } from "@/lib/site-data";
 import { useTranslation } from "react-i18next";
 
@@ -29,6 +29,7 @@ export default function BlogMasonryInfinite({
   className = ""
 }: BlogMasonryInfiniteProps) {
   const { t } = useTranslation();
+  const [activeImage, setActiveImage] = React.useState<{ src: string; title: string } | null>(null);
 
   // If there are no posts, render an empty state
   if (posts.length === 0) {
@@ -79,19 +80,24 @@ export default function BlogMasonryInfinite({
                   animationDuration: `${col.duration}s`,
                   animationTimingFunction: "linear",
                   animationIterationCount: "infinite",
+                  animationPlayState: activeImage ? "paused" : "running",
                 }}
               >
                 {/* Scrollable list */}
                 {col.items.map((post, itemIdx) => {
                   const isGalleryItem = !post.slug;
                   const CardWrapper = isGalleryItem ? ("div" as any) : Link;
-                  const wrapperProps = isGalleryItem ? {} : { href: `/blog/${post.slug}` };
+                  const wrapperProps = isGalleryItem
+                    ? {
+                      onClick: () => setActiveImage({ src: post.coverImage, title: post.title }),
+                    }
+                    : { href: `/blog/${post.slug}` };
 
                   return (
                     <CardWrapper
                       key={`col-${colIdx}-post-${post.id}-${itemIdx}`}
                       {...wrapperProps}
-                      className={`group relative block overflow-hidden rounded-[20px] border border-white/5 bg-white/[0.01] transition-all duration-300 hover:border-gold/30 hover:scale-[1.01] hover:shadow-lg ${isGalleryItem ? "cursor-default" : "cursor-pointer"
+                      className={`group relative block overflow-hidden rounded-[20px] border border-white/5 bg-white/[0.01] transition-all duration-300 hover:border-gold/30 hover:scale-[1.01] hover:shadow-lg ${isGalleryItem ? "cursor-zoom-in" : "cursor-pointer"
                         }`}
                     >
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-white/5">
@@ -115,7 +121,7 @@ export default function BlogMasonryInfinite({
                           </div>
                         )}
                       </div>
-                      <div className="p-5">
+                      {/* <div className="p-5">
                         <h4 className={`text-heading-sm font-normal leading-snug text-white transition-colors line-clamp-2 ${isGalleryItem ? "" : "group-hover:text-gold"}`}>
                           {post.title}
                         </h4>
@@ -124,7 +130,7 @@ export default function BlogMasonryInfinite({
                             {post.excerpt}
                           </p>
                         )}
-                      </div>
+                      </div> */}
                     </CardWrapper>
                   );
                 })}
@@ -133,6 +139,43 @@ export default function BlogMasonryInfinite({
           );
         })}
       </div>
+
+      {activeImage && (
+        <div
+          className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-black/85 backdrop-blur-md p-6"
+          onClick={() => setActiveImage(null)}
+        >
+          {/* Close button */}
+          <button
+            className="absolute top-6 right-6 z-50 rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 hover:scale-105 transition-all duration-200 cursor-pointer"
+            onClick={() => setActiveImage(null)}
+            aria-label="Close"
+          >
+            <RiCloseLine size={24} />
+          </button>
+
+          <div
+            className="relative max-w-full max-h-[80%] flex flex-col items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative aspect-[16/10] w-[85vw] max-w-[900px] max-h-[70vh] overflow-hidden">
+              <Image
+                src={activeImage.src}
+                alt={activeImage.title}
+                fill
+                className="object-contain"
+                sizes="(min-width: 1024px) 900px, 85vw"
+                priority
+              />
+            </div>
+            {/* {activeImage.title && (
+              <p className="mt-5 text-center text-body-md font-light text-white/80 px-6 max-w-2xl">
+                {activeImage.title}
+              </p>
+            )} */}
+          </div>
+        </div>
+      )}
 
       <style jsx global>{`
         @keyframes blog-scroll-up {
