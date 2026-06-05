@@ -20,7 +20,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 21.0285,
     lng: 105.8542,
-    src: "/images/media/image89.png",
+    src: "/images/flags/vn.png",
     label: "Vietnam",
     size: 2.2,
     key: "vietnam",
@@ -32,7 +32,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 1.3521,
     lng: 103.8198,
-    src: "/images/media/image90.png",
+    src: "/images/flags/sg.png",
     label: "Singapore",
     size: 1.8,
     key: "singapore",
@@ -44,7 +44,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 37.5665,
     lng: 126.978,
-    src: "/images/media/image91.png",
+    src: "/images/flags/kr.png",
     label: "South Korea",
     size: 1.5,
     key: "korea",
@@ -56,7 +56,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 35.6762,
     lng: 139.6503,
-    src: "/images/media/image92.png",
+    src: "/images/flags/jp.png",
     label: "Japan",
     size: 1.5,
     key: "japan",
@@ -68,7 +68,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 52.52,
     lng: 13.405,
-    src: "/images/media/image93.png",
+    src: "/images/flags/de.png",
     label: "Germany",
     size: 1.5,
     key: "germany",
@@ -80,7 +80,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 40.7128,
     lng: -74.006,
-    src: "/images/media/image94.png",
+    src: "/images/flags/us.png",
     label: "USA",
     size: 1.6,
     key: "usa",
@@ -92,7 +92,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: -33.8688,
     lng: 151.2093,
-    src: "/images/media/image95.png",
+    src: "/images/flags/au.png",
     label: "Australia",
     size: 1.5,
     key: "australia",
@@ -104,7 +104,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 16.5,
     lng: 112.0,
-    src: "/images/media/image96.png",
+    src: "/images/flags/vn.png",
     label: "Hoàng Sa (Vietnam)",
     size: 1.0,
     key: "hoang_sa",
@@ -116,7 +116,7 @@ const networkNodes: NetworkNode[] = [
   {
     lat: 9.25,
     lng: 114.41,
-    src: "/images/media/image97.png",
+    src: "/images/flags/vn.png",
     label: "Trường Sa (Vietnam)",
     size: 1.0,
     key: "truong_sa",
