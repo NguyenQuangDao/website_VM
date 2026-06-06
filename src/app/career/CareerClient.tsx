@@ -1,18 +1,28 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { RiArrowRightLine, RiBriefcaseLine, RiCheckLine, RiMapPinLine } from "react-icons/ri";
 import GlobalCTA from "@/components/GlobalCTA";
 import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
 import BorderGlow from "@/components/react-bits/BorderGlow";
-import { culturePoints, jobs } from "@/lib/site-data";
+import { culturePoints, jobs, JobPosition } from "@/lib/site-data";
 import { useTranslation } from "react-i18next";
+import RecruitmentFormModal from "@/components/shared/RecruitmentFormModal";
 
 const benefits = ["Tinh thần học tập liên tục", "Tư duy hệ thống", "Đổi mới bằng công nghệ", "Đồng hành cùng cộng đồng"];
 
 export default function CareerPage() {
   const { t } = useTranslation();
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedJob, setSelectedJob] = useState<JobPosition | null>(null);
+
+  const handleApplyClick = (job: JobPosition) => {
+    setSelectedJob(job);
+    setIsModalOpen(true);
+  };
 
   return (
     <>
@@ -20,7 +30,7 @@ export default function CareerPage() {
         title={t("career.hero_title")}
         description={t("career.hero_desc")}
         primaryLabel={t("career.hero_btn_open")}
-        primaryHref="/contact"
+        primaryHref="#open-positions-section"
         secondaryLabel={t("career.hero_btn_contact")}
         secondaryHref="/contact"
         image="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80"
@@ -79,7 +89,7 @@ export default function CareerPage() {
       </section>
 
       {/* Open Positions Section */}
-      <section className="bg-black py-20 text-white lg:py-28 border-t border-white/15 relative z-10">
+      <section id="open-positions-section" className="bg-black py-20 text-white lg:py-28 border-t border-white/15 relative z-10">
         <div className="section-shell">
           <SectionHeading
             inverse
@@ -120,10 +130,13 @@ export default function CareerPage() {
                     ))}
                   </ul>
                 </div>
-                <Link className="mt-8 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3" href="/contact">
+                <button 
+                  className="mt-8 inline-flex items-center gap-2 text-button-sm font-normal text-gold transition-all hover:gap-3 cursor-pointer text-left" 
+                  onClick={() => handleApplyClick(job)}
+                >
                   {t("career.btn_apply")}
                   <RiArrowRightLine aria-hidden size={18} />
-                </Link>
+                </button>
               </BorderGlow>
             ))}
           </div>
@@ -131,6 +144,12 @@ export default function CareerPage() {
       </section>
 
       <GlobalCTA />
+
+      <RecruitmentFormModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        selectedJob={selectedJob} 
+      />
     </>
   );
 }

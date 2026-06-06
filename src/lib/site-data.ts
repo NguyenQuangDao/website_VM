@@ -88,6 +88,7 @@ export type FAQItem = {
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: "Events", href: "/events" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Blog", href: "/blog" },
