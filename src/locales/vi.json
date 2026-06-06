@@ -11,7 +11,8 @@
     "book_meeting": "Đặt lịch hẹn",
     "services_overview": "Tổng quan",
     "services_finance": "Tài chính",
-    "services_tech": "Công nghệ"
+    "services_tech": "Công nghệ",
+    "ecosystem": "Hệ sinh thái"
   },
   "global_cta": {
     "heading": "Kết nối với VINMOC để khám phá giải pháp đầu tư, đào tạo và công nghệ tài chính phù hợp.",
@@ -53,7 +54,7 @@
       "label": "Về VINMOC",
       "title": "Đồng hành và Hỗ trợ",
       "title_span": "Kiến tạo chiến lược đầu tư hiệu quả và bền vững",
-      "description": "Chúng tôi nỗ lực phát triển các giải pháp tài chính, công nghệ và truyền thông thực tiễn phù hợp với nhu cầu riêng biệt của từng nhà đầu tư cá nhân và doanh nghiệp. Chúng tôi cung cấp các chương trình đào tạo, dịch vụ tư vấn và ứng dụng công nghệ trí tuệ nhân tạo (AI) hiện đại, giúp khách hàng đạt được sự tăng trưởng bền vững.",
+      "description": "VINMOC GROUP được thành lập từ năm 2015 với mục tiêu phụng sự nhà đầu tư trên khắp Việt Nam và trên toàn cầu thông qua hoạt động chia sẻ tập trung vào lĩnh vực đầu tư tài chính. Nền tảng cho sự phát triển này là những trải nghiệm thực tiễn, những kiến thức được đóng gói qua nhiều năm kinh nghiệm của Chủ tịch Phạm Thành Biên.\n\nVới slogan: TOGETHER TO SUCCESS - VINMOC hiện diện với tinh thần đồng hành và sự chân thành với mỗi cá nhân, mỗi thành viên và mỗi nhà đầu tư đến với VINMOC",
       "learn_more": "Tìm hiểu thêm"
     },
     "gallery": {
@@ -155,10 +156,10 @@
     },
     "mission_label": "Sứ mệnh của chúng tôi",
     "mission_title": "Từ tri thức đến công nghệ, biến mục tiêu thành hiện thực",
-    "mission_desc": "Chúng tôi cung cấp các giải pháp tư vấn, đào tạo và công nghệ hỗ trợ bởi AI cho nhà đầu tư và doanh nghiệp, đồng hành cùng họ từ tri thức đến công nghệ, biến mục tiêu tài chính thành hiện thực và kiến tạo sự thịnh vượng bền vững.",
+    "mission_desc": "Together to Success - VINMOC đồng hành cùng nhà đầu tư từ Việt Nam tới toàn cầu trên con đường kiến tạo thịnh vượng với trọng tâm xây dựng dòng tiền từ hoạt động đầu tư. Đồng thời, chúng tôi cùng nhà đầu tư kiến tạo hệ sinh thái cuộc sống với mô hình tứ trụ: Sức khoẻ - Mối quan hệ - Tinh thần - Tài chính.",
     "vision_label": "Tầm nhìn của chúng tôi",
     "vision_title": "Hệ sinh thái tin cậy cho sự thịnh vượng bền vững",
-    "vision_desc": "Trở thành hệ sinh thái hàng đầu về tư vấn và công nghệ, trao quyền cho hàng triệu nhà đầu tư và doanh nghiệp trên toàn thế giới xây dựng sự thịnh vượng bền vững, và là điểm đến tin cậy của mọi nhà đầu tư."
+    "vision_desc": "VINMOC hướng tới trở thành một hệ sinh thái toàn cầu, kiến tạo hàng triệu nhà đầu tư đạt được cuộc sống thịnh vượng thông qua sự hội tụ của tri thức, công nghệ và phát triển con người.\n\nThông qua các hệ thống chia sẻ kiến thức, phát triển công nghệ thông minh và nuôi dưỡng những cộng đồng phát triển bền vững, VINMOC kiến tạo một tương lai nơi mỗi cá nhân đều có cơ hội trưởng thành, thịnh vượng và thành công cùng nhau."
   },
   "services": {
     "hero_title": "Kiến thức đầu tư, Huấn luyện & Giải pháp Công nghệ Tài chính",
@@ -500,25 +501,25 @@
         "id": "ebila-net",
         "name": "ebila.net",
         "tag": "E-learning",
-        "description": "Nền tảng học đầu tư với khóa học, video, bài học và lộ trình phát triển kỹ năng."
+        "description": "NO SKILL NO LIFE\nChuỗi những chuyên đề video chia sẻ kĩ năng, công thức và kinh nghiệm thành công trên thị trường đầu tư tài chính. Video dễ hiểu, dễ tiếp cận, kết hợp cả lý thuyết và thực hành được đúc kết từ hơn 10 năm đào tạo về đầu tư tài chính của chuyên gia Phạm Thành Biên, người đã đã kiến tạo nên hàng ngàn nhà đầu tư thành công tại Việt Nam."
       },
       {
         "id": "ebila-ai",
         "name": "ebila.ai",
         "tag": "AI Signals",
-        "description": "Bản tin tín hiệu và công nghệ AI hỗ trợ phân tích, cập nhật bối cảnh thị trường."
+        "description": "NO LIMITS JUST PROFITS\nSản phẩm cung cấp giải pháp về đầu tư tài chính với những chiến lược đầu từ hằng ngày trên rất nhiều mã sản phẩm giao dịch. Đây là một sản phẩm AI được chúng tôi nghiên cứu và phát triển dựa trên những kiến thức và sự huấn luyện của chuyên gia tài chính Phạm Thành Biên - người có 20 năm kinh nghiệm thành công trên thị trường đầu tư tài chính."
       },
       {
-        "id": "offline-courses",
-        "name": "Khóa học offline",
-        "tag": "Workshop",
-        "description": "Các chương trình huấn luyện, coaching, sự kiện đào tạo và kết nối cộng đồng."
+        "id": "cashching",
+        "name": "Cashching",
+        "tag": "Technical Convergence",
+        "description": "Học chưa xong tiền đã về\nChương trình tổng hợp kiến thức phân tích từ cơ bản đến chuyên sâu, được hệ thống và có quy trình học bài bản theo phương pháp hội tụ kỹ thuật. 3 mảng kiến thức tập trung: tìm vùng Hội tụ kỹ thuật, Quản trị vốn, Quản trị cảm xúc."
       },
       {
-        "id": "advisory-coaching",
-        "name": "Tư vấn & huấn luyện",
-        "tag": "Advisory",
-        "description": "Đồng hành cá nhân hóa, tối ưu hiệu suất đầu tư và quản trị rủi ro dài hạn."
+        "id": "maximize-profits",
+        "name": "Tối đa hoá lợi nhuận",
+        "tag": "Annual Program",
+        "description": "Chương trình offline thường niên được diễn ra trong 2 ngày liên tục. Trong chương trình, các nhà đầu tư được tiếp cận những góc nhìn quan trọng về đồng hồ kinh tế và chu kỳ kinh tế, qua đó hiểu rõ cách nền kinh tế vận động theo từng giai đoạn và ảnh hưởng của nó đến các loại tài sản. Bên cạnh phần phân tích vĩ mô, chương trình cũng hướng dẫn cách ứng dụng phương pháp hội tụ kỹ thuật để xác định các vùng giá tiềm năng trên thị trường."
       }
     ],
     "bentoProducts": [
@@ -577,24 +578,28 @@
     ],
     "values": [
       {
-        "title": "Đồng hành & Đối tác",
-        "description": "Luôn đồng hành và sát cánh cùng khách hàng và đối tác trên con đường thịnh vượng."
+        "title": "Con người là nơi hội tụ",
+        "description": "Luôn đặt con người làm trung tâm của mọi sự phát triển."
+      },
+      {
+        "title": "Thịnh vượng",
+        "description": "Thịnh vượng được kiến tạo bởi sự hội tụ của các khía cạnh cuộc sống: Sức khoẻ - Mối quan hệ - Tinh thần - Tài chính."
       },
       {
         "title": "Bền vững",
-        "description": "Ưu tiên các giải pháp dài hạn đem lại giá trị bền vững hơn là lợi ích ngắn hạn."
+        "description": "Xây dựng sự bền vững từ những tính toán tỉ mỉ, dựa trên nền tảng cơ sở chắc chắn trong mọi hoạt động đầu tư."
       },
       {
-        "title": "Đổi mới & Sáng tạo",
-        "description": "Không ngừng ứng dụng công nghệ mới, AI và các tiếp cận hiện đại để tối ưu hiệu quả."
+        "title": "Đồng hành",
+        "description": "Đồng hành cùng mỗi khách hàng trên con đường hướng tới thành công và thịnh vượng."
       },
       {
-        "title": "Minh bạch",
-        "description": "Rõ ràng, trung thực và nhất quán trong mọi phiên tư vấn và hoạt động đầu tư."
+        "title": "Chân thành",
+        "description": "Nền tảng cơ bản nhất để xây dựng những mối quan hệ chất lượng, ý nghĩa và một cộng đồng vững mạnh."
       },
       {
-        "title": "Đặt con người làm trung tâm",
-        "description": "Chúng tôi tin rằng sự tăng trưởng bền vững bắt đầu từ việc trao quyền và phát triển con người."
+        "title": "Truyền cảm hứng",
+        "description": "Không chỉ là những kiến thức hay trải nghiệm đầu tư mà còn là những ảnh hưởng tích cực đến cộng đồng nhà đầu tư từ khắp Việt Nam cho tới Thế giới."
       }
     ],
     "culturePoints": [

@@ -11,7 +11,8 @@
     "book_meeting": "Book a Meeting",
     "services_overview": "Overview",
     "services_finance": "Finance",
-    "services_tech": "Technology"
+    "services_tech": "Technology",
+    "ecosystem": "Ecosystem"
   },
   "global_cta": {
     "heading": "Connect with VINMOC to explore customized investment, education, and financial technology solutions.",
@@ -53,7 +54,7 @@
       "label": "About VINMOC",
       "title": "Accompany and Support",
       "title_span": "Creating effective and sustainable investment strategies",
-      "description": "We strive to develop practical financial, technological, and media solutions tailored for both individual investors and businesses with unique needs. We provide training programs, consulting services, and modern AI applications that empower our clients to achieve sustainable growth and deliver an optimal investment and business experience.",
+      "description": "VINMOC GROUP was established in 2015 with the mission of serving investors across Vietnam and around the world through educational and knowledge-sharing activities focused on financial investment. The foundation of this development is built upon the practical experience and expertise accumulated and refined over many years by Mr. Pham Thanh Bien.\n\nWith the slogan: TOGETHER TO SUCCESS - VINMOC embodies a spirit of partnership and sincerity, accompanying every individual, every member, and every investor who becomes part of the VINMOC community.",
       "learn_more": "Learn more"
     },
     "gallery": {
@@ -155,10 +156,10 @@
     },
     "mission_label": "Our Mission",
     "mission_title": "From knowledge to technology, we turn goals into reality",
-    "mission_desc": "We deliver consulting, training, and AI-powered solutions for investors and businesses, accompanying them from knowledge to technology, and helping turn financial goals into reality while creating lasting prosperity.",
+    "mission_desc": "Together to Success – VINMOC stands alongside investors from Vietnam to the world on their journey to prosperity life, with a strong focus on creating sustainable cash flow through investment activities.\\nWe work together with investors to build a holistic life ecosystem based on four essential pillars: Health - Relationships - Mind - Finance.",
     "vision_label": "Our Vision",
     "vision_title": "The trusted ecosystem for sustainable wealth",
-    "vision_desc": "To become a leading ecosystem of consulting and technology, empowering millions of investors and businesses worldwide to build sustainable wealth, and to be the trusted destination for every investor."
+    "vision_desc": "VINMOC aspires to become a global organization that empowers millions of investors to achieve prosperity through the convergence of knowledge, technology, and human development.\n\nThrough building knowledge-sharing ecosystems, developing intelligent technologies, and nurturing sustainable communities, VINMOC is shaping a future where every individual has the opportunity to grow, prosper, and succeed together."
   },
   "services": {
     "hero_title": "Investment Knowledge, Coaching & Financial Technology Solutions",
@@ -500,25 +501,25 @@
         "id": "ebila-net",
         "name": "ebila.net",
         "tag": "E-learning",
-        "description": "Investment education platform featuring active courses, videos, and skill paths."
+        "description": "NO SKILL NO LIFE\nA series of video modules sharing skills, formulas, and successful experiences in the financial investment market.\nThe videos are easy to understand and accessible, combining both theory and practice - distilled from more than 10 years of financial investment training experience by expert Pham Thanh Bien, who has helped develop thousands of successful investors in Vietnam."
       },
       {
         "id": "ebila-ai",
         "name": "ebila.ai",
         "tag": "AI Signals",
-        "description": "AI signal newsletters and tools supporting analysis and market context tracking."
+        "description": "NO LIMITS JUST PROFITS\nA product designed to support traders with daily trading strategies across multiple financial instruments.\nIt is an AI-powered solution developed based on the knowledge and real market experience of Mr. Pham Thanh Bien, a financial expert with over 20 years of successful experience in the investment market."
       },
       {
-        "id": "offline-courses",
-        "name": "Offline Courses",
-        "tag": "Workshop",
-        "description": "Training programs, private coaching, structured workshops, and community events."
+        "id": "cashching",
+        "name": "Cashching",
+        "tag": "Technical Convergence",
+        "description": "Learn then, Earn now\nThe program integrates analytical knowledge from basic to advanced levels, systematically structured with a structured learning process based on the Technical Convergence method. It focuses on three key areas: identifying Technical Convergence Zones, Capital management, and Emotional management."
       },
       {
-        "id": "advisory-coaching",
-        "name": "Tư vấn & huấn luyện",
-        "tag": "Advisory",
-        "description": "Personalized consulting, portfolio optimization, and long-term risk management."
+        "id": "maximize-profits",
+        "name": "Maximize Profits",
+        "tag": "Annual Program",
+        "description": "The annual offline program is held over two consecutive days. During the program, investors are introduced to important perspectives on the economic clock and economic cycles, enabling them to better understand how the economy operates through different phases and how these phases affect various asset classes. In addition to macroeconomic analysis, the program also provides guidance on applying the Technical Convergence Method to identify potential price zones in the market."
       }
     ],
     "bentoProducts": [
@@ -577,24 +578,28 @@
     ],
     "values": [
       {
-        "title": "Partnership & Support",
-        "description": "Always walking side by side with clients and partners on the road to prosperity."
+        "title": "Human Convergence",
+        "description": "Considering people as the center of all development."
       },
       {
-        "title": "Sustainability",
-        "description": "Prioritizing long-term solutions that deliver sustainable value over short-term gains."
+        "title": "Prosperity",
+        "description": "Prosperity encompasses various aspects of life, not just financial but also quality of life: health, relationships, spirituality, and happiness."
       },
       {
-        "title": "Innovation & Creativity",
-        "description": "Continuously applying new technologies, AI, and modern approaches to optimize efficiency."
+        "title": "Stability",
+        "description": "Building sustainable prosperity, every investment activity of ours is characterized by meticulous, precise, and robust calculations."
       },
       {
-        "title": "Transparency",
-        "description": "Clear, honest, and consistent in every consultation and investment activity."
+        "title": "Accompany",
+        "description": "Accompanying you on the path to success and prosperity."
       },
       {
-        "title": "People-Centered",
-        "description": "We believe sustainable growth begins with empowering and developing people."
+        "title": "Sincerity",
+        "description": "Sincerity is the foundation for building meaningful relationships and creating strong communities."
+      },
+      {
+        "title": "Inspiration",
+        "description": "It's not only about knowledge; but also inspiring and sharing values with thousands of global investors, and improving the community."
       }
     ],
     "culturePoints": [

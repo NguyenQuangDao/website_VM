@@ -10,7 +10,9 @@ import {
   RiCommunityLine,
   RiSeedlingLine,
   RiCoinsLine,
-  RiArrowRightLine
+  RiArrowRightLine,
+  RiHeartLine,
+  RiLightbulbLine
 } from "react-icons/ri";
 import GlobalCTA from "@/components/GlobalCTA";
 import BorderGlow from "@/components/react-bits/BorderGlow";
@@ -24,11 +26,12 @@ export default function AboutPage() {
   const { t } = useTranslation();
 
   const valueIcons = [
-    RiTeamLine,        // Together to success
-    RiShieldCheckLine, // Partnership
-    RiCommunityLine,   // Community
-    RiSeedlingLine,    // Sustainability
-    RiCoinsLine        // Prosperity
+    RiTeamLine,        // Human Convergence
+    RiCoinsLine,       // Prosperity
+    RiSeedlingLine,    // Stability
+    RiShieldCheckLine, // Accompany
+    RiHeartLine,       // Sincerity
+    RiLightbulbLine    // Inspiration
   ];
 
   return (
@@ -72,7 +75,7 @@ export default function AboutPage() {
               <div>
                 <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{t("about.mission_label")}</p>
                 <h3 className="mt-3 text-heading-md font-light text-white leading-snug">{t("about.mission_title")}</h3>
-                <p className="text-body-md font-light text-white/50 mt-4 leading-relaxed">
+                <p className="text-body-md font-light text-white/50 mt-4 leading-relaxed whitespace-pre-line">
                   {t("about.mission_desc")}
                 </p>
               </div>
@@ -81,7 +84,7 @@ export default function AboutPage() {
               <div>
                 <p className="text-micro-cap font-normal uppercase tracking-[0.16em] text-gold">{t("about.vision_label")}</p>
                 <h3 className="mt-3 text-heading-md font-light text-white leading-snug">{t("about.vision_title")}</h3>
-                <p className="text-body-md font-light text-white/50 mt-4 leading-relaxed">
+                <p className="text-body-md font-light text-white/50 mt-4 leading-relaxed whitespace-pre-line">
                   {t("about.vision_desc")}
                 </p>
               </div>

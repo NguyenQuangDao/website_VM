@@ -190,18 +190,18 @@ export const products: Product[] = [
     ctaHref: "/contact"
   },
   {
-    id: "offline-courses",
-    name: "Khóa học offline",
-    tag: "Workshop",
-    description: "Các chương trình huấn luyện, coaching, sự kiện đào tạo và kết nối cộng đồng.",
-    image: "/images/media/image9.png",
+    id: "cashching",
+    name: "Cashching",
+    tag: "Technical Convergence",
+    description: "Chương trình tổng hợp kiến thức phân tích từ cơ bản đến chuyên sâu, được hệ thống và có quy trình học bài bản theo phương pháp hội tụ kỹ thuật.",
+    image: "/images/media/cashching.jpg",
     ctaHref: "/contact"
   },
   {
-    id: "advisory-coaching",
-    name: "Tư vấn & huấn luyện",
-    tag: "Advisory",
-    description: "Đồng hành cá nhân hóa, tối ưu hiệu suất đầu tư và quản trị rủi ro dài hạn.",
+    id: "maximize-profits",
+    name: "Tối đa hoá lợi nhuận",
+    tag: "Annual Program",
+    description: "Chương trình offline thường niên được diễn ra trong 2 ngày liên tục.",
     image: "/images/media/image10.png",
     ctaHref: "/contact"
   }
@@ -222,11 +222,12 @@ export type ValueItem = {
 };
 
 export const values: ValueItem[] = [
-  { title: "Together to success", description: "We collaborate and unite our strengths to achieve sustainable success together." },
-  { title: "Partnership", description: "We build long-term trust and synergy with our partners and clients." },
-  { title: "Community", description: "We are committed to creating positive value and giving back to the community." },
-  { title: "Sustainability", description: "We prioritize long-term, sustainable solutions over short-term gains." },
-  { title: "Prosperity", description: "We empower investors to achieve lasting wealth and financial prosperity." }
+  { title: "Human Convergence", description: "Considering people as the center of all development." },
+  { title: "Prosperity", description: "Prosperity encompasses various aspects of life, not just financial but also quality of life: health, relationships, spirituality, and happiness." },
+  { title: "Stability", description: "Building sustainable prosperity, every investment activity of ours is characterized by meticulous, precise, and robust calculations." },
+  { title: "Accompany", description: "Accompanying you on the path to success and prosperity." },
+  { title: "Sincerity", description: "Sincerity is the foundation for building meaningful relationships and creating strong communities." },
+  { title: "Inspiration", description: "It's not only about knowledge; but also inspiring and sharing values with thousands of global investors, and improving the community." }
 ];
 
 

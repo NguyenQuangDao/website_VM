@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
@@ -22,6 +22,7 @@ import {
   ChevronLeft,
   ChevronRight
 } from "lucide-react";
+import { CountryCode, getCountryCallingCode, parsePhoneNumberFromString } from "libphonenumber-js";
 
 import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
@@ -64,85 +65,177 @@ export default function EventsClient() {
   const [notes, setNotes] = useState("");
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  // Rich corporate mock events matching the timeline schema
-  const mockEvents: TimelineTask[] = useMemo(() => [
-    {
-      id: "1",
-      title: currentLang.startsWith("vi")
-        ? "Hội nghị Thượng đỉnh Fintech Bangkok 2026"
-        : "Bangkok Fintech Summit 2026",
-      category: "Investment",
-      status: "in-progress",
-      startDate: "2026-06-03",
-      endDate: "2026-06-09",
-      progress: 85,
-      location: "Bangkok, Thailand",
-      description: currentLang.startsWith("vi")
-        ? "Giới thiệu Ebila AI tại thị trường Đông Nam Á. Hội nghị tập trung kết nối các quỹ đầu tư mạo hiểm và công bố các tín hiệu thị trường tự động sử dụng AI tiên phong."
-        : "Introducing Ebila AI to the SE Asia market. The conference focuses on connecting venture capital funds and demonstrating our pioneering AI-driven signals.",
-      assignees: [
-        { id: "e1", name: "Phạm Thành Biên", avatar: "/images/committed_staff/image1.jpg" },
-        { id: "e2", name: "Nguyễn Lan", avatar: "/images/committed_staff/image2.jpg" }
-      ]
-    },
-    {
-      id: "2",
-      title: currentLang.startsWith("vi")
-        ? "Hành trình Triệu đô K22 - Fansipan Summit"
-        : "Million Dollar Journey K22 - Fansipan Summit",
-      category: "Community",
-      status: "todo",
-      startDate: "2026-06-06",
-      endDate: "2026-06-15",
-      progress: 40,
-      location: "Fansipan, Lào Cai, Việt Nam",
-      description: currentLang.startsWith("vi")
-        ? "Hành trình rèn luyện bản lĩnh vượt ngưỡng, kết hợp leo núi Fansipan và các phiên thảo luận chuyên sâu về tư duy tài chính, quản trị rủi ro dành cho nhà đầu tư ưu tú."
-        : "A mindset-stretching teambuilding experience, combining the Fansipan summit climb with private advisory sessions on risk management for premium members.",
-      assignees: [
-        { id: "e1", name: "Phạm Thành Biên", avatar: "/images/committed_staff/image1.jpg" },
-        { id: "e3", name: "Thế Hoà", avatar: "/images/committed_staff/image4.jpg" }
-      ]
-    },
-    {
-      id: "3",
-      title: currentLang.startsWith("vi")
-        ? "Hội nghị Nhà đầu tư VIP Thường niên 2026"
-        : "Annual VIP Investor Conference 2026",
-      category: "Research",
-      status: "done",
-      startDate: "2026-06-13",
-      endDate: "2026-06-19",
-      progress: 100,
-      location: "Hà Nội, Việt Nam",
-      description: currentLang.startsWith("vi")
-        ? "Hội thảo báo cáo phân tích toàn cảnh thị trường tài chính nửa đầu năm 2026, chiến lược phân bổ tài sản và cập nhật định hướng công nghệ trong hệ sinh thái VINMOC."
-        : "Report seminar on the financial markets landscape of H1 2026, asset allocation strategies, and upcoming tech upgrades in the VINMOC ecosystem.",
-      assignees: [
-        { id: "e2", name: "Nguyễn Lan", avatar: "/images/committed_staff/image2.jpg" },
-        { id: "e4", name: "Thanh Trần", avatar: "/images/committed_staff/image3.jpg" }
-      ]
-    },
-    {
-      id: "4",
-      title: currentLang.startsWith("vi")
-        ? "Ebila AI Trading Masterclass"
-        : "Ebila AI Trading Masterclass",
-      category: "Education",
-      status: "blocked",
-      startDate: "2026-06-18",
-      endDate: "2026-06-26",
-      progress: 15,
-      location: "Online (Zoom Premium)",
-      description: currentLang.startsWith("vi")
-        ? "Khóa huấn luyện đặc quyền giúp học viên làm chủ các chỉ báo kỹ thuật, thuật toán AI và thiết lập kế hoạch giao dịch thực chiến nhất quán."
-        : "Exclusive coaching course helping students master advanced indicators, AI signals, and set up a disciplined trading system.",
-      assignees: [
-        { id: "e1", name: "Phạm Thành Biên", avatar: "/images/committed_staff/image1.jpg" },
-        { id: "e4", name: "Thanh Trần", avatar: "/images/committed_staff/image3.jpg" }
-      ]
-    }
-  ], [currentLang]);
+  // API State
+  const [events, setEvents] = useState<TimelineTask[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [debouncedKeyword, setDebouncedKeyword] = useState("");
+  const [countryCode, setCountryCode] = useState<CountryCode>("VN");
+
+  // Auto detect country from IP for phone format validation
+  useEffect(() => {
+    fetch("https://cloudflare.com/cdn-cgi/trace")
+      .then((res) => res.text())
+      .then((data) => {
+        const lines = data.split("\n");
+        const locLine = lines.find((line) => line.startsWith("loc="));
+        if (locLine) {
+          const loc = locLine.split("=")[1].trim();
+          if (loc) setCountryCode(loc as CountryCode);
+        }
+      })
+      .catch((err) => console.error("Failed to detect country from IP:", err));
+  }, []);
+
+  // Debounce search keyword query (400ms)
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedKeyword(keyword);
+    }, 400);
+    return () => clearTimeout(handler);
+  }, [keyword]);
+
+  // Helpers to map API types
+  const formatToYmd = (date: Date) => {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  };
+
+  const formatMsToYmd = (ms?: number) => {
+    if (!ms) return formatToYmd(new Date());
+    return formatToYmd(new Date(ms));
+  };
+
+  const mapStatusToApi = (st: string) => {
+    if (st === "all") return "";
+    if (st === "in-progress") return "IN_PROGRESS";
+    return st.toUpperCase();
+  };
+
+  const mapStatusToClient = (st?: string): Status => {
+    if (!st) return "todo";
+    const lower = st.toLowerCase();
+    if (lower === "in_progress" || lower === "in-progress") return "in-progress";
+    if (lower === "todo") return "todo";
+    if (lower === "done") return "done";
+    if (lower === "blocked") return "blocked";
+    return "todo";
+  };
+
+  // Fetch events from backend API
+  useEffect(() => {
+    let active = true;
+    const fetchEvents = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const startOfMonth = new Date(year, month, 1);
+        const endOfMonth = new Date(year, month + 1, 0);
+        
+        const fromDateStr = formatToYmd(startOfMonth);
+        const toDateStr = formatToYmd(endOfMonth);
+        
+        const params = new URLSearchParams();
+        params.append("fromDate", fromDateStr);
+        params.append("toDate", toDateStr);
+        
+        if (category !== "all") {
+          params.append("category", category);
+        }
+        if (status !== "all") {
+          params.append("status", mapStatusToApi(status));
+        }
+        if (debouncedKeyword) {
+          params.append("title", debouncedKeyword);
+        }
+        
+        const url = `https://test.ebila.ai/api/v1/news/events?${params.toString()}`;
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error(`Failed to fetch events: ${res.statusText}`);
+        }
+        
+        const json = await res.json();
+        if (!json.success) {
+          throw new Error(json.message || "Failed to fetch events from API");
+        }
+        
+        const apiContent = json.data?.content || [];
+        
+        const mappedEvents: TimelineTask[] = apiContent.map((item: any) => {
+          const title = currentLang.startsWith("vi")
+            ? (item.titleVi || item.titleEn || "Sự kiện")
+            : (item.titleEn || item.titleVi || "Event");
+          
+          const description = currentLang.startsWith("vi")
+            ? (item.descriptionVi || item.descriptionEn || "")
+            : (item.descriptionEn || item.descriptionVi || "");
+            
+          const eventStatus = mapStatusToClient(item.status);
+          
+          let progress = 0;
+          if (eventStatus === "done") progress = 100;
+          else if (eventStatus === "in-progress") progress = 50;
+          else if (eventStatus === "blocked") progress = 15;
+          
+          const speakerName = item.speaker || "VINMOC Member";
+          let avatar = undefined;
+          
+          const speakerLower = speakerName.toLowerCase();
+          if (speakerLower.includes("biên") || speakerLower.includes("bien")) {
+            avatar = "/images/committed_staff/image1.jpg";
+          } else if (speakerLower.includes("lan")) {
+            avatar = "/images/committed_staff/image2.jpg";
+          } else if (speakerLower.includes("hoà") || speakerLower.includes("hoa")) {
+            avatar = "/images/committed_staff/image4.jpg";
+          } else if (speakerLower.includes("trần") || speakerLower.includes("tran")) {
+            avatar = "/images/committed_staff/image3.jpg";
+          }
+          
+          return {
+            id: String(item.id),
+            title,
+            category: (item.category || "Research") as Category,
+            status: eventStatus,
+            startDate: formatMsToYmd(item.startDate),
+            endDate: formatMsToYmd(item.endDate),
+            progress,
+            location: item.location || "Vietnam",
+            description,
+            imageUrl: item.imageUrl || undefined,
+            assignees: [
+              {
+                id: `sp_${item.id}`,
+                name: speakerName,
+                avatar
+              }
+            ]
+          };
+        });
+        
+        if (active) {
+          setEvents(mappedEvents);
+        }
+      } catch (err: any) {
+        console.error("Fetch events error:", err);
+        if (active) {
+          setError(err.message || "An error occurred while loading events.");
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchEvents();
+    
+    return () => {
+      active = false;
+    };
+  }, [year, month, category, status, debouncedKeyword, currentLang]);
 
   // Statistics block
   const stats = [
@@ -152,25 +245,74 @@ export default function EventsClient() {
     { value: "24/7", label: t("tech_page.assistant_title", "Trợ lý 24/7"), icon: Activity }
   ];
 
-  const handleRegisterSubmit = (e: React.FormEvent) => {
+  const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !email || !phone) return;
 
     setFormStatus("loading");
 
-    // Simulate mock API submission
-    setTimeout(() => {
-      setFormStatus("success");
-      setTimeout(() => {
-        // Reset state after success animation
-        setFullName("");
-        setEmail("");
-        setPhone("");
-        setNotes("");
-        setRegistering(false);
-        setFormStatus("idle");
-      }, 2000);
-    }, 1200);
+    try {
+      const cleanPhone = phone.replace(/\D/g, "");
+      const parsed = parsePhoneNumberFromString(cleanPhone, countryCode);
+      const formattedPhone = parsed ? parsed.number : `+${getCountryCallingCode(countryCode)}${cleanPhone}`;
+
+      const langCode = i18n.language || "en";
+      const requestId = `req_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+
+      const nameParts = fullName.trim().split(/\s+/);
+      const lastName = nameParts[0] || "";
+      const firstName = nameParts.slice(1).join(" ") || " ";
+
+      const eventTitle = selectedEvent?.title || "Sự kiện VINMOC";
+      const messageContent = `[Đăng ký Sự kiện]
+Sự kiện: ${eventTitle}
+Người đăng ký: ${fullName}
+Email: ${email}
+SĐT: ${formattedPhone}
+Ghi chú: ${notes || "Không có"}`;
+
+      const payload = {
+        data: {
+          firstName,
+          lastName,
+          email,
+          phone: formattedPhone,
+          message: messageContent
+        },
+        langCode,
+        deviceToken: null,
+        requestId
+      };
+
+      const response = await fetch("https://test.ebila.ai/api/v1/notification/support", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "api-key": "ba6723wqbafg09a87fgmnv9d08rupyou"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setFormStatus("success");
+        setTimeout(() => {
+          setFullName("");
+          setEmail("");
+          setPhone("");
+          setNotes("");
+          setRegistering(false);
+          setFormStatus("idle");
+          setSelectedEvent(null);
+        }, 2000);
+      } else {
+        throw new Error(result.message || "Failed to submit event registration");
+      }
+    } catch (error) {
+      console.error("Event registration failed:", error);
+      setFormStatus("error");
+    }
   };
 
   const getCategoryColor = (cat: Category) => {
@@ -194,24 +336,7 @@ export default function EventsClient() {
     return `${start.toLocaleDateString(currentLang.startsWith("vi") ? "vi-VN" : "en-US", options)} - ${end.toLocaleDateString(currentLang.startsWith("vi") ? "vi-VN" : "en-US", options)}`;
   };
 
-  const filteredEvents = useMemo(() => {
-    return mockEvents.filter((event) => {
-      const matchKeyword = event.title.toLowerCase().includes(keyword.toLowerCase()) ||
-        (event.description && event.description.toLowerCase().includes(keyword.toLowerCase()));
-
-      const matchStatus = status === "all" || event.status === status;
-      const matchCategory = category === "all" || event.category === category;
-
-      const start = new Date(event.startDate);
-      const end = new Date(event.endDate);
-      const monthStart = new Date(year, month, 1);
-      const monthEnd = new Date(year, month + 1, 0);
-
-      const inMonth = !(end < monthStart || start > monthEnd);
-
-      return matchKeyword && matchStatus && matchCategory && inMonth;
-    });
-  }, [keyword, status, category, mockEvents, year, month]);
+  const filteredEvents = events;
 
   const yearsRange = useMemo(() => {
     const startY = 2015;
@@ -403,7 +528,9 @@ export default function EventsClient() {
             <Button
               className="w-full sm:w-auto rounded-full bg-gold text-black hover:bg-gold-light border-0 px-6 py-4 transition-all text-xs font-normal cursor-pointer shrink-0"
               onClick={() => {
-                setSelectedEvent(mockEvents[0]);
+                if (events.length > 0) {
+                  setSelectedEvent(events[0]);
+                }
                 setRegistering(true);
               }}
             >
@@ -414,7 +541,67 @@ export default function EventsClient() {
 
           {/* Conditional Rendering of Views */}
           <AnimatePresence mode="wait">
-            {activeView === "timeline" ? (
+            {loading ? (
+              <motion.div
+                key="loading-skeleton"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="space-y-6"
+              >
+                {activeView === "timeline" ? (
+                  <div className="w-full overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950/60 p-6 animate-pulse">
+                    <div className="h-6 w-48 rounded bg-zinc-850 mb-6" />
+                    <div className="grid grid-cols-6 gap-4 border-b border-zinc-800 pb-4">
+                      {Array.from({ length: 6 }).map((_, i) => (
+                        <div key={i} className="space-y-2">
+                          <div className="h-3 w-8 rounded bg-zinc-850 mx-auto" />
+                          <div className="h-6 w-6 rounded-full bg-zinc-800 mx-auto" />
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-8 space-y-4">
+                      <div className="h-16 w-3/4 rounded-2xl bg-zinc-900/80 border border-zinc-800/50 animate-pulse" />
+                      <div className="h-16 w-2/3 rounded-2xl bg-zinc-900/80 border border-zinc-800/50 animate-pulse" />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {Array.from({ length: 3 }).map((_, i) => (
+                      <div key={i} className="rounded-[24px] border border-white/5 bg-zinc-950/40 p-6 space-y-4 animate-pulse">
+                        <div className="flex justify-between items-center">
+                          <div className="h-5 w-20 rounded bg-zinc-850" />
+                          <div className="h-4 w-16 rounded bg-zinc-850" />
+                        </div>
+                        <div className="h-6 w-3/4 rounded bg-zinc-800" />
+                        <div className="h-12 w-full rounded bg-zinc-900" />
+                        <div className="pt-4 border-t border-white/5 flex justify-between">
+                          <div className="h-4 w-24 rounded bg-zinc-850" />
+                          <div className="h-4 w-12 rounded bg-zinc-850" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            ) : error ? (
+              <motion.div
+                key="error-state"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="flex flex-col items-center justify-center py-16 px-4 rounded-3xl border border-dashed border-red-500/20 bg-red-500/5 text-center"
+              >
+                <p className="text-sm text-red-400 font-light mb-4">{error}</p>
+                <Button
+                  onClick={() => {
+                    setCurrentDate(new Date(year, month, 1));
+                  }}
+                  className="rounded-full bg-zinc-900 border border-zinc-800 text-xs font-light text-zinc-300 hover:text-white hover:bg-zinc-800 px-6 py-2 transition-all cursor-pointer"
+                >
+                  {t("global.retry", "Thử lại")}
+                </Button>
+              </motion.div>
+            ) : activeView === "timeline" ? (
               <motion.div
                 key="timeline-view"
                 initial={{ opacity: 0, y: 15 }}
@@ -630,7 +817,7 @@ export default function EventsClient() {
                       {t("events.register_modal_title", "Đăng ký tham gia sự kiện")}
                     </h2>
                     <p className="text-xs text-zinc-500 mt-1 font-light leading-relaxed">
-                      {selectedEvent.title}
+                      {selectedEvent?.title || t("events.general_registration", "Sự kiện VINMOC Group")}
                     </p>
                   </div>
 
@@ -745,6 +932,12 @@ export default function EventsClient() {
                           className="mt-1.5 w-full rounded-xl border border-zinc-800 bg-zinc-900/50 p-3 text-sm font-light text-white placeholder-zinc-600 outline-none focus:border-gold/50 transition-colors resize-none"
                         />
                       </div>
+
+                      {formStatus === "error" && (
+                        <div className="mt-2 text-center text-xs font-light text-red-400 border border-red-500/20 bg-red-500/10 rounded-lg p-2.5 animate-pulse">
+                          {t("contact.error_msg", "Đã xảy ra lỗi khi gửi. Vui lòng thử lại sau.")}
+                        </div>
+                      )}
 
                       <div className="mt-8 flex justify-end gap-3 border-t border-zinc-800 pt-5">
                         <Button

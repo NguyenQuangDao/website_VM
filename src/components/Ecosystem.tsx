@@ -22,20 +22,20 @@ const products = [
     image: "/images/media/image54.png"
   },
   {
-    name: "Khóa học offline",
-    tag: "Workshop",
-    desc: "Các chương trình huấn luyện, coaching, sự kiện đào tạo và kết nối cộng đồng.",
+    name: "Cashching",
+    tag: "Technical Convergence",
+    desc: "Chương trình tổng hợp kiến thức phân tích từ cơ bản đến chuyên sâu, được hệ thống và có quy trình học bài bản theo phương pháp hội tụ kỹ thuật.",
     icon: RiGraduationCapLine,
     color: "#FFB800",
-    image: "/images/media/image55.png"
+    image: "/images/media/cashching.jpg"
   },
   {
-    name: "Tư vấn & huấn luyện",
-    tag: "Advisory",
-    desc: "Đồng hành cá nhân hóa, tối ưu hiệu suất đầu tư và quản trị rủi ro dài hạn.",
+    name: "Tối đa hoá lợi nhuận",
+    tag: "Annual Program",
+    desc: "Chương trình offline thường niên được diễn ra trong 2 ngày liên tục, giúp các nhà đầu tư tiếp cận góc nhìn về đồng hồ chu kỳ kinh tế.",
     icon: RiLineChartLine,
     color: "#FF6B6B",
-    image: "/images/media/image56.png"
+    image: "/images/media/image10.png"
   }
 ];
 

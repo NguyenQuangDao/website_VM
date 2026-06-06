@@ -45,10 +45,10 @@ export default function Footer() {
     {
       title: t("nav.ecosystem"),
       links: [
-        { label: "Ebila E-learning", href: "/services#ecosystem" },
-        { label: "Ebila AI", href: "/services#ecosystem" },
-        { label: t("ecosystem.hero_btn_explore", "Offline Courses"), href: "/services#ecosystem" },
-        { label: "Signal Newsletter", href: "/services#ecosystem" }
+        { label: t("data.products.0.name", "ebila.net"), href: "/services#ecosystem" },
+        { label: t("data.products.1.name", "ebila.ai"), href: "/services#ecosystem" },
+        { label: t("data.products.2.name", "Cashching"), href: "/services#ecosystem" },
+        { label: t("data.products.3.name", "Tối đa hoá lợi nhuận"), href: "/services#ecosystem" }
       ]
     },
     {

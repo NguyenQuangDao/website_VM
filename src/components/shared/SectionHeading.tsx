@@ -26,7 +26,7 @@ export default function SectionHeading({
         {title}
       </h2>
       {description ? (
-        <p className="mt-5 text-body-lg font-light leading-7 text-white/50">
+        <p className="mt-5 text-body-lg font-light leading-7 text-white/50 whitespace-pre-line">
           {description}
         </p>
       ) : null}
