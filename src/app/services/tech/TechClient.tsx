@@ -101,7 +101,7 @@ export default function TechClient() {
               return (
                 <BorderGlow
                   key={index}
-                  className={`${item.colSpan} border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1`}
+                  className={`${item.colSpan} border border-white/15 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/50 transition-all p-1`}
                 >
                   <div className="group relative flex min-h-[260px] h-full flex-col overflow-hidden rounded-[22px] p-6 justify-between">
                     {item.image && (
