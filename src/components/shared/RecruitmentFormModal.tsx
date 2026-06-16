@@ -39,6 +39,7 @@ type RecruitmentFormModalProps = {
   isOpen: boolean;
   onClose: () => void;
   selectedJob: JobPosition | null;
+  jobsList?: JobPosition[];
 };
 
 type FormState = {
@@ -67,7 +68,7 @@ type FormErrors = {
   cvFile?: string;
 };
 
-export default function RecruitmentFormModal({ isOpen, onClose, selectedJob }: RecruitmentFormModalProps) {
+export default function RecruitmentFormModal({ isOpen, onClose, selectedJob, jobsList = [] }: RecruitmentFormModalProps) {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language || "vi";
 
@@ -86,11 +87,12 @@ export default function RecruitmentFormModal({ isOpen, onClose, selectedJob }: R
     if (selectedJob) {
       setForm((prev) => ({ ...prev, positionId: selectedJob.id }));
     } else {
-      setForm((prev) => ({ ...prev, positionId: jobs[0]?.id || "" }));
+      const firstJobId = jobsList[0]?.id || jobs[0]?.id || "";
+      setForm((prev) => ({ ...prev, positionId: firstJobId }));
     }
     setErrors({});
     setSubmitStatus("idle");
-  }, [selectedJob, isOpen]);
+  }, [selectedJob, isOpen, jobsList]);
 
   // Geolocation detection
   useEffect(() => {
@@ -207,31 +209,81 @@ export default function RecruitmentFormModal({ isOpen, onClose, selectedJob }: R
       const parsed = parsePhoneNumberFromString(cleanPhone, countryCode);
       const formattedPhone = parsed ? parsed.number : `+${getCountryCallingCode(countryCode)}${cleanPhone}`;
 
-      // Build MultiPart Form Data matching typical Spring Boot configurations
-      const formData = new FormData();
-      formData.append("fullName", form.fullName);
-      formData.append("email", form.email);
-      formData.append("phone", formattedPhone);
-      formData.append("positionId", form.positionId);
-      formData.append("experience", form.experience);
-      formData.append("coverLetter", form.coverLetter);
+      // Bước 1: Upload file CV
+      const fileFormData = new FormData();
       if (cvFile) {
-        formData.append("cvFile", cvFile);
+        fileFormData.append("file", cvFile);
       }
 
-      /* 
-      // Integration with actual Spring Boot backend API:
-      const response = await fetch("https://your-java-backend.com/api/v1/recruitment/apply", {
+      const uploadResponse = await fetch("https://test.ebila.ai/api/v1/news/recruitment/upload", {
         method: "POST",
-        body: formData,
-        // Content-Type is set automatically by the browser with boundary when using FormData
+        body: fileFormData,
       });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message);
-      */
 
-      // Simulated API request
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      if (!uploadResponse.ok) {
+        throw new Error(`File CV upload failed: ${uploadResponse.statusText}`);
+      }
+
+      const uploadResult = await uploadResponse.json();
+
+      let uploadedCvUrl = "";
+      if (uploadResult.success && uploadResult.data) {
+        if (typeof uploadResult.data === "string") {
+          uploadedCvUrl = uploadResult.data;
+        } else if (uploadResult.data.fileLink) {
+          uploadedCvUrl = uploadResult.data.fileLink;
+        } else if (uploadResult.data.url) {
+          uploadedCvUrl = uploadResult.data.url;
+        }
+      } else if (uploadResult.url) {
+        uploadedCvUrl = uploadResult.url;
+      } else if (typeof uploadResult.data === "string") {
+        uploadedCvUrl = uploadResult.data;
+      }
+
+      if (!uploadedCvUrl) {
+        throw new Error("Unable to extract CV link from server response.");
+      }
+
+      // Xác định tên vị trí ứng tuyển từ activeJobs
+      const activeJobs = jobsList.length > 0 ? jobsList : jobs;
+      const jobInfo = activeJobs.find((j) => j.id === form.positionId);
+      const positionName = jobInfo
+        ? (jobsList.length > 0 ? jobInfo.title : t(`data.jobs.${jobInfo.id}.title`, jobInfo.title))
+        : form.positionId;
+
+      // Bước 2: Gửi thông tin ứng tuyển JSON
+      const requestId = `req_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+      const candidatePayload = {
+        data: {
+          name: form.fullName,
+          email: form.email,
+          description: form.coverLetter || "",
+          phone: formattedPhone,
+          position: positionName,
+          exp: form.experience,
+          cvUrl: uploadedCvUrl,
+        },
+        langCode: currentLang,
+        requestId: requestId,
+      };
+
+      const submitResponse = await fetch("https://test.ebila.ai/api/v1/news/recruitment/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(candidatePayload),
+      });
+
+      if (!submitResponse.ok) {
+        throw new Error(`Submit application failed: ${submitResponse.statusText}`);
+      }
+
+      const submitResult = await submitResponse.json();
+      if (!submitResult.success) {
+        throw new Error(submitResult.message || "Failed to submit recruitment application");
+      }
 
       setSubmitStatus("success");
       setForm(initialFormState);
@@ -247,7 +299,7 @@ export default function RecruitmentFormModal({ isOpen, onClose, selectedJob }: R
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 overflow-y-auto" data-lenis-prevent>
           {/* Backdrop Blur overlay */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -393,9 +445,9 @@ export default function RecruitmentFormModal({ isOpen, onClose, selectedJob }: R
                         required
                       >
                         <option value="">{t("career.form.select_position", "Chọn vị trí...")}</option>
-                        {jobs.map((job) => (
+                        {(jobsList.length > 0 ? jobsList : jobs).map((job) => (
                           <option key={job.id} value={job.id} className="bg-black text-white">
-                            {t(`data.jobs.${job.id}.title`, job.title)}
+                            {jobsList.length > 0 ? job.title : t(`data.jobs.${job.id}.title`, job.title)}
                           </option>
                         ))}
                       </select>

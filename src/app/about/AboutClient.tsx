@@ -47,9 +47,9 @@ export default function AboutPage() {
         stat={{ value: "2015", label: t("about.stats.industry_val") }}
         vantaBackground="clouds"
       />
-      <div className="section-shell -mt-8 mb-4 relative z-20 text-right">
+      {/* <div className="section-shell -mt-8 mb-4 relative z-20 text-right">
         <span className="text-[10px] font-light text-white/20 select-none">Ảnh: ảnh thầy, ảnh logo VINMOC</span>
-      </div>
+      </div> */}
 
       {/* Corporate Stats strip */}
       <section className="bg-black py-12 border-b border-white/5 relative z-10">
@@ -69,7 +69,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
- 
+
       <div className="bg-black py-20 lg:py-28 text-white relative z-10">
         <main className="section-shell">
           {/* Mission & Vision Section */}

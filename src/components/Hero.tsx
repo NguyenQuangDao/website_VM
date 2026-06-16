@@ -105,7 +105,7 @@ export default function Hero() {
                   {slides[slideIndex].title}
                   <span className="gradient-text-hero block sm:inline">{slides[slideIndex].gradient}</span>
                 </h2>
-                <p className="mt-6 max-w-xl text-body-lg font-light leading-7 text-white/50">
+                <p className="mt-6 max-w-xl text-body-lg font-light leading-7 text-white">
                   {slides[slideIndex].subtitle}
                 </p>
               </motion.div>

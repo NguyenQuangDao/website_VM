@@ -69,6 +69,7 @@ export type JobPosition = {
   workType: "onsite" | "hybrid" | "remote";
   level: string;
   description: string;
+  content?: string;
   requirements: string[];
   benefits: string[];
   deadline?: string;
