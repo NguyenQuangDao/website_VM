@@ -8,7 +8,7 @@ import FAQAccordion from "@/components/shared/FAQAccordion";
 import PageHero from "@/components/shared/PageHero";
 import SectionHeading from "@/components/shared/SectionHeading";
 import BorderGlow from "@/components/react-bits/BorderGlow";
-import { faqs } from "@/lib/site-data";
+import { faqs, products } from "@/lib/site-data";
 import ScrollStack, { ScrollStackItem } from "@/components/react-bits/ScrollStack";
 import { useTranslation } from "react-i18next";
 
@@ -68,43 +68,22 @@ const packages = [
   { name: "Enterprise / Partner", note: "Giải pháp đồng hành cho đội nhóm hoặc đối tác" }
 ];
 
-const bentoProducts = [
-  {
-    title: "VINMOC Academy",
-    subtitle: "Structured learning paths from beginner to advanced.",
-    tag: "Academy",
-    image: "/images/media/image108.png",
-    href: "/contact",
-    colSpan: "lg:row-span-2"
-  },
-  {
-    title: "VINMOC Research",
-    subtitle: "Market insights and actionable reports.",
-    tag: "Research",
-    image: "/images/media/image109.png",
-    href: "/contact",
-    colSpan: "lg:col-span-1"
-  },
-  {
-    title: "VINMOC Connect",
-    subtitle: "Events, communities and networking opportunities.",
-    tag: "Connect",
-    image: "/images/media/image110.png",
-    href: "/contact",
-    colSpan: "lg:col-span-1"
-  },
-  {
-    title: "VINMOC Invest",
-    subtitle: "Smart investment solutions for long-term growth.",
-    tag: "Invest",
-    image: "/images/media/image111.png",
-    href: "/contact",
-    colSpan: "lg:row-span-2"
-  }
-];
-
 export default function ServicesPage() {
   const { t } = useTranslation();
+
+  const localizedProducts = products.map((item, index) => {
+    const bentoConfig = [
+      { colSpan: "lg:row-span-2", image: "/images/media/image108.png" }, // ebila-net
+      { colSpan: "lg:col-span-1", image: "/images/media/image109.png" }, // ebila-ai
+      { colSpan: "lg:col-span-1", image: "/images/media/image110.png" }, // cashching
+      { colSpan: "lg:row-span-2", image: "/images/media/image111.png" }  // maximize-profits
+    ];
+    return {
+      ...item,
+      colSpan: bentoConfig[index]?.colSpan || "lg:col-span-1",
+      image: bentoConfig[index]?.image || item.image
+    };
+  });
 
   const translatedFaqs = faqs.map((faq, index) => ({
     question: t(`data.faqs.${index}.question`, faq.question),
@@ -231,8 +210,8 @@ export default function ServicesPage() {
           />
 
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {bentoProducts.map((item, index) => (
-              <Link aria-label={t(`data.bentoProducts.${index}.title`, item.title)} className={`${item.colSpan} block`} href={item.href} key={item.title}>
+            {localizedProducts.map((item, index) => (
+              <Link aria-label={t(`data.products.${index}.name`, item.name)} className={`${item.colSpan} block`} href={item.ctaHref} key={item.id}>
                 <BorderGlow className="h-full border border-white/5 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
                   <div className="group relative flex min-h-[300px] lg:h-full flex-col overflow-hidden rounded-[22px] p-6 justify-between">
                     {item.image ? (
@@ -254,14 +233,19 @@ export default function ServicesPage() {
 
                       <div>
                         <p className="text-micro font-light uppercase tracking-[0.12em] text-gold">
-                          {t(`data.bentoProducts.${index}.tag`, item.tag)}
+                          {t(`data.products.${index}.tag`, item.tag)}
                         </p>
                         <h3 className="mt-2 text-heading-md font-normal text-white leading-snug">
-                          {t(`data.bentoProducts.${index}.title`, item.title)}
+                          {t(`data.products.${index}.name`, item.name)}
                         </h3>
-                        <p className="mt-2 text-body-md font-light leading-relaxed text-white/50">
-                          {t(`data.bentoProducts.${index}.subtitle`, item.subtitle)}
+                        <p className="mt-2 text-body-md font-light leading-relaxed text-white/50 whitespace-pre-line">
+                          {t(`data.products.${index}.description`, item.description)}
                         </p>
+                        {item.id === "ebila-net" || item.id === "ebila-ai" ? (
+                          <span className="text-[10px] font-light text-white/20 select-none mt-4 block">Ảnh: Để hình logo</span>
+                        ) : item.id === "maximize-profits" ? (
+                          <span className="text-[10px] font-light text-white/20 select-none mt-4 block">Ảnh: _DSC7830 hoặc _DSC8283</span>
+                        ) : null}
                       </div>
 
                       <div className="mt-auto pt-6">
@@ -295,14 +279,14 @@ export default function ServicesPage() {
           />
           <div className="relative rounded-[28px] border border-white/5 bg-white/[0.01] p-6">
             <div className="grid gap-4 md:grid-cols-2">
-              {bentoProducts.map((product, index) => (
-                <BorderGlow className="rounded-[22px] border border-white/5 bg-black/60 p-5" key={product.title}>
+              {localizedProducts.map((product, index) => (
+                <BorderGlow className="rounded-[22px] border border-white/5 bg-black/60 p-5" key={product.id}>
                   <p className="font-mono text-micro font-light text-gold">{String(index + 1).padStart(2, "0")}</p>
                   <h3 className="mt-3 text-heading-md font-normal text-white">
-                    {t(`data.bentoProducts.${index}.title`, product.title)}
+                    {t(`data.products.${index}.name`, product.name)}
                   </h3>
-                  <p className="mt-2 text-body-md font-light leading-relaxed text-white/50">
-                    {t(`data.bentoProducts.${index}.subtitle`, product.subtitle)}
+                  <p className="mt-2 text-body-md font-light leading-relaxed text-white/50 whitespace-pre-line">
+                    {t(`data.products.${index}.description`, product.description)}
                   </p>
                 </BorderGlow>
               ))}

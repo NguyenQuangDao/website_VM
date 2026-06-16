@@ -130,10 +130,13 @@ export default function HomePage() {
               description={t("home.about.description")}
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {values.slice(0, 4).map((value, idx) => (
-                <BorderGlow className="border border-white/5 bg-white/[0.01] p-4 shadow-card hover:border-gold/20 transition-all" key={value.title}>
-                  <h3 className="text-heading-sm font-normal text-white">{t(`data.values.${idx}.title`, value.title)}</h3>
-                  <p className="text-body-md font-light text-white/50 mt-1">{t(`data.values.${idx}.description`, value.description)}</p>
+              {values.map((value, idx) => (
+                <BorderGlow className="border border-white/5 bg-white/[0.01] p-4 shadow-card hover:border-gold/20 transition-all flex flex-col justify-between" key={value.title}>
+                  <div>
+                    <h3 className="text-heading-sm font-normal text-white">{t(`data.values.${idx}.title`, value.title)}</h3>
+                    <p className="text-body-md font-light text-white/50 mt-1 leading-relaxed">{t(`data.values.${idx}.description`, value.description)}</p>
+                  </div>
+                  <span className="text-[10px] font-light text-white/20 mt-3 block select-none">Ảnh: Hiếu design</span>
                 </BorderGlow>
               ))}
             </div>
@@ -143,12 +146,13 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="relative">
+          <div className="relative flex flex-col items-center">
             <div className="flex justify-center items-center rounded-[16px] relative overflow-hidden">
               <div className="w-[300px] h-[350px] md:w-[400px] md:h-[520px] relative">
                 <Stack cards={stackCards} randomRotation sensitivity={50} autoplay={true} />
               </div>
             </div>
+            <p className="text-micro font-light text-white/25 mt-4 select-none text-center">Ảnh: ảnh thầy, ảnh logo VINMOC</p>
           </div>
         </div>
       </section>
@@ -341,8 +345,8 @@ export default function HomePage() {
                   <div className="h-[1px] flex-grow bg-white/5 ml-4" />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {bentoProducts.map((item, index) => (
-                    <Link aria-label={t(`data.bentoProducts.${index}.title`, item.title)} href={item.href} key={item.title} className="block">
+                  {products.map((item, index) => (
+                    <Link aria-label={t(`data.products.${index}.name`, item.name)} href={item.ctaHref} key={item.id} className="block">
                       <BorderGlow className="h-full border border-white/15 bg-white/[0.01] hover:bg-white/[0.02] hover:border-gold/20 transition-all p-1">
                         <div className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-[20px] p-5 justify-between">
                           {item.image ? (
@@ -357,17 +361,22 @@ export default function HomePage() {
                                 0{index + 1}
                               </span>
                               <span className="text-gold font-mono text-micro uppercase tracking-wider">
-                                {t(`data.bentoProducts.${index}.tag`, item.tag)}
+                                {t(`data.products.${index}.tag`, item.tag)}
                               </span>
                             </div>
                             <h4 className="mt-3 text-heading-md font-normal text-white">
-                              {t(`data.bentoProducts.${index}.title`, item.title)}
+                              {t(`data.products.${index}.name`, item.name)}
                             </h4>
-                            <p className="mt-2 text-body-md font-light leading-relaxed text-white/50 line-clamp-3">
-                              {t(`data.bentoProducts.${index}.subtitle`, item.subtitle)}
+                            <p className="mt-2 text-body-md font-light leading-relaxed text-white/50 line-clamp-3 whitespace-pre-line">
+                              {t(`data.products.${index}.description`, item.description)}
                             </p>
                           </div>
-                          <div className="relative z-10 mt-6 pt-3 border-t border-white/5 flex items-center justify-between text-button-sm text-gold/80 group-hover:text-gold transition-colors duration-300">
+                          {item.id === "ebila-net" || item.id === "ebila-ai" ? (
+                            <span className="text-[10px] font-light text-white/20 select-none relative z-10 mt-2 block">Ảnh: Để hình logo</span>
+                          ) : item.id === "maximize-profits" ? (
+                            <span className="text-[10px] font-light text-white/20 select-none relative z-10 mt-2 block">Ảnh: _DSC7830 hoặc _DSC8283</span>
+                          ) : null}
+                          <div className="relative z-10 mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-button-sm text-gold/80 group-hover:text-gold transition-colors duration-300">
                             <span>{t("home.services_eco.product_explore")}</span>
                             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                           </div>

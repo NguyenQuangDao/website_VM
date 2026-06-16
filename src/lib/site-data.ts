@@ -177,7 +177,7 @@ export const products: Product[] = [
     id: "ebila-net",
     name: "ebila.net",
     tag: "E-learning",
-    description: "Nền tảng học đầu tư với khóa học, video, bài học và lộ trình phát triển kỹ năng.",
+    description: "NO SKILL NO LIFE\nChuỗi những chuyên đề video chia sẻ kĩ năng, công thức và kinh nghiệm thành công trên thị trường đầu tư tài chính. Video dễ hiểu, dễ tiếp cận, kết hợp cả lý thuyết và thực hành được đúc kết từ hơn 10 năm đào tạo về đầu tư tài chính của chuyên gia Phạm Thành Biên, người đã đã kiến tạo nên hàng ngàn nhà đầu tư thành công tại Việt Nam.",
     image: "/images/media/image7.png",
     ctaHref: "/contact"
   },
@@ -185,7 +185,7 @@ export const products: Product[] = [
     id: "ebila-ai",
     name: "ebila.ai",
     tag: "AI Signals",
-    description: "Bản tin tín hiệu và công nghệ AI hỗ trợ phân tích, cập nhật bối cảnh thị trường.",
+    description: "NO LIMITS JUST PROFITS\nSản phẩm cung cấp giải pháp về đầu tư tài chính với những chiến lược đầu từ hằng ngày trên rất nhiều mã sản phẩm giao dịch. Đây là một sản phẩm AI được chúng tôi nghiên cứu và phát triển dựa trên những kiến thức và sự huấn luyện của chuyên gia tài chính Phạm Thành Biên - người có 20 năm kinh nghiệm thành công trên thị trường đầu tư tài chính.",
     image: "/images/media/image8.png",
     ctaHref: "/contact"
   },
@@ -193,7 +193,7 @@ export const products: Product[] = [
     id: "cashching",
     name: "Cashching",
     tag: "Technical Convergence",
-    description: "Chương trình tổng hợp kiến thức phân tích từ cơ bản đến chuyên sâu, được hệ thống và có quy trình học bài bản theo phương pháp hội tụ kỹ thuật.",
+    description: "Học chưa xong tiền đã về\nChương trình tổng hợp kiến thức phân tích từ cơ bản đến chuyên sâu, được hệ thống và có quy trình học bài bản theo phương pháp hội tụ kỹ thuật. 3 mảng kiến thức tập trung: tìm vùng Hội tụ kỹ thuật, Quản trị vốn, Quản trị cảm xúc.",
     image: "/images/media/cashching.jpg",
     ctaHref: "/contact"
   },
@@ -201,7 +201,7 @@ export const products: Product[] = [
     id: "maximize-profits",
     name: "Tối đa hoá lợi nhuận",
     tag: "Annual Program",
-    description: "Chương trình offline thường niên được diễn ra trong 2 ngày liên tục.",
+    description: "Chương trình offline thường niên được diễn ra trong 2 ngày liên tục. Trong chương trình, các nhà đầu tư được tiếp cận những góc nhìn quan trọng về đồng hồ kinh tế và chu kỳ kinh tế, qua đó hiểu rõ cách nền kinh tế vận động theo từng giai đoạn và ảnh hưởng của nó đến các loại tài sản. Bên cạnh phần phân tích vĩ mô, chương trình cũng hướng dẫn cách ứng dụng phương pháp hội tụ kỹ thuật để xác định các vùng giá tiềm năng trên thị trường.",
     image: "/images/media/image10.png",
     ctaHref: "/contact"
   }
@@ -222,12 +222,12 @@ export type ValueItem = {
 };
 
 export const values: ValueItem[] = [
-  { title: "Human Convergence", description: "Considering people as the center of all development." },
-  { title: "Prosperity", description: "Prosperity encompasses various aspects of life, not just financial but also quality of life: health, relationships, spirituality, and happiness." },
-  { title: "Stability", description: "Building sustainable prosperity, every investment activity of ours is characterized by meticulous, precise, and robust calculations." },
-  { title: "Accompany", description: "Accompanying you on the path to success and prosperity." },
-  { title: "Sincerity", description: "Sincerity is the foundation for building meaningful relationships and creating strong communities." },
-  { title: "Inspiration", description: "It's not only about knowledge; but also inspiring and sharing values with thousands of global investors, and improving the community." }
+  { title: "Human Convergence", description: "Human Convergence - Considering people as the center of all development." },
+  { title: "Prosperosity", description: "Prosperosity - Prosperity encompasses various aspects of life, not just financial but also quality of life: health, relationships, spirituality, and happiness." },
+  { title: "Stability", description: "Stability - Building sustainable prosperity, every investment activity of ours is characterized by meticulous, precise, and robust calculations." },
+  { title: "Accompany", description: "Accompany - Accompanying you on the path to success and prosperity." },
+  { title: "Sincerity", description: "Sincerity - Sincerity is the foundation for building meaningful relationships and creating strong communities." },
+  { title: "Inspiration", description: "Inspiration - It's not only about knowledge; but also inspiring and sharing values with thousands of global investors, and improving the community" }
 ];
 
 

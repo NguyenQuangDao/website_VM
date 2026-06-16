@@ -47,6 +47,9 @@ export default function AboutPage() {
         stat={{ value: "2015", label: t("about.stats.industry_val") }}
         vantaBackground="clouds"
       />
+      <div className="section-shell -mt-8 mb-4 relative z-20 text-right">
+        <span className="text-[10px] font-light text-white/20 select-none">Ảnh: ảnh thầy, ảnh logo VINMOC</span>
+      </div>
 
       {/* Corporate Stats strip */}
       <section className="bg-black py-12 border-b border-white/5 relative z-10">
@@ -66,7 +69,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
+ 
       <div className="bg-black py-20 lg:py-28 text-white relative z-10">
         <main className="section-shell">
           {/* Mission & Vision Section */}
@@ -79,6 +82,7 @@ export default function AboutPage() {
                   {t("about.mission_desc")}
                 </p>
               </div>
+              <span className="text-[10px] font-light text-white/20 mt-4 block select-none">Ảnh: Hiếu design</span>
             </BorderGlow>
             <BorderGlow className="border border-white/5 bg-white/[0.01] rounded-2xl p-8 hover:border-gold/20 transition-all flex flex-col justify-between">
               <div>
@@ -88,6 +92,7 @@ export default function AboutPage() {
                   {t("about.vision_desc")}
                 </p>
               </div>
+              <span className="text-[10px] font-light text-white/20 mt-4 block select-none">Ảnh: Hiếu design</span>
             </BorderGlow>
           </div>
 
@@ -135,16 +140,19 @@ export default function AboutPage() {
                   const Icon = valueIcons[idx] || RiShieldLine;
 
                   return (
-                    <BorderGlow key={val.title} className="border border-white/5 bg-white/[0.01] rounded-xl p-5 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all flex gap-4 items-start">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-gold">
-                        <Icon size={20} />
+                    <BorderGlow key={val.title} className="border border-white/5 bg-white/[0.01] rounded-xl p-5 shadow-card hover:border-gold/20 hover:bg-white/[0.02] transition-all flex gap-4 items-start justify-between">
+                      <div className="flex gap-4 items-start">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-gold">
+                          <Icon size={20} />
+                        </div>
+                        <div>
+                          <h3 className="text-heading-sm font-normal text-white">{t(`data.values.${idx}.title`, val.title)}</h3>
+                          <p className="text-body-md font-light text-white/50 mt-1.5 leading-relaxed">
+                            {t(`data.values.${idx}.description`, val.description)}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="text-heading-sm font-normal text-white">{t(`data.values.${idx}.title`, val.title)}</h3>
-                        <p className="text-body-md font-light text-white/50 mt-1.5 leading-relaxed">
-                          {t(`data.values.${idx}.description`, val.description)}
-                        </p>
-                      </div>
+                      <span className="text-[10px] font-light text-white/20 select-none shrink-0 align-self-end mt-auto pl-2">Ảnh: Hiếu design</span>
                     </BorderGlow>
                   );
                 })}
