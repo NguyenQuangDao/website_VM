@@ -66,8 +66,7 @@ export default function Navbar() {
               width={150}
               height={60}
               priority
-              className="w-[150px] object-contain"
-              style={{ height: "auto" }}
+              className="w-[150px] h-auto object-contain"
             />
           </Link>
 
@@ -176,9 +175,8 @@ export default function Navbar() {
                                       key={subItem.href}
                                       href={subItem.href}
                                       onClick={() => setIsMenuOpen(false)}
-                                      className={`text-body-md font-light py-1 transition-colors ${
-                                        subActive ? "text-gold" : "text-white/40 hover:text-white"
-                                      }`}
+                                      className={`text-body-md font-light py-1 transition-colors ${subActive ? "text-gold" : "text-white/40 hover:text-white"
+                                        }`}
                                     >
                                       {subItem.label}
                                     </Link>

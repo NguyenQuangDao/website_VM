@@ -141,7 +141,7 @@ export default function ServicesPage() {
                       <p className="mt-4 text-body-md font-light leading-relaxed text-white/60">
                         {t(`data.mockupServices.${index}.description`, service.description)}
                       </p>
-                      
+
                       <div className="mt-6">
                         <Link
                           className="btn-gold inline-flex h-11 items-center justify-center gap-2 px-6 text-button-sm font-normal"
@@ -296,7 +296,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Packages Section */}
-      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
+      {/* <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
         <div className="section-shell">
           <SectionHeading
             label={t("services.pricing_label")}
@@ -334,7 +334,7 @@ export default function ServicesPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* FAQ Section */}
       <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">

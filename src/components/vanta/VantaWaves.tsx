@@ -21,6 +21,7 @@ export default function VantaWaves({
   waveSpeed = 1.0,
   zoom = 1.0,
   backgroundAlpha = 1.0,
+
 }: VantaWavesProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -50,8 +51,6 @@ export default function VantaWaves({
             gyroControls: false,
             minHeight: 200.0,
             minWidth: 200.0,
-            scale: 1.0,
-            scaleMobile: 1.0,
             color,
             shininess,
             waveHeight,

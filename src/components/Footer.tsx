@@ -83,8 +83,7 @@ export default function Footer() {
                 alt="VINMOC Logo"
                 width={200}
                 height={100}
-                className="w-[200px] object-contain"
-                style={{ height: "auto" }}
+                className="w-[200px] h-auto object-contain"
               />
             </Link>
             <p className="mt-5 max-w-sm text-body-md font-light leading-7 text-white/50">

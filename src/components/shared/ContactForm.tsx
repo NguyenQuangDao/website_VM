@@ -5,6 +5,7 @@ import Link from "next/link";
 import { RiArrowRightLine, RiCheckLine } from "react-icons/ri";
 import { useTranslation } from "react-i18next";
 import { CountryCode, getCountryCallingCode, parsePhoneNumberFromString } from "libphonenumber-js";
+import { SupportService } from "@/services/supportService";
 
 // Full country list with phone codes and ISO abbreviations
 const countries = [
@@ -342,18 +343,9 @@ export default function ContactForm() {
         requestId
       };
 
-      const response = await fetch("https://test.ebila.ai/api/v1/notification/support", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "api-key": "ba6723wqbafg09a87fgmnv9d08rupyou"
-        },
-        body: JSON.stringify(payload)
-      });
+      const result = await SupportService.submitSupport(payload);
 
-      const result = await response.json();
-
-      if (response.ok && result.success) {
+      if (result.success) {
         setStatus({
           type: "success",
           message: t("contact.success_msg", "Thank you! We'll be in touch soon.")

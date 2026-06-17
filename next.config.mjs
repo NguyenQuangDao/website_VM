@@ -22,6 +22,14 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "images.unsplash.com"
+      },
+      {
+        protocol: "https",
+        hostname: "ebila.ai"
+      },
+      {
+        protocol: "https",
+        hostname: "*.ebila.ai"
       }
     ]
   }

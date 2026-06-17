@@ -86,8 +86,7 @@ export default function Hero() {
               width={550}
               height={200}
               priority
-              className="w-[280px] sm:w-[400px] md:w-[550px] object-contain"
-              style={{ height: "auto" }}
+              className="w-[280px] sm:w-[400px] md:w-[550px] h-auto object-contain"
             />
           </motion.div>
 

@@ -13,6 +13,7 @@ import {
 } from "react-icons/ri";
 import { CountryCode, getCountryCallingCode, parsePhoneNumberFromString } from "libphonenumber-js";
 import { JobPosition, jobs } from "@/lib/site-data";
+import { RecruitmentService } from "@/services/recruitmentService";
 
 // Full country list matching the pattern of ContactForm
 const countries = [
@@ -210,21 +211,10 @@ export default function RecruitmentFormModal({ isOpen, onClose, selectedJob, job
       const formattedPhone = parsed ? parsed.number : `+${getCountryCallingCode(countryCode)}${cleanPhone}`;
 
       // Bước 1: Upload file CV
-      const fileFormData = new FormData();
-      if (cvFile) {
-        fileFormData.append("file", cvFile);
+      if (!cvFile) {
+        throw new Error("No CV file selected");
       }
-
-      const uploadResponse = await fetch("https://test.ebila.ai/api/v1/news/recruitment/upload", {
-        method: "POST",
-        body: fileFormData,
-      });
-
-      if (!uploadResponse.ok) {
-        throw new Error(`File CV upload failed: ${uploadResponse.statusText}`);
-      }
-
-      const uploadResult = await uploadResponse.json();
+      const uploadResult = await RecruitmentService.uploadCV(cvFile);
 
       let uploadedCvUrl = "";
       if (uploadResult.success && uploadResult.data) {
@@ -268,19 +258,7 @@ export default function RecruitmentFormModal({ isOpen, onClose, selectedJob, job
         requestId: requestId,
       };
 
-      const submitResponse = await fetch("https://test.ebila.ai/api/v1/news/recruitment/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(candidatePayload),
-      });
-
-      if (!submitResponse.ok) {
-        throw new Error(`Submit application failed: ${submitResponse.statusText}`);
-      }
-
-      const submitResult = await submitResponse.json();
+      const submitResult = await RecruitmentService.submitApplication(candidatePayload);
       if (!submitResult.success) {
         throw new Error(submitResult.message || "Failed to submit recruitment application");
       }

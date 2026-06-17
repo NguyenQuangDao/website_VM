@@ -11,6 +11,7 @@ import BorderGlow from "@/components/react-bits/BorderGlow";
 import { culturePoints, JobPosition } from "@/lib/site-data";
 import { useTranslation } from "react-i18next";
 import RecruitmentFormModal from "@/components/shared/RecruitmentFormModal";
+import { RecruitmentService } from "@/services/recruitmentService";
 
 const benefitsList = ["Tinh thần học tập liên tục", "Tư duy hệ thống", "Đổi mới bằng công nghệ", "Đồng hành cùng cộng đồng"];
 
@@ -44,15 +45,7 @@ export default function CareerPage() {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch("https://test.ebila.ai/api/v1/news/recruitment/get-all");
-        if (!res.ok) {
-          throw new Error(`Failed to fetch recruitment jobs: ${res.statusText}`);
-        }
-        const json = await res.json();
-        if (!json.success) {
-          throw new Error(json.message || "Failed to fetch jobs from API");
-        }
-        const apiContent = json.data?.content || [];
+        const apiContent = await RecruitmentService.getJobs();
 
         const mappedJobs: JobPosition[] = apiContent.map((item: any) => {
           const title = currentLang.startsWith("vi")

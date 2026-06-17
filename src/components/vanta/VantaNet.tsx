@@ -23,6 +23,7 @@ export default function VantaNet({
   spacing = 15.0,
   showDots = true,
   backgroundAlpha = 1.0,
+
 }: VantaNetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -52,8 +53,6 @@ export default function VantaNet({
             gyroControls: false,
             minHeight: 200.0,
             minWidth: 200.0,
-            scale: 1.0,
-            scaleMobile: 1.0,
             backgroundColor,
             color,
             points,

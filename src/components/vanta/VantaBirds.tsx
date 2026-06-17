@@ -31,6 +31,7 @@ export default function VantaBirds({
   alignment = 20.0,
   cohesion = 20.0,
   backgroundAlpha = 1.0,
+
 }: VantaBirdsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -60,8 +61,6 @@ export default function VantaBirds({
             gyroControls: false,
             minHeight: 200.0,
             minWidth: 200.0,
-            scale: 1.0,
-            scaleMobile: 1.0,
             backgroundColor,
             color1,
             color2,

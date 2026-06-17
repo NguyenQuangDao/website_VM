@@ -13,6 +13,7 @@ export default function VantaTopology({
   className = "absolute inset-0 z-0 pointer-events-none",
   backgroundColor = 0x191919,
   color = 0x0077ff,
+
 }: VantaTopologyProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 

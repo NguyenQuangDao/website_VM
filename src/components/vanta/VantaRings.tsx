@@ -15,6 +15,7 @@ export default function VantaRings({
   backgroundColor = 0x000000,
   color = 0xd4af37,
   backgroundAlpha = 1.0,
+
 }: VantaRingsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -44,8 +45,6 @@ export default function VantaRings({
             gyroControls: false,
             minHeight: 200.0,
             minWidth: 200.0,
-            scale: 1.0,
-            scaleMobile: 1.0,
             backgroundColor,
             color,
             backgroundAlpha,

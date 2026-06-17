@@ -45,8 +45,6 @@ export default function VantaClouds2({
         if (isMounted && containerRef.current && (window as any).VANTA?.CLOUDS2) {
           effect = (window as any).VANTA.CLOUDS2({
             el: containerRef.current,
-            mouseControls: true,
-            touchControls: true,
             gyroControls: false,
             minHeight: 200.0,
             minWidth: 200.0,

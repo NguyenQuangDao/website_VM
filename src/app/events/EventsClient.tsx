@@ -29,6 +29,8 @@ import SectionHeading from "@/components/shared/SectionHeading";
 import GlobalCTA from "@/components/GlobalCTA";
 import ProjectTimeline, { TimelineTask, Category, Status } from "@/components/project-timeline";
 import { Button } from "@/components/ui/button";
+import { NewsService } from "@/services/newsService";
+import { SupportService } from "@/services/supportService";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -137,33 +139,14 @@ export default function EventsClient() {
         const fromDateStr = formatToYmd(startOfMonth);
         const toDateStr = formatToYmd(endOfMonth);
         
-        const params = new URLSearchParams();
-        params.append("fromDate", fromDateStr);
-        params.append("toDate", toDateStr);
-        
-        if (category !== "all") {
-          params.append("category", category);
-        }
-        if (status !== "all") {
-          params.append("status", mapStatusToApi(status));
-        }
-        if (debouncedKeyword) {
-          params.append("title", debouncedKeyword);
-        }
-        
-        const url = `https://test.ebila.ai/api/v1/news/events?${params.toString()}`;
-        const res = await fetch(url);
-        if (!res.ok) {
-          throw new Error(`Failed to fetch events: ${res.statusText}`);
-        }
-        
-        const json = await res.json();
-        if (!json.success) {
-          throw new Error(json.message || "Failed to fetch events from API");
-        }
-        
-        const apiContent = json.data?.content || [];
-        
+        const apiContent = await NewsService.getEvents({
+          fromDate: fromDateStr,
+          toDate: toDateStr,
+          category: category !== "all" ? category : undefined,
+          status: status !== "all" ? mapStatusToApi(status) : undefined,
+          title: debouncedKeyword || undefined,
+        });
+
         const mappedEvents: TimelineTask[] = apiContent.map((item: any) => {
           const title = currentLang.startsWith("vi")
             ? (item.titleVi || item.titleEn || "Sự kiện")
@@ -284,18 +267,9 @@ Ghi chú: ${notes || "Không có"}`;
         requestId
       };
 
-      const response = await fetch("https://test.ebila.ai/api/v1/notification/support", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "api-key": "ba6723wqbafg09a87fgmnv9d08rupyou"
-        },
-        body: JSON.stringify(payload)
-      });
+      const result = await SupportService.submitSupport(payload);
 
-      const result = await response.json();
-
-      if (response.ok && result.success) {
+      if (result.success) {
         setFormStatus("success");
         setTimeout(() => {
           setFullName("");

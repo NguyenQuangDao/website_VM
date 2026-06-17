@@ -38,11 +38,11 @@ export type BlogPost = {
   slug: string;
   excerpt: string;
   coverImage: string;
-  category: "News" | "Events" | "Community" | "Education";
+  category: string;
   tags: string[];
   author: string;
   publishedAt: string;
-  status: "draft" | "published";
+  status: string;
 };
 
 export type TeamMember = {

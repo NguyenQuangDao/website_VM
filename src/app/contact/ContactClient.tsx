@@ -24,7 +24,7 @@ export default function ContactPage() {
         title={t("contact.hero_title")}
         description={t("contact.hero_desc")}
         primaryLabel={t("contact.hero_btn_form")}
-        primaryHref="https://vinmoc.com/corporate/contact/"
+        primaryHref="#contact-form"
         secondaryLabel={t("blog.hero_btn_services")}
         secondaryHref="/services"
         image="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&q=80"
@@ -33,7 +33,7 @@ export default function ContactPage() {
       />
 
       {/* Contact Section */}
-      <section className="bg-black py-20 lg:py-28 text-white relative z-10">
+      <section id="contact-form" className="bg-black py-20 lg:py-28 text-white relative z-10">
         <div className="section-shell grid gap-12 lg:grid-cols-[0.74fr_1fr] lg:items-start">
           <div>
             <SectionHeading

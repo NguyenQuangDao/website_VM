@@ -1,93 +1,97 @@
 "use client";
 
-import Image from "next/image";
-import GlobalCTA from "@/components/GlobalCTA";
 import PageHero from "@/components/shared/PageHero";
-import SectionHeading from "@/components/shared/SectionHeading";
 import BlogExplorer from "@/components/shared/BlogExplorer";
-import BorderGlow from "@/components/react-bits/BorderGlow";
-import { blogPosts } from "@/lib/site-data";
 import { useTranslation } from "react-i18next";
 
-export default function BlogPage() {
-  const { t } = useTranslation();
-  const featured = blogPosts[0];
+interface BlogClientProps {
+  initialPosts: any[];
+}
 
-  const translatedPosts = blogPosts.map((post) => ({
-    ...post,
-    title: t(`data.blogPosts.${post.id}.title`, post.title),
-    excerpt: t(`data.blogPosts.${post.id}.excerpt`, post.excerpt)
-  }));
+export default function BlogClient({ initialPosts }: BlogClientProps) {
+  const { t, i18n } = useTranslation();
+  const currentLang = i18n.language || "vi";
 
-  const translatedFeatured = translatedPosts[0];
+  // Map API posts to local BlogPost structure
+  const mappedPosts = initialPosts.map((post: any) => {
+    // Extract title, checking translation fallback (API values usually title/excerpt)
+    const title = post.title || "";
+    const excerpt = post.excerpt || "";
+
+    // Parse category format (e.g. "investor" -> "Investor", "technical-analysis" -> "Technical Analysis")
+    const rawCategory = post.category || "news";
+    let categoryDisplay = "News";
+    if (rawCategory.toLowerCase() === "investor") {
+      categoryDisplay = "Investor";
+    } else if (
+      rawCategory.toLowerCase() === "technical-analysis" ||
+      rawCategory.toLowerCase() === "technical_analysis"
+    ) {
+      categoryDisplay = "Technical Analysis";
+    } else if (rawCategory.toLowerCase() === "knowledge") {
+      categoryDisplay = "Knowledge";
+    } else if (rawCategory.toLowerCase() === "vietnam") {
+      categoryDisplay = "Vietnam";
+    } else if (rawCategory.toLowerCase() === "news") {
+      categoryDisplay = "News";
+    } else if (rawCategory.toLowerCase() === "worldwide") {
+      categoryDisplay = "Worldwide";
+    } else {
+      categoryDisplay = rawCategory.charAt(0).toUpperCase() + rawCategory.slice(1);
+    }
+
+    // Convert publishedAt timestamp (ms) to a readable date string
+    let publishedAtStr = "";
+    if (post.publishedAt) {
+      const date = new Date(post.publishedAt);
+      publishedAtStr = date.toLocaleDateString(currentLang === "vi" ? "vi-VN" : "en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    } else {
+      publishedAtStr = "Recent";
+    }
+
+    // Split tags string to list if present
+    const tagsArray = post.tags
+      ? post.tags.split(",").map((t: string) => t.trim()).filter(Boolean)
+      : [];
+
+    return {
+      id: String(post.id),
+      title,
+      slug: post.slug || `post-${post.id}`,
+      excerpt,
+      coverImage: post.featuredImage || "/images/media/image15.png",
+      category: categoryDisplay,
+      tags: tagsArray,
+      author: "VINMOC Group",
+      publishedAt: publishedAtStr,
+      status: post.status || "published"
+    };
+  });
 
   return (
     <>
       <PageHero
-        title={t("blog.hero_title")}
-        description={t("blog.hero_desc")}
-        primaryLabel={t("blog.hero_btn_contact")}
+        title={t("blog.hero_title", "Financial News Hub")}
+        description={t("blog.hero_desc", "Critical updates. Market reactions. No noise - just what investors need to know.")}
+        primaryLabel={t("blog.hero_btn_contact", "Contact Us")}
         primaryHref="/contact"
-        secondaryLabel={t("blog.hero_btn_services")}
+        secondaryLabel={t("blog.hero_btn_services", "Our Services")}
         secondaryHref="/services"
         image="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&q=80"
-        stat={{ value: "4", label: t("blog.hero_stat") }}
-        vantaBackground="clouds2"
+        stat={{ value: String(mappedPosts.length), label: t("blog.hero_stat", "Articles") }}
+        vantaBackground="waves"
       />
 
-      {/* Featured Article Section */}
-      <section className="bg-black py-20 lg:py-28 text-white relative z-10">
+      {/* Main Listing & Filters Explorer */}
+      <section className="bg-black py-12 lg:py-16 text-white relative z-10 border-t border-white/5">
         <div className="section-shell">
-          <div className="grid gap-12 lg:grid-cols-[0.72fr_1fr] lg:items-center">
-            <SectionHeading
-              align="left"
-              label={t("blog.featured_label")}
-              title={
-                <>
-                  {t("blog.featured_title")}<span className="gradient-text">{t("blog.featured_title_span")}</span>
-                </>
-              }
-              description={t("blog.featured_desc")}
-            />
-            <BorderGlow className="overflow-hidden rounded-[28px] border border-white/5 bg-white/[0.01] shadow-card-lg hover:border-gold/20 transition-all p-1">
-              <div className="group overflow-hidden rounded-[28px] flex flex-col w-full h-full justify-between">
-                <div className="relative aspect-[16/9] w-full overflow-hidden">
-                  <Image src={translatedFeatured.coverImage} alt={translatedFeatured.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                  <span className="absolute left-5 top-5 rounded-full bg-gold px-3 py-1 text-micro-cap font-normal uppercase tracking-[0.08em] text-black">
-                    {t(`blog.${translatedFeatured.category.toLowerCase()}`, translatedFeatured.category)}
-                  </span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-heading-lg font-normal text-white transition-colors group-hover:text-gold">{translatedFeatured.title}</h3>
-                  <p className="mt-3 text-body-md font-light leading-relaxed text-white/50">{translatedFeatured.excerpt}</p>
-                </div>
-              </div>
-            </BorderGlow>
-          </div>
+          <BlogExplorer posts={mappedPosts} />
         </div>
       </section>
-
-      {/* Post Listing Section */}
-      <section className="bg-black py-20 lg:py-28 text-white border-t border-white/5 relative z-10">
-        <div className="section-shell">
-          <SectionHeading
-            label={t("blog.listing_label")}
-            title={
-              <>
-                {t("blog.listing_title")}<span className="gradient-text">{t("blog.listing_title_span")}</span>
-              </>
-            }
-            description={t("blog.listing_desc")}
-          />
-          <div className="mt-12">
-            <BlogExplorer posts={translatedPosts} />
-          </div>
-        </div>
-      </section>
-
-      <GlobalCTA />
     </>
   );
 }
-
