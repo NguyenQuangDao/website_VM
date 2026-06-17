@@ -76,7 +76,7 @@ export default function Navbar() {
             {/* Language Switcher */}
             <button
               onClick={toggleLanguage}
-              className="h-10 px-3 flex items-center justify-center rounded-full border border-white/10 hover:border-gold/30 bg-white/[0.02] hover:bg-white/[0.05] transition-all text-caption font-light uppercase tracking-wider text-white gap-1.5 cursor-pointer"
+              className="hidden sm:flex h-10 px-3 flex items-center justify-center rounded-full border border-white/10 hover:border-gold/30 bg-white/[0.02] hover:bg-white/[0.05] transition-all text-caption font-light uppercase tracking-wider text-white gap-1.5 cursor-pointer"
               aria-label="Switch Language"
             >
               <RiTranslate2 className="text-gold" size={16} />
@@ -108,105 +108,146 @@ export default function Navbar() {
         {isMenuOpen ? (
           <>
             <motion.div
-              className="fixed inset-0 z-40 bg-black/80 backdrop-blur-md lg:hidden"
+              className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMenuOpen(false)}
             />
             <motion.aside
-              className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-[560px] bg-black shadow-2xl lg:hidden border-l border-white/5"
+              className="fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-[500px] bg-black/95 shadow-[0_0_50px_rgba(0,0,0,0.8)] lg:hidden border-l border-white/10 backdrop-blur-2xl overflow-hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 28, stiffness: 230 }}
+              transition={{ type: "spring", damping: 30, stiffness: 220 }}
             >
-              <div className="flex h-full w-full">
-                {/* Menu items side */}
-                <div className="flex flex-col justify-between p-8 w-full md:w-3/5">
-                  <div>
-                    <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
-                      <Link className="flex items-center gap-3" href="/" onClick={() => setIsMenuOpen(false)}>
-                        <span className="h-3 w-3 rounded-full bg-gold shadow-[0_0_12px_rgba(212,175,55,0.4)]" />
-                        <span className="font-heading text-heading-lg font-light text-white tracking-wide">VINMOC</span>
-                      </Link>
-                      <button
-                        aria-label="Close menu"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white hover:bg-white/5"
-                        onClick={() => setIsMenuOpen(false)}
-                        type="button"
-                      >
-                        <RiCloseLine aria-hidden size={22} />
-                      </button>
-                    </div>
-                    <nav className="space-y-4">
-                      {translatedNavItems.map((item, index) => {
-                        const active = isActiveRoute(pathname, item.href);
-                        const isServices = item.href === "/services";
+              {/* Decorative Ambient Glow Blobs */}
+              <div className="absolute -top-20 -right-20 w-[300px] h-[300px] bg-[radial-gradient(circle,rgba(212,175,55,0.12)_0%,transparent_70%)] pointer-events-none blur-3xl rounded-full z-0" />
+              <div className="absolute -bottom-20 -left-20 w-[300px] h-[300px] bg-[radial-gradient(circle,rgba(212,175,55,0.06)_0%,transparent_70%)] pointer-events-none blur-3xl rounded-full z-0" />
 
-                        return (
-                          <motion.div
-                            key={item.href}
-                            initial={{ opacity: 0, x: 12 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.035 }}
-                            className="flex flex-col gap-1"
-                          >
-                            <Link
-                              className={`flex items-center justify-between px-2 py-1.5 text-heading-md font-light tracking-wide transition-colors ${active ? "text-gold" : "text-white/60 hover:text-white"
-                                }`}
-                              href={item.href}
-                              onClick={() => setIsMenuOpen(false)}
-                            >
-                              <span>{item.label}</span>
-                              {active && <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_rgba(212,175,55,0.8)]" />}
-                            </Link>
-
-                            {isServices && (
-                              <div className="pl-4 flex flex-col gap-2 border-l border-white/5 ml-2 mt-1">
-                                {[
-                                  { label: t("nav.services_overview"), href: "/services" },
-                                  { label: t("nav.services_finance"), href: "/services/finance" },
-                                  { label: t("nav.services_tech"), href: "/services/tech" },
-                                ].map((subItem) => {
-                                  const subActive = pathname === subItem.href;
-                                  return (
-                                    <Link
-                                      key={subItem.href}
-                                      href={subItem.href}
-                                      onClick={() => setIsMenuOpen(false)}
-                                      className={`text-body-md font-light py-1 transition-colors ${subActive ? "text-gold" : "text-white/40 hover:text-white"
-                                        }`}
-                                    >
-                                      {subItem.label}
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </motion.div>
-                        );
-                      })}
-                    </nav>
+              <div className="relative z-10 flex h-full w-full flex-col justify-between p-6 sm:p-8">
+                {/* Header */}
+                <div>
+                  <div className="flex items-center justify-between border-b border-white/10 pb-5 mb-8">
+                    <Link className="flex items-center gap-3" href="/" onClick={() => setIsMenuOpen(false)}>
+                      <Image
+                        src="/images/logo/Logo_tren_nen_den.png"
+                        alt="VINMOC Logo"
+                        width={120}
+                        height={48}
+                        className="w-[120px] h-auto object-contain"
+                      />
+                    </Link>
+                    <button
+                      aria-label="Close menu"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white hover:bg-white/5 cursor-pointer transition-colors"
+                      onClick={() => setIsMenuOpen(false)}
+                      type="button"
+                    >
+                      <RiCloseLine aria-hidden size={22} />
+                    </button>
                   </div>
-                  <div className="border-t border-white/10 pt-6">
-                    <Link className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gold text-button-sm font-normal text-black" href="/contact" onClick={() => setIsMenuOpen(false)}>
+
+                  {/* Navigation Links */}
+                  <nav className="space-y-4">
+                    {translatedNavItems.map((item, index) => {
+                      const active = isActiveRoute(pathname, item.href);
+                      const isServices = item.href === "/services";
+
+                      return (
+                        <motion.div
+                          key={item.href}
+                          initial={{ opacity: 0, x: 15 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.04 }}
+                          className="flex flex-col gap-1"
+                        >
+                          <Link
+                            className={`group flex items-center justify-between px-2 py-1 text-heading-md font-light tracking-wide transition-all ${active ? "text-gold pl-2" : "text-white/60 hover:text-white hover:pl-2"
+                              }`}
+                            href={item.href}
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className="font-mono text-micro text-gold/40 tracking-wider">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <span>{item.label}</span>
+                            </div>
+                            {active && (
+                              <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_8px_#d4af37,0_0_15px_#d4af37]" />
+                            )}
+                          </Link>
+
+                          {isServices && (
+                            <div className="pl-9 flex flex-col gap-2.5 border-l border-white/5 ml-4 mt-1">
+                              {[
+                                { label: t("nav.services_overview"), href: "/services" },
+                                { label: t("nav.services_finance"), href: "/services/finance" },
+                                { label: t("nav.services_tech"), href: "/services/tech" },
+                              ].map((subItem) => {
+                                const subActive = pathname === subItem.href;
+                                return (
+                                  <Link
+                                    key={subItem.href}
+                                    href={subItem.href}
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className={`text-body-md font-light py-0.5 transition-all hover:pl-1 ${subActive ? "text-gold font-normal" : "text-white/40 hover:text-white"
+                                      }`}
+                                  >
+                                    {subItem.label}
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </motion.div>
+                      );
+                    })}
+                  </nav>
+                </div>
+
+                {/* Footer section of menu */}
+                <div className="border-t border-white/10 pt-6 mt-6 space-y-6">
+                  {/* Additional Contact details */}
+                  <div className="grid grid-cols-2 gap-4 text-left">
+                    <div>
+                      <p className="text-micro font-mono uppercase tracking-widest text-white/30">Email</p>
+                      <a href="mailto:info@vinmoc.com" className="text-body-md font-light text-white/60 hover:text-gold transition-colors">
+                        info@vinmoc.com
+                      </a>
+                    </div>
+                    <div>
+                      <p className="text-micro font-mono uppercase tracking-widest text-white/30">Hotline</p>
+                      <a href="tel:+84962626556" className="text-body-md font-light text-white/60 hover:text-gold transition-colors">
+                        +84 96 262 6556
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Actions & Language Selector inside drawer */}
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    {/* Mobile Switch Language */}
+                    <button
+                      onClick={toggleLanguage}
+                      className="h-12 px-4 flex items-center justify-center rounded-full border border-white/10 hover:border-gold/30 bg-white/[0.02] hover:bg-white/[0.05] transition-all text-caption font-light uppercase tracking-wider text-white gap-2 cursor-pointer w-full sm:w-auto"
+                      aria-label="Switch Language"
+                    >
+                      <RiTranslate2 className="text-gold" size={16} />
+                      <span className={currentLang.startsWith("vi") ? "text-gold font-normal" : "text-white/40"}>VI</span>
+                      <span className="text-white/25">|</span>
+                      <span className={currentLang.startsWith("en") ? "text-gold font-normal" : "text-white/40"}>EN</span>
+                    </button>
+
+                    <Link
+                      className="flex h-12 p-2 flex-1 items-center justify-center gap-2 rounded-full bg-gold text-button-sm font-normal text-black hover:brightness-110 active:scale-95 transition-all shadow-[0_4px_16px_rgba(212,175,55,0.15)]"
+                      href="/contact"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
                       {t("nav.book_meeting")}
                       <RiArrowRightLine aria-hidden size={18} />
                     </Link>
                   </div>
-                </div>
-
-                {/* Decorative image side (visible on md viewports and wider) */}
-                <div className="relative hidden w-2/5 md:block border-l border-white/5">
-                  <Image
-                    src="/images/media/image102.png"
-                    alt="VINMOC Team"
-                    fill
-                    sizes="220px"
-                    className="object-cover opacity-35"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent" />
                 </div>
               </div>
             </motion.aside>
