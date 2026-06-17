@@ -213,14 +213,14 @@ export default function Navbar() {
                   <div className="grid grid-cols-2 gap-4 text-left">
                     <div>
                       <p className="text-micro font-mono uppercase tracking-widest text-white/30">Email</p>
-                      <a href="mailto:info@vinmoc.com" className="text-body-md font-light text-white/60 hover:text-gold transition-colors">
-                        info@vinmoc.com
+                      <a href="mailto:support@vinmoc.com" className="text-body-md font-light text-white/60 hover:text-gold transition-colors">
+                        support@vinmoc.com
                       </a>
                     </div>
                     <div>
                       <p className="text-micro font-mono uppercase tracking-widest text-white/30">Hotline</p>
-                      <a href="tel:+84962626556" className="text-body-md font-light text-white/60 hover:text-gold transition-colors">
-                        +84 96 262 6556
+                      <a href="tel:+84862421919" className="text-body-md font-light text-white/60 hover:text-gold transition-colors">
+                        +84 86242 1919
                       </a>
                     </div>
                   </div>
